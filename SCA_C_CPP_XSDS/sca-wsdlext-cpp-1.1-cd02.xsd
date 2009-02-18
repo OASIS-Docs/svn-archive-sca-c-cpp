@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright(C) OASIS(R) 2006,2009. All Rights Reserved. OASIS trademark, IPR and other policies apply.  -->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://docs.oasis-open.org/ns/opencsa/sca-c-cpp/cpp/200901"
+	xmlns:cpp="http://docs.oasis-open.org/ns/opencsa/sca-c-cpp/cpp/200901"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	elementFormDefault="qualified">
+
+	<element name="bindings" type="cpp:BindingsType" />
+	<complexType name="BindingsType">
+		<choice minOccurs="0" maxOccurs="unbounded">
+			<element ref="cpp:namespace" />
+			<element ref="cpp:class" />
+			<element ref="cpp:enableWrapperStyle" />
+			<element ref="cpp:memberFunction" />
+			<element ref="cpp:parameter" />
+		</choice>
+	</complexType>
+
+	<element name="namespace" type="cpp:NamespaceType" />
+	<complexType name="NamespaceType">
+		<attribute name="name" type="xsd:anyURI" use="required" />
+	</complexType>
+
+	<element name="class" type="cpp:ClassType" />
+	<complexType name="ClassType">
+		<attribute name="name" type="xsd:NCName" use="required" />
+	</complexType>
+
+	<element name="memberFunction" type="cpp:MemberFunctionType" />
+	<complexType name="MemberFunctionType">
+		<attribute name="name" type="xsd:NCName" use="required" />
+	</complexType>
+
+	<element name="parameter" type="cpp:ParameterType" />
+	<complexType name="ParameterType">
+		<attribute name="part" type="xsd:string" use="required" />
+		<attribute name="childElementName" type="xsd:QName"
+			use="required" />
+		<attribute name="name" type="xsd:NCName" use="required" />
+		<attribute name="type" type="xsd:string" use="optional" />
+	</complexType>
+
+	<element name="enableWrapperStyle" type="xsd:boolean" />
+
+</schema>
