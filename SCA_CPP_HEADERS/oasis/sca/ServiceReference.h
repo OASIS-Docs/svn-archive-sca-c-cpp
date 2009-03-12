@@ -6,6 +6,9 @@
 #ifndef _oasis_sca_ServiceReference_h_
 #define _oasis_sca_ServiceReference_h_
 
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ServiceProxy.h"
+
 namespace oasis {
     namespace sca {
         
@@ -28,6 +31,9 @@ namespace oasis {
                  */ 
                 virtual ServiceProxyPtr getCallback() const = 0;
         };
+        
+        
+        typedef RefCountingPointer<ServiceReference> ServiceReferencePtr;                
                 
     } // namespace sca
 } // namespace oasis 
