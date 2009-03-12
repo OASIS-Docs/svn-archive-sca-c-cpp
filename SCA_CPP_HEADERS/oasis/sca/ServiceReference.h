@@ -9,9 +9,23 @@
 namespace oasis {
     namespace sca {
         
+        /*
+         * Defines the ServiceReference interface
+         */
         class ServiceReference {
-            public: 
+            public:
+            
+                /**
+                 * Returns a service proxy implementing the interface defined for a ServiceReference
+                 * @return Pointer to a ServiceProxy implementing the interface of the ServiceReference.
+                 */ 
                 virtual ServiceProxyPtr getService() const = 0;  
+ 
+                /**
+                 * Returns a service proxy implementing the callback interface defined for a ServiceReference.
+                 * @return Pointer to a ServiceProxy implementing the callback interface of the ServiceReference.
+                 *         This will be NULL if no callback interface is defined.
+                 */ 
                 virtual ServiceProxyPtr getCallback() const = 0;
         };
                 
