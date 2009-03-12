@@ -64,14 +64,6 @@ namespace oasis {
          */
         RefCountingPointer<T> dynamicCast(RefCountingPointer<U> other);
         
-
-        template <typename T, typename U>
-        /**
-         * Provides the semantic behavior of the static_cast operator for use with RefCountingPointers
-         * @return A RefCountingPointer instance templatized on the target type.
-         */
-        RefCountingPointer<T> staticCast(RefCountingPointer<U> other);
-        
  
         template <typename T, typename U>
         /**
@@ -79,6 +71,14 @@ namespace oasis {
          * @return A RefCountingPointer instance templatized on the target type.
          */
         RefCountingPointer<T> reinterpretCast(RefCountingPointer<U> other);
+        
+
+        template <typename T, typename U>
+        /**
+         * Provides the semantic behavior of the static_cast operator for use with RefCountingPointers
+         * @return A RefCountingPointer instance templatized on the target type.
+         */
+        RefCountingPointer<T> staticCast(RefCountingPointer<U> other);
 
     
     } // namespace sca

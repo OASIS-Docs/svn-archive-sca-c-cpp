@@ -6,13 +6,6 @@
 #ifndef _oasis_sca_ComponentContext_h_
 #define _oasis_sca_ComponentContext_h_
 
-#include <string>
-#include "oasis/sca/RefCountingPointer.h"
-#include "oasis/sca/ServiceProxy.h"
-#include "oasis/sca/ServiceRefernce.h"
-#include "SDO.h" // ??
-
-
 namespace oasis {
     namespace sca {
             

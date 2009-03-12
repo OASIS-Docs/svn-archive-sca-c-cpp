@@ -6,7 +6,6 @@
 #ifndef _oasis_sca_SCAException_h_
 #define _oasis_sca_SCAException_h_
 
-#include <exception>
 
 namespace oasis {
     namespace sca {

@@ -6,8 +6,6 @@
 #ifndef _oasis_sca_DomainContext_h_
 #define _oasis_sca_DomainContext_h_
 
-#include <string>
-#include "oasis/sca/ServiceProxy.h"
 
 namespace oasis {
     namespace sca {
