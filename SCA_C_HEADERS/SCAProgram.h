@@ -16,7 +16,6 @@ extern "C" {
 
 /**
  * Determine which service was used to invoke a component implementation.
- * @fn void SCAService(wchar_t *serviceName, int *compCode, int *reason)
  * @param serviceName Name of the service used to invoke the component.
  * @param compCode SCACC_OK
  * @param reason Unused
@@ -25,7 +24,6 @@ void SCAService(wchar_t *serviceName, int *compCode, int *reason);
 
 /**
  * Determine which operation was used to invoke a component implementation.
- * @fn void SCAOperation(wchar_t *operationName, int *compCode, int *reason)
  * @param operationName Name of the operation used to invoke the component.
  * @param compCode SCACC_OK
  * @param reason Unused
@@ -34,19 +32,14 @@ void SCAOperation(wchar_t *operationName, int *compCode, int *reason);
 
 /**
  * Retrieve the request message.
- * @fn void SCAMessageIn(wchar_t *serviceName,
- *                       wchar_t *operationName,
- *                       int *bufferLen,
- *                       void *buffer,
- *                       int *compCode,
- *                       int *reason)
  * @param serviceName Name returned by SCAService().
  * @param operationName Name returned by SCAOperation().
  * @param bufferLen Input: Maximum number of bytes that can be returned.
  *                  Output: Actual number of bytes returned or size needed to hold entire message.
  * @param buffer Request message.
- * @param compCode SCACC_OK, if the call is successful.
- *                 SCACC_WARNING, if the request data was truncated.
+ * @param compCode 
+ *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the request data was truncated.
  *                                The buffer size needs to be increased and the call repeated with the
  *                                larger buffer.
  * @param reason SCA_DATA_TRUNCATED if the request data was truncated. 
@@ -60,12 +53,6 @@ void SCAMessageIn(wchar_t *serviceName,
 
 /**
  * Return a reply message.
- * @fn void SCAMessageOut(wchar_t *serviceName,
- *                        wchar_t *operationName,
- *                        int *bufferLen,
- *                        void *buffer,
- *                        int *compCode,
- *                        int *reason)
  * @param serviceName Name returned by SCAService().
  * @param operationName Name returned by SCAOperation().
  * @param bufferLen Length of the reply message buffer.
