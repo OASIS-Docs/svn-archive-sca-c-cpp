@@ -71,14 +71,14 @@ void SCAMessageIn(wchar_t *serviceName,
  * @param bufferLen Length of the reply message buffer.
  * @param buffer Reply message.
  * @param compCode SCACC_OK.
- * @param reason unused. 
+ * @param reason unused.
  */
 void SCAMessageOut(wchar_t *serviceName,
                    wchar_t *operationName,
-                   int bufferLen,
+                   int *bufferLen,
                    void *buffer,
-                   int *CompCode,
-                   int *Reason);
+                   int *compCode,
+                   int *reason);
 
 #ifdef __cplusplus
 }

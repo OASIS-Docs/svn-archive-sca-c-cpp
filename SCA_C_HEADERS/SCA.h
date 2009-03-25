@@ -31,11 +31,11 @@ void SCAGetReference(wchar_t *referenceName, SCAREF *referenceToken, int *compCo
 /**
  * Initialize a Reference that might be bound to multiple Services before invoking any operations
  * of the Reference.
- * @fn void SCAGetReference(wchar_t *referenceName,
- *                          SCAREF **referenceTokens,
- *                          int *num_targets,
- *                          int *compCode,
- *                          int *reason)
+ * @fn void SCAGetReferences(wchar_t *referenceName,
+ *                           SCAREF **referenceTokens,
+ *                           int *num_targets,
+ *                           int *compCode,
+ *                           int *reason)
  * @param referenceName Name of the Reference to initialize.
  * @param referenceTokens Array of tokens to be used in subsequent SCAInvoke() calls.
  *                        These will all be NULL if referenceName is not defined for the component.
@@ -48,8 +48,8 @@ void SCAGetReference(wchar_t *referenceName, SCAREF *referenceToken, int *compCo
 void SCAGetReferences(wchar_t *referenceName,
                       SCAREF **referenceTokens,
                       int *num_targets,
-                      int *CompCode,
-                      int *Reason);
+                      int *compCode,
+                      int *reason);
 
 /**
  * Invoke an operation of an interface.
@@ -90,26 +90,62 @@ void SCAInvoke(SCAREF token,
                int *reason);
 
 /**
- * Get the configured value for a Property for a Property using type: , Byte, Char, CChar,
- * Short, Int, Long, Float, Double, Struct or DATAOBJECT. Char returns a wchar_t, CChar returns a char.
- * @fn void SCAProperty<T>(wchar_t *propertyName, <T> *value, int *compCode, int *reason)
+ * Get the configured value for a Property as a boolean.
+ * @fn void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *compCode, int *reason)
  * @param propertyName Name of the Property value to obtain.
  * @param value Configured value of the property.
  * @param compCode SCACC_OK, if the call is successful.
  *                 SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component
- *               or its type is incompatible with <T>.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
  */
+void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *compCode, int *reason);
+
 /**
- * Get the configured value for a Property for a Property using type: , Bytes, Chars, CChars, String
- * or CString.  Chars and String returns wchar_t data, CChars and CString returns char data.
- * Bytes, Chars, and CChars return a buffer of data. String and CString return a null terminated string.
- * @fn void SCAProperty<T>(wchar_t *propertyName, <T> **value, int *size, int *compCode, int *reason)
+ * Get the configured value for a Property as a byte.
+ * @fn void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *compCode, int *reason)
  * @param propertyName Name of the Property value to obtain.
  * @param value Configured value of the property.
- * @param size Input: Maximum number of bytes or characters that can be returned.
- *             Output: Actual number of bytes or characters returned
- *                     or size needed to hold entire value.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
+void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *compCode, int *reason);
+
+/**
+ * Get the configured value for a Property as an array of bytes.
+ * @fn void SCAPropertyBytes(wchar_t *propertyName, int8_t **value, int *size, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param size Input: Maximum number of bytes that can be returned.
+ *             Output: Actual number of bytes returned or size needed to hold entire value.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_WARNING, if the data was truncated.
+ *                                The buffer size needs to be increased and the call repeated with the
+ *                                larger buffer.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCACC_WARNING, if the data was truncated
+ *               SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
+void SCAPropertyBytes(wchar_t *propertyName, int8_t **value, int *size, int *compCode, int *reason);
+
+/**
+ * Get the configured value for a Property as a wide char.
+ * @fn void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
+void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *compCode, int *reason);
+
+/**
+ * Get the configured value for a Property as an array of wide chars (not necessarily null terminated).
+ * @fn void SCAPropertyChars(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param size Input: Maximum number of characters that can be returned.
+ *             Output: Actual number of characters returned or size needed to hold entire value.
  * @param compCode SCACC_OK, if the call is successful.
  *                 SCACC_WARNING, if the data was truncated.
  *                                The buffer size needs to be increased and the call repeated with the
@@ -117,38 +153,155 @@ void SCAInvoke(SCAREF token,
  *                 SCACC_ERROR, otherwise – see reason for details.
  * @param reason SCACC_WARNING, if the data was truncated
  *               SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                   is incompatible with <T>.
+ *                                   is incompatible with wchar_t.
  */
-void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *compCode, int *reason);
-
-void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *compCode, int *reason);
-
-void SCAPropertyBytes(wchar_t *propertyName, int8_t **value, int *size, int *compCode, int *reason);
-
-void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *compCode, int *reason);
-
 void SCAPropertyChars(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a char.
+ * @fn void SCAPropertyCChar(wchar_t *propertyName, char *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component
+ *               or its type is incompatible with wchar_t.
+ */
 void SCAPropertyCChar(wchar_t *propertyName, char *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as an array of chars (not necessarily null terminated).
+ * @fn void SCAPropertyCChars(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param size Input: Maximum number of characters that can be returned.
+ *             Output: Actual number of characters returned or size needed to hold entire value.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_WARNING, if the data was truncated.
+ *                                The buffer size needs to be increased and the call repeated with the
+ *                                larger buffer.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCACC_WARNING, if the data was truncated
+ *               SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with char.
+ */
 void SCAPropertyCChars(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a short.
+ * @fn void SCAPropertyShort(wchar_t *propertyName, int16_t *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
 void SCAPropertyShort(wchar_t *propertyName, int16_t *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a long.
+ * @fn void SCAPropertyInt(wchar_t *propertyName, int32_t *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
 void SCAPropertyInt(wchar_t *propertyName, int32_t *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a long long.
+ * @fn void SCAPropertyLong(wchar_t *propertyName, int64_t *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ */
 void SCAPropertyLong(wchar_t *propertyName, int64_t *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a float.
+ * @fn void SCAPropertyFloat(wchar_t *propertyName, float *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with float.
+ */
 void SCAPropertyFloat(wchar_t *propertyName, float *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a double.
+ * @fn void SCAPropertyDouble(wchar_t *propertyName, double *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with double.
+ */
 void SCAPropertyDouble(wchar_t *propertyName, double *value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a string of wide chars.
+ * @fn void SCAPropertyString(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param size Input: Maximum number of characters that can be returned.
+ *             Output: Actual number of characters returned or size needed to hold entire value.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_WARNING, if the data was truncated.
+ *                                The buffer size needs to be increased and the call repeated with the
+ *                                larger buffer.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCACC_WARNING, if the data was truncated
+ *               SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with wchar_t.
+ */
 void SCAPropertyString(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a string of chars.
+ * @fn void SCAPropertyCString(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param size Input: Maximum number of characters that can be returned.
+ *             Output: Actual number of characters returned or size needed to hold entire value.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_WARNING, if the data was truncated.
+ *                                The buffer size needs to be increased and the call repeated with the
+ *                                larger buffer.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCACC_WARNING, if the data was truncated
+ *               SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with char.
+ */
 void SCAPropertyCString(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a pointer to a struct.
+ * @fn void SCAPropertyStruct(wchar_t *propertyName, void **value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with DataObject.
+ */
 void SCAPropertyStruct(wchar_t *propertyName, void **value, int *compCode, int *reason);
 
+/**
+ * Get the configured value for a Property as a DataObject.
+ * @fn void SCAPropertyDataObject(wchar_t *propertyName, DATAOBJECT *value, int *compCode, int *reason)
+ * @param propertyName Name of the Property value to obtain.
+ * @param value Configured value of the property.
+ * @param compCode SCACC_OK, if the call is successful.
+ *                 SCACC_ERROR, otherwise – see reason for details.
+ * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
+ *                                   is incompatible with DataObject.
+ */
 void SCAPropertyDataObject(wchar_t *propertyName, DATAOBJECT *value, int *compCode, int *reason);
 
 /**
@@ -167,7 +320,7 @@ void SCAPropertyDataObject(wchar_t *propertyName, DATAOBJECT *value, int *compCo
  *                 SCACC_ERROR, otherwise – see reason for details.
  * @param reason SCA_DATA_TRUNCATED if the response data was truncated.
  */
- void SCAGetReplyMessage(SCAREF token, int *bufferLen, char *buffer, int *compCode, int *reason);
+void SCAGetReplyMessage(SCAREF token, int *bufferLen, char *buffer, int *compCode, int *reason);
 
 /**
  * Retrieve the details of a business fault received in response to an operation invocation.
@@ -210,8 +363,8 @@ void SCAGetFaultMessage(SCAREF token,
  *                             int *reason)
  * @param serviceName Name of the Service of the component for which the fault is being returned.
  * @param operationName Name of the operation of the Service for which the fault is being returned.
- * @faultName Name of the business fault
- * @bufferLen Length of the fault message buffer.
+ * @param faultName Name of the business fault
+ * @param bufferLen Length of the fault message buffer.
  * @param buffer Fault message.
  * @param compCode SCACC_OK, if the call is successful.
  *                 SCACC_ERROR, otherwise – see reason for details.
@@ -220,7 +373,7 @@ void SCAGetFaultMessage(SCAREF token,
  *                                   operationName is not defined for the Service or the faultName is
  *                                   not defined for the operation.
  */
- void SCASetFaultMessage(wchar_t *serviceName,
+void SCASetFaultMessage(wchar_t *serviceName,
                         wchar_t *operationName,
                         wchar_t *faultName,
                         int bufferLen,
@@ -270,7 +423,7 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
  *                         wchar_t *operationName,
  *                         int inputMsgLen,
  *                         void *inputMsg,
- *                         void (*handler)(short);
+ *                         void (*handler)(short),
  *                         int *compCode,
  *                         int *reason)
  * @param token Token returned by prior SCAGetReference() or SCAGetReferences(), SCASelf()
@@ -285,11 +438,11 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
  *               SCA_PARAMETER_ERROR if the operationName is not defined for the interface.
  *               SCA_SERVICE_UNAVAILABLE if the provider for the interface is no longer operational.
  */
- void SCAInvokeAsync(SCAREF token,
+void SCAInvokeAsync(SCAREF token,
                     wchar_t *operationName,
                     int inputMsgLen,
                     void *inputMsg,
-                    void (*handler)(short);
+                    void (*handler)(short),
                     int *compCode,
                     int *reason);
 
@@ -312,7 +465,7 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
  *               SCA_PARAMETER_ERROR if the operationName is not defined for the interface.
  *               SCA_SERVICE_UNAVAILABLE if the provider for the interface is no longer operational.
  */
- void SCAInvokePoll(SCAREF token,
+void SCAInvokePoll(SCAREF token,
                    wchar_t *operationName,
                    int inputMsgLen,
                    void *inputMsg,
@@ -321,7 +474,7 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
 
 /**
  * Determine if a response to a long running operation request has been received.
- * @fn void SCACheckResponse(SCAREF token, short *responseType int *compCode, int *reason)
+ * @fn void SCACheckResponse(SCAREF token, short *responseType, int *compCode, int *reason)
  * @param token Token returned by prior SCALocate(), SCALocateMultiple(), SCASelf()
  *              or SCAGetCallback() call.
  * @param responseType Type of response received.
@@ -329,7 +482,7 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
  *                 SCACC_ERROR, otherwise – see reason for details.
  * @param reason SCA_PARAMETER_ERROR if there is no outstanding operation for this Reference.
  */
-void SCACheckResponse(SCAREF token, short *responseType int *compCode, int *reason); 
+void SCACheckResponse(SCAREF token, short *responseType, int *compCode, int *reason); 
 
 /**
  * Tell the SCA runtime it has completed callback processing and the EndPointrReference can be released.
@@ -346,12 +499,12 @@ void SCACancelInvoke(SCAREF token, int *compCode, int *reason);
  * Access a Service before invoking any operations of the Service.
  * @fn void SCAEntryPoint(wchar_t *serviceURI,
  *                        wchar_t *domainURI,
- *                        SCAREF *referenceToken,
+ *                        SCAREF *serviceToken,
  *                        int *compCode,
  *                        int *reason)
  * @param serviceURI URI of the Service to access.
  * @param domainURI URI of the SCA domain.
- * @param referenceToken Token to be used in subsequent SCAInvoke() calls.
+ * @param serviceToken Token to be used in subsequent SCAInvoke() calls.
  *                       This will be NULL if the Service cannot be found.
  * @param compCode SCACC_OK, if the call is successful.
  *                 SCACC_ERROR, otherwise – see reason for details.
@@ -360,7 +513,7 @@ void SCACancelInvoke(SCAREF token, int *compCode, int *reason);
  */
 void SCAEntryPoint(wchar_t *serviceURI,
                    wchar_t *domainURI,
-                   SCAREF *referenceToken,
+                   SCAREF *serviceToken,
                    int *compCode,
                    int *reason);
 
