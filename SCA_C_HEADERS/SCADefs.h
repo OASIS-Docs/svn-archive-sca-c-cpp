@@ -1,12 +1,12 @@
-/*
+/** @file 
  * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
+ * 
+ * This file contains definitions used in the SCA API.
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 19 March 2009
  */
- 
-/** @file */
-
-#ifndef _SCADEFS_H_
-#define	_SCADEFS_H_
 
 /**
  * Opaque token for identifying a Service or Reference instance.
@@ -62,5 +62,3 @@ typedef void *SCAREF;
  * A fault message has been received for a long running operation.
  */
 #define SCA_FAULT_MESSAGE  2
-	
-#endif /* _SCADEFS_H_ */

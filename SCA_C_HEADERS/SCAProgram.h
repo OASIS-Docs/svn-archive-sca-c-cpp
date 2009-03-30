@@ -1,14 +1,12 @@
-/*
+/** @file 
  * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
+ * 
+ * This file contains the SCA API functions declarations for implementing components in programs.
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 19 March 2009
  */
-
-/** @file 
- * This file contains the SCA API functions declarations for implementing component in programs.
- */
-
-#ifndef _SCA_PROG_H_
-#define	_SCA_PROG_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -70,5 +68,3 @@ void SCAMessageOut(wchar_t *serviceName,
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* _SCA_PROG_H_ */

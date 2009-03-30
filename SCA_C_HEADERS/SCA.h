@@ -1,15 +1,12 @@
-/*
+/** @file
  * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
+ * 
+ * This file contains the SCA API functions declarations for implementing SCA components and clients.
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 19 March 2009
  */
-
-/** @file
- * This file contains the SCA API functions declarations for accessing context
- * information for SCA modules and components.
- */
-
-#ifndef _SCA_H_
-#define	_SCA_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -506,5 +503,3 @@ void SCAEntryPoint(wchar_t *serviceURI,
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* _SCA_H_ */
