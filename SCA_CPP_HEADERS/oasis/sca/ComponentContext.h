@@ -3,9 +3,6 @@
  * OASIS trademark, IPR and other policies apply.
  */
 
-#ifndef _oasis_sca_ComponentContext_h_
-#define _oasis_sca_ComponentContext_h_
-
 namespace oasis {
     namespace sca {
             
@@ -107,5 +104,3 @@ namespace oasis {
     
     } // namespace sca
 } // namespace oasis 
-
-#endif /* _oasis_sca_ComponentContext_h_ */

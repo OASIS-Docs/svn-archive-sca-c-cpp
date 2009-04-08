@@ -2,9 +2,6 @@
  * Copyright(C) OASIS(R) 2006,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
- 
-#ifndef _oasis_sca_RefCountingPointer_h_
-#define _oasis_sca_RefCountingPointer_h_
 
 namespace oasis {
     namespace sca {
@@ -84,4 +81,3 @@ namespace oasis {
     } // namespace sca
 } // namespace oasis 
 
-#endif /* _oasis_sca_RefCountingPointer_h_ */
