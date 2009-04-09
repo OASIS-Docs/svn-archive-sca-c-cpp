@@ -73,7 +73,7 @@ void SCAInvoke(SCAREF token,
                wchar_t *operationName,
                int inputMsgLen,
                void *inputMsg,
-               int outputMsgLen,
+               int *outputMsgLen,
                void *outputMsg,
                int *compCode,
                int *reason);
