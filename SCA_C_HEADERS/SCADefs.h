@@ -45,9 +45,17 @@ typedef void *SCAREF;
  */
 #define SCA_DATA_TRUNCATED         3
 /**
+ * One of the paramaters has an incorrect value.
+ */
+#define SCA_PARAMATER_ERROR        4
+/**
  * Only one outstanding long running operation is allowed on a reference or callback at one time.
  */
- #define SCA_BUSY                   4
+ #define SCA_BUSY                  5
+/**
+ * The SCA runtime detected an error with a component or composite definition or implementation.
+ */
+#define SCA_RUNTIME_ERROR          6
 
 /* Response Types */
 /**
