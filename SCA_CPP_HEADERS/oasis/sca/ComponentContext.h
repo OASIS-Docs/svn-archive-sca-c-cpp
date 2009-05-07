@@ -1,6 +1,10 @@
 /*
  * Copyright(C) OASIS(R) 2006,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
+ * 
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 19 March 2009
  */
 
 namespace oasis {
@@ -41,12 +45,12 @@ namespace oasis {
                 
         
                 /**
-                 * Used to get a list of service proxies implementing the interface defined for a Reference.
+                 * Used to get a vector of service proxies implementing the interface defined for a Reference.
                  * @param referenceName Name of the Reference to get an interface object for
-                 * @return List of pointers to ServiceProxy objects implementing the interface of the Reference.
-                 *         This list will be empty if referenceName is not defined for the component.
+                 * @return vector of pointers to ServiceProxy objects implementing the interface of the Reference.
+                 *         This will be empty if referenceName is not defined for the component.
                  */ 
-                virtual std::list<ServiceProxyPtr> getServices(const std::string& referenceName) const = 0;
+                virtual std::vector<ServiceProxyPtr> getServices(const std::string& referenceName) const = 0;
                 
                 
         
@@ -61,12 +65,12 @@ namespace oasis {
                 
         
                 /**
-                 * Used to to get a list of ServiceReferences for a Reference.
+                 * Used to to get a vector of ServiceReferences for a Reference.
                  * @param referenceName Name of the Reference to get an interface object for
-                 * @return List of ServiceReferences for the Reference.
+                 * @return vector of ServiceReferences for the Reference.
                  *         This will be empty if referenceName is not defined for the component.
                  */ 
-                virtual std::list<ServiceReferencePtr> getServiceReferences(const std::string& referenceName) const = 0;
+                virtual std::vector<ServiceReferencePtr> getServiceReferences(const std::string& referenceName) const = 0;
                                 
                 
         

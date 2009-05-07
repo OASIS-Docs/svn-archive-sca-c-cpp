@@ -1,6 +1,10 @@
 /*
  * Copyright(C) OASIS(R) 2006,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
+ * 
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 19 March 2009
  */
 
 namespace oasis {
