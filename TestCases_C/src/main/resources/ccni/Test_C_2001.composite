@@ -6,7 +6,8 @@
  *   
 -->
 <!--
- Tests that a component implementation implments all of the operations of it service.
+ Tests that all functions of a service interface of a component are implemented by the
+ component implementation.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://oasis/tests"
@@ -26,7 +27,7 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.cc module="Service1SupersetImpl2" path="bin\" componentType="Service1SupersetImpl2"/>
+		<implementation.c module="Service1SupersetImpl2" path="bin\" componentType="Service1SupersetImpl2"/>
         <service name="Service1">
         	<interface.c header="test\Service1Superset.h" remotable="true"/>
         </service>
