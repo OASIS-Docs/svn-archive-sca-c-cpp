@@ -11,7 +11,7 @@
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://oasis/tests"
            xmlns:test="http://oasis/tests"
-           name="TEST_C_2002">
+           name="TEST_C_2003">
            
     <component name="TestClient">
 		<implementation.c module="C_0001_Client" path="bin\" componentType="C_0001_Client"/>
@@ -22,7 +22,7 @@
         <reference name="reference1" target="TestComponent1/Service1">
         	<interface.c header="test\Service1.h" remotable="true" multiplicity="0..1"/>
         </reference>
-        <property name="testName">C_2002</property>
+        <property name="testName">C_2003</property>
     </component>
 
     <component name="TestComponent1">
@@ -37,7 +37,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service1Impl12" path="bin\" componentType="Service1Imp13"/>
+		<implementation.c module="Service1Impl3" path="bin\" componentType="Service1Imp13"/>
         <service name="Service1">
         	<interface.c header="test\Service1.h" remotable="true"/>
         </service>
