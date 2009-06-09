@@ -62,7 +62,7 @@ char *invokeTest(const char *input) {
 						strcat(result, "Multiple services");
 						break;
 					case (SCA_PARAMATER_ERROR):
-						strcat(result, "Incorrect paramater value");
+						strcat(result, "Incorrect parameter value");
 						break;
 					default:
 						strcat(result, "Other error");
