@@ -9,8 +9,8 @@
  Tests that a runtime supports composite scoped implementations.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-           targetNamespace="http://oasis/tests"
-           xmlns:test="http://oasis/tests"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_C_2003">
            
     <component name="TestClient">

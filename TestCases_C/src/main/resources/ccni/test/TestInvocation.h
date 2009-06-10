@@ -11,13 +11,13 @@
  *
  */
 
-/* @WebFault(name="TestException", targetNamespace="http://oasis/tests") */
+/* @WebFault(name="TestException", targetNamespace="http://test.sca.oasisopen.org/") */
 struct TestExceptionMsg {
    char faultInfo[255];
 };
 
 /*
- * @WebService(targetNamespace="http://oasis/tests")
+ * @WebService(targetNamespace="http://test.sca.oasisopen.org/")
  * @Remotable
  */
 

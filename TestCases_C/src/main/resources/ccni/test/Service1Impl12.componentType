@@ -8,8 +8,8 @@
 
 <!-- A simple componentType which provides a single service -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-              targetNamespace="http://oasis/tests"
-              xmlns:sample="http://oasis/tests"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Impl12">
    <implementation.c module="Service1Impl12" path="bin\" componentType="Service1Imp12" scope="composite"/>
    <service name="Service1">

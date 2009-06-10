@@ -7,8 +7,8 @@
 -->
 <!-- A simple componentType which provides a single service and 1 references -->
 <comonentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-              targetNamespace="http://oasis/tests"
-              xmlns:sample="http://oasis/tests"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Impl15">
    <service name="Service1">
       <interface.c header="test\Service1.h" remotable="true" />
