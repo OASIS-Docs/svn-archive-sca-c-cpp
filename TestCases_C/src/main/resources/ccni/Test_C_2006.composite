@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that only functions included in a service interface can be invoked.
+ Tests that only functions included in a callback interface can be invoked.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://oasis/tests"

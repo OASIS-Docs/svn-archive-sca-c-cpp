@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ASCII"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *    
+-->
+<!-- sca-contribution for C_2008 contribution -->
+<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              xmlns:ccni="http://oasis/ccni">
+
+	<export namespace="http://oasis/tests"/> 	<!-- Contributions namespace 1 -->
+	<export namespace="http://oasis/tests2"/> 	<!-- Contributions namespace 2 -->
+	<export namespace="http://test/"/> 			<!-- WSDL namespace -->
+	<import.c name="ccni" location="ccni:ccni_main"/>	<!-- C import -->
+	
+</contribution>

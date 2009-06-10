@@ -55,3 +55,12 @@ char *callback1(const char *input) {
 	strcat(result, " callback1 invoked");
 	return result;
 };
+
+char *callback2(const char *input) {
+	char *result;
+
+	result = (char *)malloc(255);  /* infrastructure must free this */
+	strcpy(result, serviceName);
+	strcat(result, " callback2 invoked");
+	return result;
+};

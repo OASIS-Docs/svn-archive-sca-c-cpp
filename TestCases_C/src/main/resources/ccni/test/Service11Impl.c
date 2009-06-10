@@ -20,7 +20,7 @@
 /* @Property */
 char serviceName[50];
 
-char *function1(const char *input) {
+char *operation1(const char *input) {
 	char *result;
 
 	result = (char *)malloc(255);  /* infrastructure must free this */

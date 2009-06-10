@@ -32,14 +32,18 @@
         </service>
         <property name="serviceName">service1</property>
         <reference name="Reference1" target="TestComponent2/Service11">
-        	<interface.c header="test\Service1.h" remotable="true"/>
+         	<interface.c header="test\Service11.h" remotable="true" >
+            	<function name="operation2" />
+         	</interface.c>
         </reference>
     </component>
 
     <component name="TestComponent2">
 		<implementation.c module="Service11Imp" path="bin\" componentType="Service11Imp"/>
         <service name="Service11">
-        	<interface.c header="test\Service11.h" remotable="true"/>
+         	<interface.c header="test\Service11.h" remotable="true" >
+            	<function name="operation2" />
+         	</interface.c>
         </service>
         <property name="serviceName">service2</property>
     </component>
