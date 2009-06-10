@@ -7,11 +7,11 @@
 -->
 <!-- sca-contribution for C_2008 contribution -->
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-              xmlns:ccni="http://oasis/ccni">
+              xmlns:scat="http://docs.oasis-open.org/ns/opencsa/scatests/200903/"">
 
 	<export namespace="http://oasis/tests"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://oasis/tests2"/> 	<!-- Contributions namespace 2 -->
 	<export namespace="http://test/"/> 			<!-- WSDL namespace -->
-	<import.c name="ccni" location="ccni:ccni_main"/>	<!-- C import -->
+	<import.c name="ccni" location="scat:ccni"/>	<!-- C import -->
 	
 </contribution>
