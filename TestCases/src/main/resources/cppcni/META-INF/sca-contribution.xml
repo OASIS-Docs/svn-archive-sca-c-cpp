@@ -7,11 +7,11 @@
 -->
 <!-- sca-contribution for cppcni contribution -->
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-              xmlns:cppcni="http://oasis/cppcni">
+              xmlns:scat="http://docs.oasis-open.org/ns/opencsa/scatests/200903/">
 
 	<export namespace="http://oasis/tests"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://oasis/tests2"/> 	<!-- Contributions namespace 2 -->
 	<export namespace="http://test/"/> 			<!-- WSDL namespace -->
-	<export.cpp name="cppcni:cppcni_main"/>		<!-- C++ export -->
+	<export.cpp name="scat:cppcni"/>			<!-- C++ export -->
 	
 </contribution>
