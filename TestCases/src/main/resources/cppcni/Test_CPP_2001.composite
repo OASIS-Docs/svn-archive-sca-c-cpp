@@ -9,8 +9,8 @@
  Tests that a component implementation implments all of the operations of it service.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
-           targetNamespace="http://oasis/tests"
-           xmlns:test="http://oasis/tests"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_CPP_2001">
            
     <component name="TestClient">

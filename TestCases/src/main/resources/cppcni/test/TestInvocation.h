@@ -16,7 +16,7 @@
 
 /*
  * @Remotable
- * @WebService(targetNamespace="http://oasis/tests")
+ * @WebService(targetNamespace="http://test.sca.oasisopen.org/")
  */
 class TestInvocation {
 public:

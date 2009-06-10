@@ -13,7 +13,7 @@
 
 #include <string>
 
-// @WebFault(name="TestException", targetNamespace="http://oasis/tests")
+// @WebFault(name="TestException", targetNamespace="http://test.sca.oasisopen.org/")
 class TestException {
 private:
 	std::string faultData;
