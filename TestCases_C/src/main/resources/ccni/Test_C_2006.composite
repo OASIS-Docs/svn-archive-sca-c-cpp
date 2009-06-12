@@ -34,17 +34,17 @@
         <reference name="Reference1" target="TestComponent2/Service12">
         	<interface.c header="test\Service12.h"
       			callbackHeader="test\Service12Callback.h" remotable="true">
-      	  		<callbackFunction name="operation2" />
+      	  		<callbackFunction name="callback2" />
         	</interface.c>
         </reference>
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service12Imp" path="bin\" componentType="Service12Imp"/>
+		<implementation.c module="Service12Impl" path="bin\" componentType="Service12Impl"/>
         <service name="Service12">
         	<interface.c header="test\Service12.h"
       			callbackHeader="test\Service12Callback.h" remotable="true">
-      			<callbackFunction name="operation2" />
+      			<callbackFunction name="callback2" />
         	</interface.c>
         </service>
         <property name="serviceName">service2</property>

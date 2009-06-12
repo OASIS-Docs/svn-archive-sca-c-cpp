@@ -21,7 +21,7 @@
     <reference name="reference1">
     	<interface.c header="test\Service12.h"
     		callbackHeader="test\Service12Callback.h" remotable="true">
-      	<callbackFunction name="operation2" />
+      	<callbackFunction name="callback2" />
       </interface.c>
     </reference>
 
