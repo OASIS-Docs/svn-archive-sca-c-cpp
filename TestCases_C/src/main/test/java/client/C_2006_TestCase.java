@@ -8,17 +8,17 @@ package client;
 import testClient.TestInvocation;
 
 /**
- * Client for C_2005_TestCase
- * Tests that only functions included in a service interface can be invoked.
+ * Client for C_2006_TestCase
+ * Tests that only functions included in a callback interface can be invoked.
  */
-public class C_2005_TestCase extends BaseJAXWSTestCase {
+public class C_2006_TestCase extends BaseJAXWSTestCase {
 
- 
+	
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		= this.getClass().getSimpleName().substring(0, 6);
     	config.input 			= "request";
-    	config.output[0] 			= config.testName + " " + config.input + " Test service got an error during execution: Incorrect parameter value";
+    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked Test service got an error during execution: Incorrect parameter value";
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
@@ -27,4 +27,4 @@ public class C_2005_TestCase extends BaseJAXWSTestCase {
     	return config;
     }
     
-} // end class Test_C_2005
+} // end class Test_C_2006

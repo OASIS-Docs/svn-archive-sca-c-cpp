@@ -6,10 +6,9 @@
  */
 
 /**
- * C component implementation with
- * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service1
- * reference gets called when service1 operation1 is invoked
+ * C component implementation with a static variable and composite scope
+ * 1 service with interface Service1
+ * 0 references
  * @author Bryan Aupperle
  *
  */
@@ -23,7 +22,7 @@
 /* @Property */
 char serviceName[50];
 
-char static[2] = "a";
+char staticStr[2] = "a";
 
 char *operation1(const char *input) {
 	int compCode, reason, size = 50;
@@ -34,7 +33,7 @@ char *operation1(const char *input) {
 	result = (char *)malloc(255);  /* infrastructure must free this */
 	strcpy(result, serviceName);
 	strcat(result, " operation1 invoked ");
-	strcat(result, static);
-	static[0]++;
+	strcat(result, staticStr);
+	staticStr[0]++;
 	return result;
 };

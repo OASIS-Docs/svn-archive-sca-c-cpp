@@ -15,16 +15,16 @@
            
     <component name="TestClient">
 		<implementation.c library="false" module="C_0003_Client" path="bin\"
-		    componentType="C_0001_Client"/>
+		    componentType="C_0003_Client"/>
 		<service name="TestInvocation">
         	<interface.c header="test\TestInvocationP.h" remotable="true">
-            	<function name="invokeTest" />
+            	<function name="invokeTest" input="invokeTest" output=invokeTestResponse"/>
         	</interface.c>			
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1P">
         	<interface.c header="test\Service1P.h" remotable="true" multiplicity="0..1">
-        		<function name="operation1" />
+        		<function name="operation1" input="operation1" output="operation1Response"/>
         	</interface.c>
         </reference>
         <property name="testName">C_2010</property>
@@ -35,7 +35,7 @@
 		    componentType="Service1ImplP"/>
         <service name="Service1P">
         	<interface.c header="test\Service1P.h" remotable="true">
-        	    <function name="operation1" />
+        	    <function name="operation1" input="operation1" output="operation1Response"/>
         	</interface.c>
         </service>
         <property name="serviceName">service1</property>

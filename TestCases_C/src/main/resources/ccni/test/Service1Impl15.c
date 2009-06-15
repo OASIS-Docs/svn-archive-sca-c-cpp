@@ -23,8 +23,6 @@ char serviceName[50];
 
 /* @Reference(name="reference1", interfaceHeader="Service11.h") */
 
-char result[255];
-
 char *operation1(const char *input) {
 	SCAREF serviceToken;
 	int compCode, reason, size = 50;
@@ -55,7 +53,7 @@ char *operation1(const char *input) {
 
 		case (SCACC_OK):
 			strcpy(result, serviceName);
-			strcat(result, " operation1 invoked");
+			strcat(result, " operation1 invoked ");
 			strcat(result, response1);
 			break;
 

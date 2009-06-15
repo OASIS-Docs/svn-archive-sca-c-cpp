@@ -25,8 +25,6 @@ char serviceName[50];
 
 /* @Reference(name="reference1", interfaceHeader="Service12.h") */
 
-char result[255];
-
 char *operation1(const char *input) {
 	SCAREF serviceToken;
 	int compCode, reason, size = 50;

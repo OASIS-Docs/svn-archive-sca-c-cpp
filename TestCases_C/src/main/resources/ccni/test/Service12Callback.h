@@ -26,4 +26,4 @@ char *callback1(const char *input);
  * @return - output data as a string
  */
 /* @Operation */
-char *operation2(const char *input);
+char *callback2(const char *input);

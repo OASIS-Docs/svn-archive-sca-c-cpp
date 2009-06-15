@@ -5,15 +5,16 @@
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
-<!-- A simple componentType implemented as a program which provides a single service 
-     and no references
--->
+
+<!-- A simple componentType which provides a single service -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              name="Service1ImplP">
-   <service name="Service1P">
-      <interface.c header="test\Service1P.h" remotable="true" />
+              name="Service11ImplP">
+   <service name="Service11P">
+      <interface.c header="test\Service11P.h" remotable="true" >
+         <function name="operation1" input="operation1" output="operation1Response"/>      
+      </interface.c>
    </service>
 
    <property name="serviceName" type="string"/>

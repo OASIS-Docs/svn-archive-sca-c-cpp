@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+
+<!-- A simple componentType which provides a single service and a single (1..1) reference with a
+     callback -->
+<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="Service1Callback12ImplP">
+   <service name="Service1P">
+      <interface.c header="test\Service1P.h" remotable="true" >
+         <function name="operation1" input="operation1" output="operation1Response"/>      
+      </interface.c>
+   </service>
+
+   <property name="serviceName" type="string"/>
+   
+    <reference name="reference1">
+    	<interface.c header="test\Service12P.h"
+    		callbackHeader="test\Service12CallbackP.h" remotable="true">
+          <function name="operation1" />
+      	  <callbackFunction name="callback1" input="callback1" output="callback1Response"/>
+      </interface.c>
+    </reference>
+
+</componentType>
+              
