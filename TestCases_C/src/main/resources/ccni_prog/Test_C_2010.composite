@@ -18,7 +18,7 @@
 		    componentType="C_0003_Client"/>
 		<service name="TestInvocation">
         	<interface.c header="test\TestInvocationP.h" remotable="true">
-            	<function name="invokeTest" input="invokeTest" output=invokeTestResponse"/>
+            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
         	</interface.c>			
 			<binding.ws/>
 		</service>
