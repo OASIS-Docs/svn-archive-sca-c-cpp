@@ -10,13 +10,13 @@
      callback -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Callback12Impl">
    <service name="Service1">
       <interface.c header="test\Service1.h" remotable="true" />
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
     <reference name="reference1">
     	<interface.c header="test\Service12.h"

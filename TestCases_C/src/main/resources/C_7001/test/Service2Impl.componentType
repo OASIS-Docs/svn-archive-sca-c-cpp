@@ -9,13 +9,13 @@
 <!-- A simple componentType which provides a single service and single incompatible referenc -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service2Impl">
    <service name="Service2">
       <interface.c header="test\Service2.h" remotable="true" />
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
 </componentType>
               

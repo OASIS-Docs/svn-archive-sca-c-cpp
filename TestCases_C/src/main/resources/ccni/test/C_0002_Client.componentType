@@ -7,14 +7,14 @@
 -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="C_0002_Client">
 
 	<service name="TestInvocation">
 		<interface.c interface="test\TestInvocation.h" remotable="true" />
 	</service>
 	
-	<property name="testName" type="string"/>
+	<property name="testName" type="test:boundedString50"/>
            
     <reference name="reference1" multiplicity="0..1">
     	<interface.c header="test\Service1Superset.h" remotable="true" />

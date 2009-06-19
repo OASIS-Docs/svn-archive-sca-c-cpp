@@ -11,14 +11,14 @@
 -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service5ImplP">
    <service name="Service5P">
       <interface.c header="test\Service5P.h"
       	callbackHeader="test\Service5CallbackP.h" remotable="true" />
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
 </componentType>
               

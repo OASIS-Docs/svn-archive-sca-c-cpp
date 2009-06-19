@@ -8,13 +8,13 @@
 <!-- A simple componentType which provides a single local service and no references -->
 <comonentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service15Impl">
    <service name="Service15">
       <interface.c header="test\Service15.h" />
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
 </componentType>
               

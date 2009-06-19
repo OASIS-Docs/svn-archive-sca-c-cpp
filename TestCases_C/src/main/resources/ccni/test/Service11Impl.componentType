@@ -9,7 +9,7 @@
 <!-- A simple componentType which provides a single service -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service11Impl">
    <service name="Service11">
       <interface.c header="test\Service11.h" remotable="true" >
@@ -17,7 +17,7 @@
       </interface.c>
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
 </componentType>
               

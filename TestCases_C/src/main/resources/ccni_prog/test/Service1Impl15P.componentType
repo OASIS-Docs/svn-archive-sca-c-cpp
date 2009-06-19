@@ -8,7 +8,7 @@
 <!-- A simple componentType which provides a single service and 1 references -->
 <comonentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Impl15P">
    <service name="Service1P">
       <interface.c header="test\Service1P.h" remotable="true" >
@@ -16,7 +16,7 @@
       </interface.c>
    </service>
 
-   <property name="serviceName" type="string"/>
+   <property name="serviceName" type="test:boundedString50"/>
    
     <reference name="reference1">
         <interface.c header="test\Service11P.h" remotable="true" >
