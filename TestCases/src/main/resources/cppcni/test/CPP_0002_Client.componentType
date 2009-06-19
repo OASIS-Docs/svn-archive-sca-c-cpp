@@ -7,14 +7,14 @@
 -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
               name="CPP_0002_Client">
 
 	<service name="TestInvocation">
 		<interface.cpp header="test\TestInvocation.h" remotable="true" />
 	</service>
 	
-	<property name="testName" type="string"/>
+	<property name="testName" type="xsd:string"/>
            
     <reference name="reference1">
     	<interface.cpp header="test\Service1Superset.h" remotable="true" multiplicity="0..1"/>
