@@ -29,11 +29,17 @@
         </restriction>
     </simpleType>
 
+    <simpleType name="boundedHex4">
+        <restriction base="hexBinary">
+            <length value="4"/>
+        </restriction>
+    </simpleType>
+
     <!-- A complex type -->
     <complexType name="ComplexType1">
         <sequence>
-	        <element name="firstData" type="string" />
-            <element name="secondData" type="string" />
+	        <element name="firstData" type="test:boundedString50" />
+            <element name="secondData" type="test:boundedString50" />
         </sequence>
     </complexType>
            
