@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -20,7 +20,7 @@ char testName[50];
 /* @Reference(name="reference1", interfaceHeader="Service1.h", required="false") */
 
 struct TestExceptionMsg testFault;
-	
+
 char *invokeTest(const char *input) {
 	SCAREF serviceToken;
 	int compCode, reason, size = 50;
@@ -30,7 +30,7 @@ char *invokeTest(const char *input) {
 	SCAPropertyCString(L"testName", &pTestName, &size, &compCode, &reason);
 
 	result = (char *)malloc(255);  /* infrastructure must free this */
-	
+
 	SCAGetReference(L"reference1", &serviceToken, &compCode, &reason);
 	if (serviceToken) {
 		size = 255;
@@ -40,18 +40,18 @@ char *invokeTest(const char *input) {
 		switch (compCode) {
 			case (SCACC_FAULT):
 				size = 255;
-				SCAGetFaultMessage(serviceToken, &size, &pFaultName, response1, &compCode, &reason);
+				SCAGetFaultMessage(serviceToken, &size, &pFaultName, (void *)response1, &compCode, &reason);
 
 				strcpy(result, "Test service got a fault during execution: ");
 				wcstombs(faultTemp, faultName, 25);
 				strcat(result, faultTemp);
 				strcat(result, " - ");
 				strcat(result, response1);
-				SCASetFaultMessage(L"", L"", L"TestException", strlen(result), result, &compCode, &reason);
+				SCASetFaultMessage(L"", L"", L"TestException", strlen(result), (void *)result, &compCode, &reason);
 
 				result[0] = '\0';
 				break;
-	
+
 			case (SCACC_ERROR):
 				strcpy(result, "Test service got an error during execution: ");
 				switch (reason) {
@@ -67,7 +67,7 @@ char *invokeTest(const char *input) {
 					default:
 						strcat(result, "Other error");
 				}
-				SCASetFaultMessage(L"", L"", L"TestFault", strlen(result), result, &compCode, &reason);
+				SCASetFaultMessage(L"", L"", L"TestFault", strlen(result), (void *)result, &compCode, &reason);
 
 				result[0] = '\0';
 				break;
@@ -90,7 +90,7 @@ char *invokeTest(const char *input) {
 		strcat(result, " ");
 		strcat(result, input);
 		strcat(result, "  no invocation");
-	}			
+	}
 
 	return result;
 };

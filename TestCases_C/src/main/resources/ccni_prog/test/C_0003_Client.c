@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -50,19 +50,19 @@ main () {
 			switch (compCode) {
 				case (SCACC_FAULT):
 					size = 255;
-					SCAGetFaultMessage(serviceToken, &size, &pFaultName, response1, &compCode, &reason);
+					SCAGetFaultMessage(serviceToken, &size, &pFaultName, (void *)response1, &compCode, &reason);
 
 					strcpy(response.result, "Test service got a fault during execution: ");
 					wcstombs(faultTemp, faultName, 25);
 					strcat(response.result, faultTemp);
 					strcat(response.result, " - ");
 					strcat(response.result, response1);
-					SCASetFaultMessage(L"", L"", L"TestException", strlen(response.result), response.result,
+					SCASetFaultMessage(L"", L"", L"TestException", strlen(response.result), (void *)response.result,
 					                   &compCode, &reason);
 
 					response.result[0] = '\0';
 					break;
-	
+
 				case (SCACC_ERROR):
 					strcpy(response.result, "Test service got an error during execution: ");
 					switch (reason) {
@@ -78,7 +78,7 @@ main () {
 						default:
 							strcat(response.result, "Other error");
 					}
-					SCASetFaultMessage(L"", L"", L"TestFault", strlen(response.result), response.result,
+					SCASetFaultMessage(L"", L"", L"TestFault", strlen(response.result), (void *)response.result,
 					                   &compCode, &reason);
 
 					response.result[0] = '\0';
@@ -102,9 +102,9 @@ main () {
 			strcat(response.result, " ");
 			strcat(response.result, request.input);
 			strcat(response.result, "  no invocation");
-		}			
+		}
 
-        SCAMessageOut(myService, myOperation, sizeof(struct invokeTestResponse),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct invokeTestResponse),(void *)&response,
                       &compCode, &reason);
     }
 };
