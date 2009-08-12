@@ -9,8 +9,8 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_2009_TestCase
- * Tests that a component with a <implementation.c/> with two <function/> with identical @name
- * attribute values is rejected.
+ * Tests that a component with a <implementation.c/> with two <function/> elements with identical
+ * @name attribute values is rejected.
  */
 public class C_2009_TestCase extends BaseJAXWSTestCase {
 
