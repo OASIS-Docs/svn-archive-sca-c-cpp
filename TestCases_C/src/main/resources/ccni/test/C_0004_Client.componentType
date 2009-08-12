@@ -8,7 +8,7 @@
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              name="C_0003_Client">
+              name="C_0004_Client">
 
 	<service name="TestInvocation">
 		<interface.c interface="test\TestInvocation.h" remotable="true" />
