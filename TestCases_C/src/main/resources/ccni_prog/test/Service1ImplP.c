@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -14,7 +14,7 @@
  *
  */
 
-#include "Service1p.h"
+#include "Service1P.h"
 #include "SCA.h"
 
 /* @Property */
@@ -29,7 +29,7 @@ main () {
 	char *pServiceName = serviceName;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
-	
+
     SCAService(myService, &compCode, &reason);
 
     SCAOperation(myOperation, &compCode, &reason);
@@ -40,7 +40,7 @@ main () {
 		strcpy(response.result, serviceName);
 		strcat(response.result, " operation1 invoked");
 
-        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response,
                       &compCode, &reason);
     }
 };

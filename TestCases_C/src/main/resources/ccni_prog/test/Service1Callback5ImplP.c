@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -23,7 +23,7 @@
 /* @Property */
 char serviceName[50];
 
-/* @Reference(name="reference1", interfaceHeader="Service5.h") */
+/* @Reference(name="reference1", interfaceHeader="Service5P.h") */
 
 char result[255];
 
@@ -38,7 +38,7 @@ main () {
 	char *pServiceName = serviceName, response1[255];
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
-	
+
     SCAService(myService, &compCode, &reason);
 
     SCAOperation(myOperation, &compCode, &reason);
@@ -55,11 +55,11 @@ main () {
 		strcpy(response.result, serviceName);
 		strcat(response.result, " operation1 invoked ");
 		strcat(response.result, response1);
-        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response,
                       &compCode, &reason);
     }
     else if (wcscmp(myService,L"Service5CallbackP") == 0 && wcscmp(myOperation,L"callback1") == 0) {
-        SCAMessageOut(myService, myOperation, sizeof(struct callback1Response),(void *)&cb_response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct callback1Response),(void *)&cb_response,
                       &compCode, &reason);
 		strcpy(cb_response.result, serviceName);
 		strcat(cb_response.result, " callback1 invoked");

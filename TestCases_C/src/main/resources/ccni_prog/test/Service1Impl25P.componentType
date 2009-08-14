@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!-- A simple componentType which provides a single service and 1 references -->
+<comonentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="Service1Impl25P">
+   <service name="Service1P">
+      <interface.c header="test\Service1P.h" remotable="true" >
+         <function name="operation1" input="operation1" output="operation1Response"/>      
+      </interface.c>
+   </service>
+
+   <property name="serviceName" type="test:boundedString50"/>
+   
+    <reference name="reference1">
+        <interface.c header="test\Service20P.h" remotable="true" >
+            <function name="operation1" input="operation1" output="operation1Response"/>      
+            <function name="operation2" input="operation2" output="operation2Response"/>      
+        </interface.c>
+    </reference>
+   
+</componentType>
+              
