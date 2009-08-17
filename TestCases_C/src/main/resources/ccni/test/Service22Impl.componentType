@@ -10,7 +10,7 @@
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service22Impl">
-   <service name="Service21">
+   <service name="Service22">
       <interface.c header="test\Service22.h" remotable="true" />
    </service>
 
