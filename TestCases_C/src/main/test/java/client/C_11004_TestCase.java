@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_11004_TestCase
- * Tests that a composite containing incorret implementation.c attribute valuess is rejected.
+ * Tests that a composite containing incorrect implementation.c attribute values is rejected.
  */
 public class C_11004_TestCase extends BaseJAXWSTestCase {
 
@@ -22,7 +22,7 @@ public class C_11004_TestCase extends BaseJAXWSTestCase {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni", "C_11001" };
+    	config.contributionNames	= new String[] { "ccni", "C_11004" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }

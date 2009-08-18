@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_11002_TestCase
- * Tests that a componentType containing incorret interface.c elements is rejected.
+ * Tests that a componentType containing incorrect interface.c elements is rejected.
  */
 public class C_11002_TestCase extends BaseJAXWSTestCase {
 
@@ -22,7 +22,7 @@ public class C_11002_TestCase extends BaseJAXWSTestCase {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni", "C_11001" };
+    	config.contributionNames	= new String[] { "ccni", "C_11002" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }

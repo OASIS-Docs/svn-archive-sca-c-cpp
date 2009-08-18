@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_11001_TestCase
- * Tests that a composite containing incorret interface.c elements is rejected.
+ * Tests that a composite containing incorrect interface.c elements is rejected.
  */
 public class C_11001_TestCase extends BaseJAXWSTestCase {
 

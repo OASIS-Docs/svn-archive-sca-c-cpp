@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_11005_TestCase
- * Tests that a contribution containing incorret import.c attributes is rejected.
+ * Tests that a contribution containing incorrect import.c attributes is rejected.
  */
 public class C_11005_TestCase extends BaseJAXWSTestCase {
 
@@ -22,7 +22,7 @@ public class C_11005_TestCase extends BaseJAXWSTestCase {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni", "C_11001" };
+    	config.contributionNames	= new String[] { "ccni", "C_11005" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }
