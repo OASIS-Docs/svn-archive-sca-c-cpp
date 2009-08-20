@@ -37,7 +37,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service22" path="bin\" componentType="Service22Impl"/>
+		<implementation.c module="Service22Impl" path="bin\" componentType="Service22Impl"/>
         <service name="Service22">
         	<interface.c header="test\Service22.h" remotable="true"/>
         </service>

@@ -5,7 +5,7 @@
 		Service1 interface
 	-->
 	<!--
-		WSDL for the Service1 interface
+		WSDL for the Service19 interface
 	-->
 <wsdl:definitions name="Service19Service"
 	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"

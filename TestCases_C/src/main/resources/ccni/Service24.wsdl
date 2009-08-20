@@ -5,9 +5,9 @@
 		Service1 interface
 	-->
 	<!--
-		WSDL for the Service22 interface
+		WSDL for the Service24 interface
 	-->
-<wsdl:definitions name="Service22Service"
+<wsdl:definitions name="Service24Service"
 	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
 	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<wsdl:types>
@@ -57,7 +57,7 @@
 		<wsdl:part name="operation2" element="tns:operation2" />
 	</wsdl:message>
 
-	<wsdl:portType name="Service22">
+	<wsdl:portType name="Service24">
 		<wsdl:operation name="operation1">
 			<wsdl:input message="tns:operation1" />
 			<wsdl:output message="tns:operation1Response" />
