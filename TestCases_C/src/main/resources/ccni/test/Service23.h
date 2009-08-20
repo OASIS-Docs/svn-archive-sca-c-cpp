@@ -6,7 +6,7 @@
  */
 
 /**
- * A test service interface with a function with a parameter struct type
+ * A test service interface with a function with parameter with names needing special mapping
  * @author Bryan Aupperle
  *
  */
