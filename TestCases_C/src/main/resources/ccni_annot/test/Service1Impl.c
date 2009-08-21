@@ -20,7 +20,6 @@
 /* @Property */
 char serviceName[50];
 
-/* @Service(interfaceHeader="test/Service1.h") */
 char *operation1(const char *input) {
 	int compCode, reason, size = 50;
 	char *pServiceName = serviceName, *result;

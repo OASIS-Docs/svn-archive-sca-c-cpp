@@ -11,7 +11,6 @@
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Impl12">
-   <implementation.c module="Service1Impl12" path="bin\" componentType="Service1Imp12" scope="composite"/>
    <service name="Service1">
       <interface.c header="test\Service1.h" remotable="true" />
    </service>

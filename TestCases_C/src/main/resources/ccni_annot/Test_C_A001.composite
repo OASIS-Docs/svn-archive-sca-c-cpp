@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that @Interface and @Service generate correct SCDL.
+ Tests that @Interface, @Service and @Property generate correct SCDL.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"

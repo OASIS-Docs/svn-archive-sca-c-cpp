@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_A001_TestCase
- * Tests that @Interface and @Service generate correct SCDL.
+ * Tests that @Interface, @Service and @Property generate correct SCDL.
  */
 public class C_A001_TestCase extends BaseJAXWSTestCase {
 
