@@ -43,6 +43,7 @@ char *operation1(const char *input) {
 	char *result;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
+	size = 50;
 	SCAPropertyString(L"serviceData1", &pServiceData1, &size, &num_values, &compCode, &reason);
 	SCAPropertyCChar(L"serviceData2", &serviceData2, &num_values, &compCode, &reason);
 	SCAPropertyChar(L"serviceData3", &serviceData3, &num_values, &compCode, &reason);
