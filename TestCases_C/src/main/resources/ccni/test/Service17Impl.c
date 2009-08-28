@@ -21,11 +21,11 @@
 char serviceName[50];
 
 char *operation1(const char *input) {
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pServiceName = serviceName;
 	struct ExceptionMsg faultMsg;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
+	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 
 	strcpy(faultMsg.faultInfo, serviceName);
 	strcat(faultMsg.faultInfo, " operation1 invoked");

@@ -29,10 +29,10 @@ main () {
     struct operation1 request;
     struct operation1Response response;
 	SCAREF serviceToken;
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pServiceName = serviceName, response1[255];
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
+	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 	
     SCAService(myService, &compCode, &reason);
 

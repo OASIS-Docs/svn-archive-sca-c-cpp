@@ -22,10 +22,10 @@ char serviceName[50];
 
 /* @Service(interfaceHeader="test/Service15A.h") */
 char *operation1(const union inputType input) {
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pServiceName = serviceName, *result;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
+	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 
 	result = (char *)malloc(255);  /* infrastructure must free this */
 	strcpy(result, serviceName);

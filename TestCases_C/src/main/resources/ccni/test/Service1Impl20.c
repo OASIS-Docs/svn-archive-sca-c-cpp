@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -37,20 +37,20 @@ char serviceData4[5];
 wchar_t serviceData5[5];
 
 char *operation1(const char *input) {
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pServiceName = serviceName, *pServiceData4 = serviceData4;
 	wchar_t *pServiceData1 = serviceData1, *pServiceData5 = serviceData5;
 	char *result;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
-	SCAPropertyString(L"serviceData1", &pServiceData1, &size, &compCode, &reason);
-	SCAPropertyCChar(L"serviceData2", &serviceData2, &compCode, &reason);
-	SCAPropertyChar(L"serviceData3", &serviceData3, &compCode, &reason);
+	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
+	SCAPropertyString(L"serviceData1", &pServiceData1, &size, &num_values, &compCode, &reason);
+	SCAPropertyCChar(L"serviceData2", &serviceData2, &num_values, &compCode, &reason);
+	SCAPropertyChar(L"serviceData3", &serviceData3, &num_values, &compCode, &reason);
 	size = 5;
-	SCAPropertyCChars(L"serviceData4", &pServiceData4, &size, &compCode, &reason);
+	SCAPropertyCChars(L"serviceData4", &pServiceData4, &size, &num_values, &compCode, &reason);
 	size = 5;
-	SCAPropertyChars(L"serviceData5", &pServiceData5, &size, &compCode, &reason);
-	
+	SCAPropertyChars(L"serviceData5", &pServiceData5, &size, &num_values, &compCode, &reason);
+
 	result = (char *)malloc(255);  /* infrastructure must free this */
 	sprintf(result, "%s operation1 invoked %S %c %C %0.5s %0.5S\n",
 	        serviceName, serviceData1, serviceData2, serviceData3, serviceData4, serviceData5);

@@ -23,11 +23,11 @@ struct TestExceptionMsg testFault;
 
 char *invokeTest(const char *input) {
 	SCAREF serviceToken;
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pTestName = testName, response1[255], faultTemp[25], *result;
 	wchar_t faultName[25], *pFaultName = faultName;
 
-	SCAPropertyCString(L"testName", &pTestName, &size, &compCode, &reason);
+	SCAPropertyCString(L"testName", &pTestName, &size, &num_values, &compCode, &reason);
 
 	result = (char *)malloc(255);  /* infrastructure must free this */
 

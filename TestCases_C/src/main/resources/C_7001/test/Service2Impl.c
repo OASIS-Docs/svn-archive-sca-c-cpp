@@ -18,10 +18,10 @@
 char serviceName[50];
 
 long operation1(const long input) {
-	int compCode, reason, size = 50;
+	int compCode, reason, size = 50, num_values = 1;
 	char *pServiceName = serviceName;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &compCode, &reason);
+	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 	
 	return input+1;
 };
