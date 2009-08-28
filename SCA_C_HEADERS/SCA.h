@@ -81,227 +81,443 @@ void SCAInvoke(SCAREF token,
 /**
  * Get the configured value for a Property as a boolean.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *compCode, int *reason);
+void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a byte.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *compCode, int *reason);
+void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as an array of bytes.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
  * @param size
- *             - Input: Maximum number of bytes that can be returned.
- *             - Output: Actual number of bytes returned or size needed to hold entire value.
+ *             - Input: Maximum number of bytes that can be returned for each configured value.
+ *             - Output: Actual number of bytes returned or size needed to hold a configured  value.
+ *                       If the property is many valued, size is an array. On input only the first
+ *                       value of the array is relevant – indicating the width of each member of the
+ *                       value array. On return, for each returned configured value, the corresponding
+ *                       value of size is the number of bytes of characters in the configured value.
+ *                       If this number exceeds the input value, the configured value is truncated and
+ *                       compCode and reason are set to indicate the data truncation.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_WARNING, if the data was truncated.
- *                                  The buffer size needs to be increased and the call repeated with the
- *                                  larger buffer.
+ *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
+ *                                  the input value of num_values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
  * @param reason
- *               - SCACC_WARNING, if the data was truncated
- *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values. The call needs to be repeated wih value
+ *                                        pointing to a location sufficient in size to hold all of the
+ *                                        configured values.
+ *               - SCA_DATA_TRUNCATED, if the data was truncated. The buffer size for each configured
+ *                                     value needs to be increased and the call repeated with the
+ *                                     larger buffer. If both the number of configured values exceeds
+ *                                     the input value of num_values and some configured values was
+ *                                     truncated, SCA_ADDITIONAL_VALUES is returned.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyBytes(wchar_t *propertyName, int8_t **value, int *size, int *compCode, int *reason);
+void SCAPropertyBytes(wchar_t *propertyName,
+		              int8_t **value,
+		              int *size,
+		              int *num_values,
+		              int *compCode,
+		              int *reason);
 
 /**
  * Get the configured value for a Property as a wide char.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *compCode, int *reason);
+void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as an array of wide chars (not necessarily null terminated).
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
  * @param size
- *             - Input: Maximum number of characters that can be returned.
- *             - Output: Actual number of characters returned or size needed to hold entire value.
+ *             - Input: Maximum number of characters that can be returned for each configured value.
+ *             - Output: Actual number of characters or size needed to hold a configured  value.
+ *                       If the property is many valued, size is an array. On input only the first
+ *                       value of the array is relevant – indicating the width of each member of the
+ *                       value array. On return, for each returned configured value, the corresponding
+ *                       value of size is the number of bytes of characters in the configured value.
+ *                       If this number exceeds the input value, the configured value is truncated and
+ *                       compCode and reason are set to indicate the data truncation.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_WARNING, if the data was truncated.
- *                                  The buffer size needs to be increased and the call repeated with the
- *                                  larger buffer.
+ *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
+ *                                  the input value of num_values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
  * @param reason
- *               - SCACC_WARNING, if the data was truncated
- *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                     is incompatible with wchar_t.
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values. The call needs to be repeated wih value
+ *                                        pointing to a location sufficient in size to hold all of the
+ *                                        configured values.
+ *               - SCA_DATA_TRUNCATED, if the data was truncated. The buffer size for each configured
+ *                                     value needs to be increased and the call repeated with the
+ *                                     larger buffer. If both the number of configured values exceeds
+ *                                     the input value of num_values and some configured values was
+ *                                     truncated, SCA_ADDITIONAL_VALUES is returned.
+ *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
  */
-void SCAPropertyChars(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason);
+void SCAPropertyChars(wchar_t *propertyName,
+		              wchar_t **value,
+		              int *size,
+		              int *num_values,
+		              int *compCode,
+		              int *reason);
 
 /**
  * Get the configured value for a Property as a char.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component
- *               or its type is incompatible with wchar_t.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component or its
+ *                                      type is incompatible with char.
  */
-void SCAPropertyCChar(wchar_t *propertyName, char *value, int *compCode, int *reason);
+void SCAPropertyCChar(wchar_t *propertyName, char *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as an array of chars (not necessarily null terminated).
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
  * @param size
- *             - Input: Maximum number of characters that can be returned.
- *             - Output: Actual number of characters returned or size needed to hold entire value.
+ *             - Input: Maximum number of characters that can be returned for each configured value.
+ *             - Output: Actual number of characters or size needed to hold a configured  value.
+ *                       If the property is many valued, size is an array. On input only the first
+ *                       value of the array is relevant – indicating the width of each member of the
+ *                       value array. On return, for each returned configured value, the corresponding
+ *                       value of size is the number of bytes of characters in the configured value.
+ *                       If this number exceeds the input value, the configured value is truncated and
+ *                       compCode and reason are set to indicate the data truncation.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_WARNING, if the data was truncated.
- *                                  The buffer size needs to be increased and the call repeated with the
- *                                  larger buffer.
+ *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
+ *                                  the input value of num_values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
  * @param reason
- *               - SCACC_WARNING, if the data was truncated
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values. The call needs to be repeated wih value
+ *                                        pointing to a location sufficient in size to hold all of the
+ *                                        configured values.
+ *               - SCA_DATA_TRUNCATED, if the data was truncated. The buffer size for each configured
+ *                                     value needs to be increased and the call repeated with the
+ *                                     larger buffer. If both the number of configured values exceeds
+ *                                     the input value of num_values and some configured values was
+ *                                     truncated, SCA_ADDITIONAL_VALUES is returned.
  *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
  *                                     is incompatible with char.
  */
-void SCAPropertyCChars(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason);
+void SCAPropertyCChars(wchar_t *propertyName,
+		               char **value,
+		               int *size,
+		               int *num_values,
+		               int *compCode,
+		               int *reason);
 
 /**
  * Get the configured value for a Property as a short.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyShort(wchar_t *propertyName, int16_t *value, int *compCode, int *reason);
+void SCAPropertyShort(wchar_t *propertyName, int16_t *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a long.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyInt(wchar_t *propertyName, int32_t *value, int *compCode, int *reason);
+void SCAPropertyInt(wchar_t *propertyName, int32_t *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a long long.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyLong(wchar_t *propertyName, int64_t *value, int *compCode, int *reason);
+void SCAPropertyLong(wchar_t *propertyName, int64_t *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a float.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                   is incompatible with float.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component or its
+ *                                      type is incompatible with float.
  */
-void SCAPropertyFloat(wchar_t *propertyName, float *value, int *compCode, int *reason);
+void SCAPropertyFloat(wchar_t *propertyName, float *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a double.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                   is incompatible with double.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component or its
+ *                                      type is incompatible with double.
  */
-void SCAPropertyDouble(wchar_t *propertyName, double *value, int *compCode, int *reason);
+void SCAPropertyDouble(wchar_t *propertyName, double *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a string of wide chars.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
  * @param size
- *             - Input: Maximum number of characters that can be returned.
- *             - Output: Actual number of characters returned or size needed to hold entire value.
+ *             - Input: Maximum number of characters that can be returned for each configured value.
+ *             - Output: Actual number of characters or size needed to hold a configured  value.
+ *                       If the property is many valued, size is an array. On input only the first
+ *                       value of the array is relevant – indicating the width of each member of the
+ *                       value array. On return, for each returned configured value, the corresponding
+ *                       value of size is the number of bytes of characters in the configured value.
+ *                       If this number exceeds the input value, the configured value is truncated and
+ *                       compCode and reason are set to indicate the data truncation.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_WARNING, if the data was truncated.
- *                                  The buffer size needs to be increased and the call repeated with the
- *                                  larger buffer.
+ *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
+ *                                  the input value of num_values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
  * @param reason
- *               - SCACC_WARNING, if the data was truncated
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values. The call needs to be repeated wih value
+ *                                        pointing to a location sufficient in size to hold all of the
+ *                                        configured values.
+ *               - SCA_DATA_TRUNCATED, if the data was truncated. The buffer size for each configured
+ *                                     value needs to be increased and the call repeated with the
+ *                                     larger buffer. If both the number of configured values exceeds
+ *                                     the input value of num_values and some configured values was
+ *                                     truncated, SCA_ADDITIONAL_VALUES is returned.
  *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                     is incompatible with wchar_t.
+ *                                     is incompatible with a wchar_t string.
  */
-void SCAPropertyString(wchar_t *propertyName, wchar_t **value, int *size, int *compCode, int *reason);
+void SCAPropertyString(wchar_t *propertyName,
+		               wchar_t **value,
+		               int *size,
+		               int *num_values,
+		               int *compCode,
+		               int *reason);
 
 /**
  * Get the configured value for a Property as a string of chars.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
  * @param size
- *             - Input: Maximum number of characters that can be returned.
- *             - Output: Actual number of characters returned or size needed to hold entire value.
+ *             - Input: Maximum number of characters that can be returned for each configured value.
+ *             - Output: Actual number of characters or size needed to hold a configured  value.
+ *                       If the property is many valued, size is an array. On input only the first
+ *                       value of the array is relevant – indicating the width of each member of the
+ *                       value array. On return, for each returned configured value, the corresponding
+ *                       value of size is the number of bytes of characters in the configured value.
+ *                       If this number exceeds the input value, the configured value is truncated and
+ *                       compCode and reason are set to indicate the data truncation.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_WARNING, if the data was truncated.
- *                                  The buffer size needs to be increased and the call repeated with the
- *                                  larger buffer.
+ *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
+ *                                  the input value of num_values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
  * @param reason
- *               - SCACC_WARNING, if the data was truncated
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values. The call needs to be repeated wih value
+ *                                        pointing to a location sufficient in size to hold all of the
+ *                                        configured values.
+ *               - SCA_DATA_TRUNCATED, if the data was truncated. The buffer size for each configured
+ *                                     value needs to be increased and the call repeated with the
+ *                                     larger buffer. If both the number of configured values exceeds
+ *                                     the input value of num_values and some configured values was
+ *                                     truncated, SCA_ADDITIONAL_VALUES is returned.
  *               - SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                     is incompatible with char.
+ *                                     is incompatible with char string.
  */
-void SCAPropertyCString(wchar_t *propertyName, char **value, int *size, int *compCode, int *reason);
+void SCAPropertyCString(wchar_t *propertyName,
+		                char **value,
+		                int *size,
+		                int *num_values,
+		                int *compCode,
+		                int *reason);
 
 /**
  * Get the configured value for a Property as a pointer to a struct.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                   is incompatible with DataObject.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyStruct(wchar_t *propertyName, void *value, int *compCode, int *reason);
+void SCAPropertyStruct(wchar_t *propertyName, void *value, int *num_values, int *compCode, int *reason);
 
 /**
  * Get the configured value for a Property as a DataObject.
  * @param propertyName Name of the Property value to obtain.
- * @param value Configured value of the property.
+ * @param value Configured value(s) of the property.
+ * @param num_values
+ *                 - Input: Maximum number of configured values that can be returned.
+ *                 - Output: Actual number of configured values.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
+ *                 - SCACC_WARNING, if the number of configured values exceeds the input value of
+ *                                  num_values.
+ *                                  The call needs to be repeated wih value pointing to a location
+ *                                  sufficient in size to hold all of the configured values.
  *                 - SCACC_ERROR, otherwise – see reason for details.
- * @param reason SCA_PARAMETER_ERROR if the propertyName is not defined for the component or its type
- *                                   is incompatible with DataObject.
+ * @param reason
+ *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
+ *                                        of num_values.
+ *               - SCA_PARAMETER_ERROR, if the propertyName is not defined for the component.
  */
-void SCAPropertyDataObject(wchar_t *propertyName, DATAOBJECT *value, int *compCode, int *reason);
+void SCAPropertyDataObject(wchar_t *propertyName,
+		                   DATAOBJECT *value,
+		                   int *num_values,
+		                   int *compCode,
+		                   int *reason);
 
 /**
  * Retrieve the reply message of an operation invocation if the length of the message exceeded the
