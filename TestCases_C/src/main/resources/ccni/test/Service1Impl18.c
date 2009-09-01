@@ -48,7 +48,7 @@ char *operation1(const char *input) {
 	SCAPropertyInt(L"serviceData3", &serviceData3, &num_values, &compCode, &reason);
 	SCAPropertyLong(L"serviceData4", &serviceData4, &num_values, &compCode, &reason);
 	size = 5;
-	SCAPropertyBytes(L"serviceName", &pServiceData5, &size, &num_values, &compCode, &reason);
+	SCAPropertyBytes(L"serviceData5", &pServiceData5, &size, &num_values, &compCode, &reason);
 
 	result = (char *)malloc(255);  /* infrastructure must free this */
 	sprintf(result, "%s operation1 invoked %hhi %hi %li %lli %X\n",

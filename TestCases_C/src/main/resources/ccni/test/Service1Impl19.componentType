@@ -9,6 +9,7 @@
 <!-- A simple componentType which provides a single service, no references and multiple properties -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service1Impl19">
    <service name="Service1">
