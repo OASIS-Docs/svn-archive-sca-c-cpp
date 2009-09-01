@@ -1,7 +1,7 @@
-/** @file 
+/** @file
  * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
- * 
+ *
  * This file contains policy intnet constant definitions used in @Requires annotations.
  * @author SCA-C-C++ TC
  * @version 1.1
@@ -58,5 +58,5 @@
 // @Define SUSPENDSTRANSACTION = SCA_PREFIX ## "suspendsTransaction"
 
 // @Define SOAP = SCA_PREFIX ## "SOAP"
-// @Define SOAP_1_1 = SOAP ## "1_1"
-// @Define SOAP_1_2 = SOAP ## "1_2"
+// @Define SOAP_v1_1 = SOAP ## ".v1_1"
+// @Define SOAP_v1_2 = SOAP ## ".v1_2"
