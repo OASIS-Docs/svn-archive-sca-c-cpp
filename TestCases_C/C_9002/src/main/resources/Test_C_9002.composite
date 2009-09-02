@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a header file used to define a service interface using message formats contains
+ struct declarations.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_C_9002">
+           
+    <component name="TestClient">
+		<implementation.c library="false" module="C_0003_Client" path="ccniprog:bin\"
+		    componentType="ccniprog:test\C_0003_Client"/>
+		<service name="TestInvocation">
+        	<interface.c header="test\TestInvocationP.h" remotable="true">
+            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
+        	</interface.c>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1P">
+        	<interface.c header="test\Service1P.h" remotable="true" multiplicity="0..1">
+        		<function name="operation1" input="operation1" output="operation1Response"/>
+        	</interface.c>
+        </reference>
+        <property name="testName">C_9002</property>
+    </component>
+
+<!--
+ Value of input attribute of <function/> element for Service11P interface deliberatly incorrect in
+ two instances.
+-->
+    <component name="TestComponent1">
+		<implementation.c library="false" module="Service1Impl15P" path="ccniprog:bin\"
+		    componentType="ccniprog:test\Service1Impl15P"/>
+        <service name="Service1P">
+        	<interface.c header="test\Service1P.h" remotable="true">
+        	    <function name="operation1" input="operation1" output="operation1Response"/>
+        	</interface.c>
+        </service>
+        <reference name="Reference1" target="TestComponent2/Service13P">
+        	<interface.c header="test\Service13P.h" remotable="true">
+        	    <function name="operation1" input="operation2" output="operation1Response"/>
+         	</interface.c>
+        </reference>
+        <property name="serviceName">service1</property>
+    </component>
+ 
+    <component name="TestComponent2">
+		<implementation.c library="false" module="Service11ImplP" path="ccniprog:bin\"
+		    componentType="Sccniprog:test\ervice11ImplP"/>
+        <service name="Service13P">
+        	<interface.c header="test\Service13P.h" remotable="true">
+        	    <function name="operation1" input="operation2" output="operation1Response"/>
+        	</interface.c>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

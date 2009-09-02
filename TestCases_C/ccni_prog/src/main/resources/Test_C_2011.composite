@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that operations in a callback interface defined by message formats can be invoked.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_C_2011">
+           
+    <component name="TestClient">
+		<implementation.c library="false" module="C_0003_Client" path="bin\"
+		    componentType="C_0003_Client"/>
+		<service name="TestInvocation">
+        	<interface.c header="test\TestInvocationP.h" remotable="true">
+            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
+        	</interface.c>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.c header="test\Service1P.h" remotable="true" multiplicity="0..1">
+        	    <function name="operation1" input="operation1" output="operation1Response"/>
+        	</interface.c>
+        </reference>
+        <property name="testName">C_2011</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.c library="false" module="Service1Callback5ImplP" path="bin\"
+		    componentType="Service1Callback5ImplP"/>
+        <service name="Service1P">
+        	<interface.c header="test\Service1P.h" remotable="true">
+        	    <function name="operation1" input="operation1" output="operation1Response"/>
+        	</interface.c>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="Reference1" target="TestComponent2/Service5P">
+        	<interface.c header="test\Service5P.h"
+      			callbackHeader="test\Service5CallbackP.h" remotable="true">
+        	    <function name="operation1" input="operation1" output="operation1Response"/>
+      	  		<callbackFunction name="callback1" input="callback1" output="callback1Response"/>
+        	</interface.c>
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.c library="false" module="Service5ImplP" path="bin\"
+		    componentType="Service5ImplP"/>
+        <service name="Service5P">
+        	<interface.c header="test\Service5P.h"
+      			callbackHeader="test\Service5CallbackP.h" remotable="true">
+        	    <function name="operation1" />
+      	  		<callbackFunction name="callback1" input="callback1" output="callback1Response"/>
+        	</interface.c>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

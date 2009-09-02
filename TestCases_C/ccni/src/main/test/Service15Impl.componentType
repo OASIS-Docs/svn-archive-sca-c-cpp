@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!-- A simple componentType which provides a single local service and no references -->
+<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="Service15Impl">
+   <service name="Service15">
+      <interface.c header="test\Service15.h" />
+   </service>
+
+   <property name="serviceName" type="test:boundedString50"/>
+   
+</componentType>
+              
