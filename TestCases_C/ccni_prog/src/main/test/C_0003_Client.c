@@ -78,7 +78,7 @@ main () {
 						default:
 							strcat(response.result, "Other error");
 					}
-					SCASetFaultMessage(L"", L"", L"TestFault", strlen(response.result), (void *)response.result,
+					SCASetFaultMessage(L"", L"", L"TestException", strlen(response.result), (void *)response.result,
 					                   &compCode, &reason);
 
 					response.result[0] = '\0';

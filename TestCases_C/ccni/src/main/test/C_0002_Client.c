@@ -67,7 +67,7 @@ char *invokeTest(const char *input) {
 					default:
 						strcat(result, "Other error");
 				}
-				SCASetFaultMessage(L"", L"", L"TestError", strlen(result), result, &compCode, &reason);
+				SCASetFaultMessage(L"", L"", L"TestException", strlen(result), result, &compCode, &reason);
 
 				result[0] = '\0';
 				break;
