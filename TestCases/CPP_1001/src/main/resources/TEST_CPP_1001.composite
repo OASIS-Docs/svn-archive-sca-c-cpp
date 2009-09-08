@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a C++ service which is marked remotable does not use method	overloading
+	-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+	targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+	xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+	name="TEST_CPP_1001">
+
+	<component name="TestClient">
+		<implementation.cpp library="cpp_1001" path="bin\" class="CPP_0003_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+		<reference name="reference1" target="TestComponent1/Service1Overload" />
+		<property name="testName">CPP_1001</property>
+	</component>
+
+	<!--
+		Component which has a C++ class as implementation, which uses a C++
+		remotable service interface which has an overloaded service method
+	-->
+	<component name="TestComponent1">
+		<implementation.cpp library="cpp_1001" path="bin\" class="Service1OverloadImpl" />
+		<service name="Service1Overload">
+			<interface.cpp header="test\Service1Overload.h"	remotable="true" />
+		</service>
+		<property name="serviceName">service1</property>
+	</component>
+
+</composite>

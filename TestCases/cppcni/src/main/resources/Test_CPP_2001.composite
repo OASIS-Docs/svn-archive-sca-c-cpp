@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that a component implementation implments all of the operations of it service.
+ Tests that a component implementation implements all of the operations of it service.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
