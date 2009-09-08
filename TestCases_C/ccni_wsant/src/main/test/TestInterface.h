@@ -18,7 +18,6 @@ struct TestExceptionMsg {
 
 /*
  * @WebService(name="TestInvocation" targetNamespace="http://test.sca.oasisopen.org/")
- * @Remotable
  */
 
 /**
