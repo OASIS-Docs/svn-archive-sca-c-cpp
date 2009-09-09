@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="C_0001_Client">
+
+	<service name="TestInvocation">
+		<interface.c interface="test\TestInvocation.h" remotable="true" />
+	</service>
+	
+	<property name="testName" type="test:boundedString50"/>
+           
+    <reference name="reference1" multiplicity="0..1">
+    	<interface.c header="test\Service1.h" remotable="true" />
+    </reference>
+
+</componentType>
