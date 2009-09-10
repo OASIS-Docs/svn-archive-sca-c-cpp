@@ -32,6 +32,6 @@ char *operation1(const char *input) {
 	return result;
 };
 
-char *operation2(char *input) {
+char *operation2(struct aa input) {
 	return "";
 };

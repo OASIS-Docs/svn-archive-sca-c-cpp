@@ -20,6 +20,6 @@ clean:
 bin/C_0007_Client.dll: bin/C_0007_Client.o 
 	gcc $(linkopt) -o bin/C_0007_Client.dll bin/C_0007_Client.o 
 
-bin/C_0007_Client.o: test/C_0007_Client.c test/TestInvocation1.h
+bin/C_0007_Client.o: test/C_0007_Client.c test/TestInterface1.h
 	gcc $(ccopt) -o bin/C_0007_Client.o test/C_0007_Client.c
 	

@@ -14,7 +14,7 @@
            name="TEST_C_A005">
            
     <component name="TestClient">
-		<implementation.c module="C_0001_Client" path="bin\" componentType="C_0001_Client"/>
+		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
 		<service name="TestInvocation">
         	<interface.c header="test\TestInvocation.h" remotable="true"/>			
 			<binding.ws/>
@@ -36,7 +36,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service1Impl" path="bin\" componentType="Service1Impl"/>
+		<implementation.c module="Service1Impl" path="ccni:bin\" componentType="ccni:test\Service1Impl"/>
         <service name="Service1"/>
         <property name="serviceName">service2</property>
     </component>
