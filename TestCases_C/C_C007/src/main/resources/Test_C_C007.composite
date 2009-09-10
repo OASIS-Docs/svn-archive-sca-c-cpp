@@ -14,9 +14,9 @@
            name="TEST_C_C007">
            
     <component name="TestClient">
-		<implementation.c module="C_0001_Client" path="bin\" componentType="C_0001_Client"/>
+		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
 		<service name="TestInvocation">
-			<interface.c interface="test\TestInvocation.h" remotable="true" />
+        	<interface.c header="test\TestInvocation.h" remotable="true"/>
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1">

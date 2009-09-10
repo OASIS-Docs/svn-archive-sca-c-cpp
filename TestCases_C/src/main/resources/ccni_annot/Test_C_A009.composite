@@ -20,7 +20,7 @@
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1">
-        	<interface.c header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        	<interface.c header="test\Service1.h" remotable="true"/>
         </reference>
         <property name="testName">C_A009</property>
     </component>

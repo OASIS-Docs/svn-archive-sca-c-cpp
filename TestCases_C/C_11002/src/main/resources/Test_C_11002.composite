@@ -14,19 +14,19 @@
            name="TEST_C_11002">
            
     <component name="TestClient">
-		<implementation.c module="C_0001_Client" path="bin\" componentType="C_0001_Client"/>
+		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
 		<service name="TestInvocation">
         	<interface.c header="test\TestInvocation.h" remotable="true"/>			
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1">
-        	<interface.c header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        	<interface.c header="test\Service1.h" remotable="true"/>
         </reference>
         <property name="testName">C_11002</property>
     </component>
 
     <component name="TestComponent1">
-		<implementation.c module="Service1Impl15" path="bin\" componentType="Service1Imp15"/>
+		<implementation.c module="Service1Impl15" path="ccni:bin\" componentType="ccni:test\Service1Imp15"/>
         <service name="Service1">
         	<interface.c header="test\Service1.h" remotable="true"/>
         </service>
@@ -39,7 +39,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service11Imp" path="bin\" componentType="Service11Imp"/>
+		<implementation.c module="Service11Imp" path="ccni:bin\" componentType="Service11Imp"/>
         <service name="Service11">
          	<interface.c header="test\Service11.h" remotable="true" >
             	<function name="operation2" />

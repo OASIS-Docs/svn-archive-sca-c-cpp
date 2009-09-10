@@ -21,7 +21,7 @@
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1">
-        	<interface.c header="test\Service1Superset.h" remotable="true" multiplicity="0..1"/>
+        	<interface.c header="test\Service1Superset.h" remotable="true"/>
         </reference>
         <property name="testName">C_2001</property>
     </component>

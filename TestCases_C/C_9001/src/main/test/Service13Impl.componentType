@@ -5,19 +5,19 @@
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
+
+<!-- A simple componentType which provides a single service -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              name="C_0001_Client">
+              name="Service13Impl">
+   <service name="Service13">
+      <interface.c header="test\Service13.h" remotable="true" >
+         <function name="operation2" />
+      </interface.c>
+   </service>
 
-	<service name="TestInvocation">
-		<interface.c interface="test\TestInvocation.h" remotable="true" />
-	</service>
-	
-	<property name="testName" type="test:boundedString50"/>
-           
-    <reference name="reference1" multiplicity="0..1">
-    	<interface.c header="test\Service1.h" remotable="true" />
-    </reference>
-
+   <property name="serviceName" type="test:boundedString50"/>
+   
 </componentType>
+              
