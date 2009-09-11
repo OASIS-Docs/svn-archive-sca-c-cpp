@@ -39,10 +39,10 @@
     </component>
 
 <!--
- operation2 is deliberatly named twice in the implementation for TestComponent2.
+ operation2 is deliberately named twice in the implementation for TestComponent2.
 -->
     <component name="TestComponent2">
-		<implementation.c module="Service11Imp" path="ccni:bin\" componentType="ccni:test\Service11Imp">
+		<implementation.c module="Service11Impl" path="ccni:bin\" componentType="ccni:test\Service11Impl">
             <function name="operation2" />
             <function name="operation2" />
 		</implementation.c>

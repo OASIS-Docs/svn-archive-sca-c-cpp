@@ -11,40 +11,34 @@
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_C_2014">
+           name="TEST_C_6013">
            
     <component name="TestClient">
 		<implementation.c library="false" module="C_0003_Client" path="bin\"
 		    componentType="C_0003_Client"/>
 		<service name="TestInvocation">
-        	<interface.c header="test\TestInvocationP.h" remotable="true">
-            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
-        	</interface.c>			
+        	<interface.c header="test\TestInvocationP.h" remotable="true"/>
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1P">
-        	<interface.c header="test\Service1P.h" remotable="true">
-        		<function name="operation1" input="operation1" output="operation1Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service1P.h" remotable="true"/>
         </reference>
-        <property name="testName">C_2014</property>
+        <property name="testName">C_6013</property>
     </component>
 
 <!--
- Value of output attribute of <function/> element for Service11P interface deliberatly incorrect in
+ Value of output attribute of <function/> element for Service11P interface deliberately incorrect in
  two instances.
 -->
     <component name="TestComponent1">
 		<implementation.c library="false" module="Service1Impl15P" path="bin\"
 		    componentType="Service1Impl15P"/>
         <service name="Service1P">
-        	<interface.c header="test\Service1P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service1P.h" remotable="true"/>
         </service>
         <reference name="Reference1" target="TestComponent2/Service11P">
         	<interface.c header="test\Service11P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation2Response"/>
+        	    <function name="operation1" output="operation3Response"/>
          	</interface.c>
         </reference>
         <property name="serviceName">service1</property>
@@ -55,7 +49,7 @@
 		    componentType="Service11ImplP"/>
         <service name="Service11P">
         	<interface.c header="test\Service11P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation2Response"/>
+        	    <function name="operation1" output="operation3Response"/>
         	</interface.c>
         </service>
         <property name="serviceName">service2</property>

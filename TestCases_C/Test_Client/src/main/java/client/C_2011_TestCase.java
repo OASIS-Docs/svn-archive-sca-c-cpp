@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_2011_TestCase
- * Tests that operations in a callback interface defined by message formats can be invoked.
+ * Tests that operations excluded from a callback interface defined by message formats cannot be invoked.
  */
 public class C_2011_TestCase extends BaseJAXWSTestCase {
 
@@ -18,7 +18,7 @@ public class C_2011_TestCase extends BaseJAXWSTestCase {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		= this.getClass().getSimpleName().substring(0, 6);
     	config.input 			= "request";
-    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked service2 operation1 invoked service1 callback1 invoked";
+    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked Test service got an error during execution: Incorrect parameter value";
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;

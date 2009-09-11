@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that only functions included in a service interface can be invoked.
+ Tests that functions excluded from a service interface cannot be invoked.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -33,7 +33,7 @@
         <property name="serviceName">service1</property>
         <reference name="Reference1" target="TestComponent2/Service11">
          	<interface.c header="test\Service11.h" remotable="true" >
-            	<function name="operation2" />
+            	<function name="operation1" exclude="true"/>
          	</interface.c>
         </reference>
     </component>
@@ -42,7 +42,7 @@
 		<implementation.c module="Service11Imp" path="bin\" componentType="Service11Imp"/>
         <service name="Service11">
          	<interface.c header="test\Service11.h" remotable="true" >
-            	<function name="operation2" />
+            	<function name="operation1" exclude="true"/>
          	</interface.c>
         </service>
         <property name="serviceName">service2</property>

@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -18,7 +18,6 @@
  * input parameter(s) as a char array
  * output data as a char array
  */
-/* @Operation(name="operation1", input="operation1", output="operation1Response") */
 struct operation1 {
 	char input[50];
 };
@@ -28,7 +27,7 @@ struct operation1Response {
 };
 
 /**
- * Message formats that are not part of the service interface
+ * Message formats for invoking testcase service
  * input parameter(s) as a char array
  * output data as a char array
  */

@@ -11,17 +11,13 @@
               name="C_0003_Client">
 
 	<service name="TestInvocationP">
-        <interface.c header="test\TestInvocationP.h" remotable="true">
-             <function name="invokeTest" input="invokeTest" output=invokeTestResponse"/>
-        </interface.c>			
+        <interface.c header="test\TestInvocationP.h" remotable="true"/>
 	</service>
 	
 	<property name="testName" type="test:boundedString50"/>
            
     <reference name="reference1" multiplicity="0..1">
-        <interface.c header="test\Service1P.h" remotable="true">
-            <function name="operation1" input="operation1" output="operation1Response"/>
-        </interface.c>
+        <interface.c header="test\Service1P.h" remotable="true"/>
     </reference>
 
 </componentType>

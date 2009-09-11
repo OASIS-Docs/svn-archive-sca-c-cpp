@@ -6,20 +6,18 @@
  *   
 -->
 <!--
- Tests that specified input message formats are part of the callback interface.
+ Tests that specified out[put message formats are part of the callback interface.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_C_2013">
+           name="TEST_C_6014">
            
     <component name="TestClient">
 		<implementation.c library="false" module="C_0003_Client" path="bin\"
 		    componentType="C_0003_Client"/>
 		<service name="TestInvocation">
-        	<interface.c header="test\TestInvocationP.h" remotable="true">
-            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
-        	</interface.c>			
+        	<interface.c header="test\TestInvocationP.h" remotable="true"/>
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1P">
@@ -27,27 +25,24 @@
         		<function name="operation1" input="operation1" output="operation1Response"/>
         	</interface.c>
         </reference>
-        <property name="testName">C_2013</property>
+        <property name="testName">C_6014</property>
     </component>
 
 <!--
- Value of input attribute of <callbackFunction/> element for Service11P interface deliberatly incorrect in
+ Value of input attribute of <callbackFunction/> element for Service11P interface deliberately incorrect in
  two instances.
 -->
     <component name="TestComponent1">
 		<implementation.c library="false" module="Service1Callback12ImplP" path="bin\"
 		    componentType="Service1Callback12ImplP"/>
         <service name="Service1P">
-        	<interface.c header="test\Service1P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service1P.h" remotable="true"/>
         </service>
         <property name="serviceName">service1</property>
         <reference name="Reference1" target="TestComponent2/Service12P">
         	<interface.c header="test\Service12P.h"
       			callbackHeader="test\Service12CallbackP.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-      	  		<callbackFunction name="callback1" input="callback2" output="callback1Response"/>
+      	  		<callbackFunction name="callback1" output="callback3Response"/>
         	</interface.c>
         </reference>
     </component>
@@ -58,8 +53,7 @@
         <service name="Service5P">
         	<interface.c header="test\Service12P.h"
       			callbackHeader="test\Service12CallbackP.h" remotable="true">
-        	    <function name="operation1" />
-      	  		<callbackFunction name="callback1" input="callback2" output="callback1Response"/>
+      	  		<callbackFunction name="callback1" output="callback3Response"/>
         	</interface.c>
         </service>
         <property name="serviceName">service2</property>

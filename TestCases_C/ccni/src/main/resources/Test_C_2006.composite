@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that only functions included in a callback interface can be invoked.
+ Tests that functions excluded from a callback interface cannot be invoked.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -34,7 +34,7 @@
         <reference name="Reference1" target="TestComponent2/Service12">
         	<interface.c header="test\Service12.h"
       			callbackHeader="test\Service12Callback.h" remotable="true">
-      	  		<callbackFunction name="callback2" />
+      			<callbackFunction name="callback1" exclude="true"/>
         	</interface.c>
         </reference>
     </component>
@@ -44,7 +44,7 @@
         <service name="Service12">
         	<interface.c header="test\Service12.h"
       			callbackHeader="test\Service12Callback.h" remotable="true">
-      			<callbackFunction name="callback2" />
+      			<callbackFunction name="callback1" exclude="true"/>
         	</interface.c>
         </service>
         <property name="serviceName">service2</property>
