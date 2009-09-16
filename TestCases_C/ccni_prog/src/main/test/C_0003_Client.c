@@ -28,7 +28,7 @@ main () {
 	struct TestExceptionFault testFault;
 	SCAREF serviceToken;
 	int compCode, reason, size = 50, num_values = 1;
-	char *pTestName = testName, response1[255], faultTemp[25];
+	char *pTestName = testName, response1[255], faultTemp[25], *result;
 	wchar_t faultName[25], *pFaultName = faultName;
 
 	SCAPropertyCString(L"testName", &pTestName, &size, &num_values, &compCode, &reason);
@@ -38,9 +38,10 @@ main () {
     SCAOperation(myOperation, &compCode, &reason);
 
     if (wcscmp(myOperation,L"invokeTest") == 0){
-    	SCAMessageIn(myService, myOperation, sizeof(struct invokeTest), (void *)&request,
+    	SCAMessageIn(myService, myOperation, sizeof(request), (void *)&request,
                      &compCode, &reason);
 
+		result = (char *)malloc(255);
 		SCAGetReference(L"reference1", &serviceToken, &compCode, &reason);
 		if (serviceToken) {
 			size = 255;
@@ -52,59 +53,63 @@ main () {
 					size = 255;
 					SCAGetFaultMessage(serviceToken, &size, &pFaultName, (void *)response1, &compCode, &reason);
 
-					strcpy(response.result, "Test service got a fault during execution: ");
+					strcpy(result, "Test service got a fault during execution: ");
 					wcstombs(faultTemp, faultName, 25);
-					strcat(response.result, faultTemp);
-					strcat(response.result, " - ");
-					strcat(response.result, response1);
-					SCASetFaultMessage(L"", L"", L"TestException", strlen(response.result), (void *)response.result,
+					strcat(result, faultTemp);
+					strcat(result, " - ");
+					strcat(result, response1);
+					testFault.faultInfo = result;
+					SCASetFaultMessage(L"", L"", L"TestException", sizeof(testFault), (void *)&testFault,
 					                   &compCode, &reason);
 
-					response.result[0] = '\0';
+					result[0] = '\0';
 					break;
 
 				case (SCACC_ERROR):
-					strcpy(response.result, "Test service got an error during execution: ");
+					strcpy(result, "Test service got an error during execution: ");
 					switch (reason) {
 						case (SCA_SERVICE_UNAVAILABLE):
-							strcat(response.result, "Service unavailable");
+							strcat(result, "Service unavailable");
 							break;
 						case (SCA_MULTIPLE_SERVICES):
-							strcat(response.result, "Multiple services");
+							strcat(result, "Multiple services");
 							break;
 						case (SCA_PARAMATER_ERROR):
-							strcat(response.result, "Incorrect parameter value");
+							strcat(result, "Incorrect parameter value");
 							break;
 						default:
-							strcat(response.result, "Other error");
+							strcat(result, "Other error");
 					}
-					SCASetFaultMessage(L"", L"", L"TestException", strlen(response.result), (void *)response.result,
+					testFault.faultInfo = result;
+					SCASetFaultMessage(L"", L"", L"TestException", sizeof(testFault), (void *)&testFault,
 					                   &compCode, &reason);
 
-					response.result[0] = '\0';
+					result[0] = '\0';
 					break;
 
 				case (SCACC_OK):
-					strcpy(response.result, testName);
-					strcat(response.result, " ");
-					strcat(response.result, request.input);
-					strcat(response.result, " ");
-					strcat(response.result, response1);
+					strcpy(result, testName);
+					strcat(result, " ");
+					strcat(result, request.input);
+					strcat(result, " ");
+					strcat(result, response1);
 					break;
 
 				default:
 					/* Should not get here */
-					response.result[0] = '\0';
+					result[0] = '\0';
 			}
 		}
 		else {
-			strcpy(response.result, testName);
-			strcat(response.result, " ");
-			strcat(response.result, request.input);
-			strcat(response.result, "  no invocation");
+			strcpy(result, testName);
+			strcat(result, " ");
+			strcat(result, request.input);
+			strcat(result, "  no invocation");
 		}
 
-        SCAMessageOut(myService, myOperation, sizeof(struct invokeTestResponse),(void *)&response,
+		response.result = result;
+        SCAMessageOut(myService, myOperation, sizeof(response),(void *)&response,
                       &compCode, &reason);
+        free(result);
     }
 };

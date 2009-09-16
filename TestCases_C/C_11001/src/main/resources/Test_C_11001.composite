@@ -39,7 +39,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service11Imp" path="bin\" componentType="Service11Imp"/>
+		<implementation.c module="Service11Impl" path="bin\" componentType="Service11Impl"/>
         <service name="Service11">
          	<interface.c header="test\Service11.h" remotable="true" >
             	<operation name="operation2" />

@@ -13,10 +13,7 @@
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service20ImplP">
    <service name="Service20P">
-      <interface.c header="test\Service20P.h" remotable="true" >
-         <function name="operation1" input="operation1" output="operation1Response"/>      
-         <function name="operation2" input="operation1" output="operation2Response"/>      
-      </interface.c>
+      <interface.c header="test\Service20P.h" remotable="true" />
    </service>
 
    <property name="serviceName" type="test:boundedString50"/>

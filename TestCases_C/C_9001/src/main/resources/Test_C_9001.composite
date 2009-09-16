@@ -37,7 +37,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service11Imp" path="ccni:bin\" componentType="Service13Imp"/>
+		<implementation.c module="Service11Impl" path="ccni:bin\" componentType="Service13Impl"/>
         <service name="Service13">
          	<interface.c header="test\Service13.h" remotable="true" />
         </service>

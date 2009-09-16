@@ -1,14 +1,14 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
  * C component probram-based implementation with
- * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service1
+ * 1 service with interface Service1P,
+ * 1 reference (1..1) with interface Service111P
  * reference gets called service1 operation1 is invoked
  *
  * @author Bryan Aupperle
@@ -33,7 +33,7 @@ main () {
 	char *pServiceName = serviceName, response1[255];
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
-	
+
     SCAService(myService, &compCode, &reason);
 
     SCAOperation(myOperation, &compCode, &reason);
@@ -69,7 +69,7 @@ main () {
 				response.result[0] = '\0';
 		}
 
-        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response,
                       &compCode, &reason);
     }
 };

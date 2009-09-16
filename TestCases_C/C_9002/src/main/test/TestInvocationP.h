@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -13,7 +13,7 @@
 
 /* @WebFault(name="TestException", targetNamespace="http://test.sca.oasisopen.org/") */
 struct TestExceptionFault {
-   char faultInfo[255];
+   char *faultInfo;
 };
 
 /*
@@ -31,10 +31,10 @@ struct TestExceptionFault {
  * @WebThrows(faults="TestExceptionFault")
  */
 struct invokeTest {
-	char input[50];
+	char *input;
 };
 
 struct invokeTestResponse {
-	char result[255];
+	char *result;
 };
 

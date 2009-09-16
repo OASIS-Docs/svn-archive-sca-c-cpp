@@ -43,7 +43,7 @@
  callback2 is deliberatly named twice in the service for TestComponent2.
 -->
     <component name="TestComponent2">
-		<implementation.c module="Service12Imp" path="ccni:bin\" componentType="ccni:test\Service12Imp"/>
+		<implementation.c module="Service12Impl" path="ccni:bin\" componentType="ccni:test\Service12Impl"/>
         <service name="Service12">
         	<interface.c header="test\Service12.h"
       			callbackHeader="test\Service12Callback.h" remotable="true">

@@ -1,13 +1,13 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
  * C component implementation with two
- * 1 service with interface Service1
+ * 1 service with interface Service11P
  * 0 references
  * @author Bryan Aupperle
  *
@@ -29,7 +29,7 @@ main () {
 	char *pServiceName = serviceName;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
-	
+
     SCAService(myService, &compCode, &reason);
 
     SCAOperation(myOperation, &compCode, &reason);
@@ -40,13 +40,13 @@ main () {
 		strcpy(response.result, serviceName);
 		strcat(response.result, " operation1 invoked");
 
-        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response,
                       &compCode, &reason);
     }
     else if (wcscmp(myOperation,L"operation2") == 0){
     	/* Should not get here but... */
 		strcpy(response.result, "operation2 invoked");
-        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response, 
+        SCAMessageOut(myService, myOperation, sizeof(struct operation1Response),(void *)&response,
                       &compCode, &reason);
     }
 };

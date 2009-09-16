@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -24,6 +24,5 @@ char *operation1(const char *input);
  * @param input - input parameter(s) as a string
  * @return - output data as a string
  */
-/* @Operation */
 char *operation2(const char *input);
 

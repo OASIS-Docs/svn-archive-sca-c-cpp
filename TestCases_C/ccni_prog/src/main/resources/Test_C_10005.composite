@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that specified input message formats are part of the service interface.
+ Tests that parameters appearing in both a request and response message have the same type.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -17,15 +17,11 @@
 		<implementation.c library="false" module="C_0003_Client" path="bin\"
 		    componentType="C_0003_Client"/>
 		<service name="TestInvocation">
-        	<interface.c header="test\TestInvocationP.h" remotable="true">
-            	<function name="invokeTest" input="invokeTest" output="invokeTestResponse"/>
-        	</interface.c>			
+        	<interface.c header="test\TestInvocationP.h" remotable="true"/>
 			<binding.ws/>
 		</service>
         <reference name="reference1" target="TestComponent1/Service1P">
-        	<interface.c header="test\Service1P.h" remotable="true">
-        		<function name="operation1" input="operation1" output="operation1Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service1P.h" remotable="true"/>
         </reference>
         <property name="testName">C_10005</property>
     </component>
@@ -34,15 +30,10 @@
 		<implementation.c library="false" module="Service1Impl25P" path="bin\"
 		    componentType="Service1Impl25P"/>
         <service name="Service1P">
-        	<interface.c header="test\Service1P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service1P.h" remotable="true"/>
         </service>
         <reference name="Reference1" target="TestComponent2/Service20P">
-        	<interface.c header="test\Service20P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-        	    <function name="operation2" input="operation2" output="operation2Response"/>
-         	</interface.c>
+        	<interface.c header="test\Service20P.h" remotable="true"/>
         </reference>
         <property name="serviceName">service1</property>
     </component>
@@ -51,10 +42,7 @@
 		<implementation.c library="false" module="Service20ImplP" path="bin\"
 		    componentType="Service20ImplP"/>
         <service name="Service20P">
-        	<interface.c header="test\Service20P.h" remotable="true">
-        	    <function name="operation1" input="operation1" output="operation1Response"/>
-        	    <function name="operation2" input="operation2" output="operation2Response"/>
-        	</interface.c>
+        	<interface.c header="test\Service20P.h" remotable="true"/>
         </service>
         <property name="serviceName">service2</property>
     </component>

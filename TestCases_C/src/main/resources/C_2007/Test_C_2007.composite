@@ -42,7 +42,7 @@
  operation2 is deliberatly named twice in the service for TestComponent2.
 -->
     <component name="TestComponent2">
-		<implementation.c module="Service11Imp" path="ccni:bin\" componentType="ccni:test\Service11Imp"/>
+		<implementation.c module="Service11Impl" path="ccni:bin\" componentType="ccni:test\Service11Impl"/>
         <service name="Service11">
          	<interface.c header="test\Service11.h" remotable="true" >
             	<function name="operation2" />

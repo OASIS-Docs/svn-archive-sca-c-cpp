@@ -19,7 +19,6 @@
  * input parameter(s) as a char array
  * output data as a char array
  */
-/* @Operation(name="operation1", input="operation1", output="operation1Response") */
 struct operation1 {
 	char input[50];
 };
@@ -33,7 +32,6 @@ struct operation1Response {
  * input parameter(s) as a char array
  * output data long
  */
-/* @Operation(name="operation2", input="operation2", output="operation2Response") */
 struct operation2 {
 	char data[50];
 };
