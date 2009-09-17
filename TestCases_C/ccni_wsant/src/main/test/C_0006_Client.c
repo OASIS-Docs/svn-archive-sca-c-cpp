@@ -19,7 +19,7 @@ char testName[50];
 
 /* @Reference(name="reference1", interfaceHeader="Service1.h", required="false") */
 
-struct TestExceptionMsg testFault;
+struct TestException testFault;
 
 char *invokeTest(const char *input) {
 	SCAREF serviceToken;

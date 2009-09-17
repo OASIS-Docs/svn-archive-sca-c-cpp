@@ -25,7 +25,7 @@ main () {
     wchar_t myOperation [255];
     struct invokeTest request;
     struct invokeTestResponse response;
-	struct TestExceptionFault testFault;
+	struct TestException testFault;
 	SCAREF serviceToken;
 	int compCode, reason, size = 50, num_values = 1;
 	char *pTestName = testName, response1[255], faultTemp[25];

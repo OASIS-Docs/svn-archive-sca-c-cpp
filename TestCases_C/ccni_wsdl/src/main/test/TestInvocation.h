@@ -12,7 +12,7 @@
  */
 
 /* @WebFault(name="TestException", targetNamespace="http://test.sca.oasisopen.org/") */
-struct TestExceptionMsg {
+struct TestException {
    char *faultInfo;
 };
 
@@ -26,7 +26,7 @@ struct TestExceptionMsg {
  * @param input - input parameter(s) as a string
  * @return - output data as a string
  */
-/* @WebThrows(faults="TestExceptionMsg") */
+/* @WebThrows(faults="TestException") */
 char *invokeTest(const char *input);
 
 

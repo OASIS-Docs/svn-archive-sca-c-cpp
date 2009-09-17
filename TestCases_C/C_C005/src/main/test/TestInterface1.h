@@ -11,7 +11,7 @@
  *
  */
 
-struct TestExceptionMsg {
+struct TestException {
    char *faultInfo;
 };
 
@@ -24,7 +24,7 @@ struct TestExceptionMsg {
  * @param input - input parameter(s) as a string
  * @return - output data as a string
  */
-/* @WebThrows(faults="TestExceptionMsg") */
+/* @WebThrows(faults="TestException") */
 char *invokeTest(const char *input);
 
 
