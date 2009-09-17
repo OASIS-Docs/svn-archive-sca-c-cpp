@@ -47,10 +47,12 @@ char *invokeTest(const char *input) {
 				strcat(result, faultTemp);
 				strcat(result, " - ");
 				strcat(result, response1);
-				SCASetFaultMessage(L"", L"", L"TestException", strlen(result), (void *)result, &compCode, &reason);
+				testFault.faultInfo = result;
+				SCASetFaultMessage(L"", L"", L"TestException", sizeof(testFault), (void *)&testFault,
+						           &compCode, &reason);
 
-				result[0] = '\0';
-				break;
+				free(result);
+				return "";
 
 			case (SCACC_ERROR):
 				strcpy(result, "Test service got an error during execution: ");
@@ -67,10 +69,12 @@ char *invokeTest(const char *input) {
 					default:
 						strcat(result, "Other error");
 				}
-				SCASetFaultMessage(L"", L"", L"TestException", strlen(result), (void *)result, &compCode, &reason);
+				testFault.faultInfo = result;
+				SCASetFaultMessage(L"", L"", L"TestException", sizeof(testFault), (void *)&testFault,
+						           &compCode, &reason);
 
-				result[0] = '\0';
-				break;
+				free(result);
+				return "";
 
 			case (SCACC_OK):
 				strcpy(result, testName);

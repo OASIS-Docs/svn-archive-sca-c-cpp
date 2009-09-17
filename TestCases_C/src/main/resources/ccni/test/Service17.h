@@ -13,7 +13,7 @@
 
 /* @WebFault(name="Exception", targetNamespace="http://test.sca.oasisopen.org/") */
 struct ExceptionMsg {
-   char faultInfo[255];
+   char *faultInfo;
 };
 
 /*

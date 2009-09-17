@@ -14,7 +14,7 @@
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/2009032"/> 	<!-- Contributions namespace 2 -->
 	<export namespace="http://test.sca.oasisopen.org/"/> 			<!-- WSDL namespace -->
-	<export.c name="scat:ccni_annot"/>				<!-- C export -->
+	<export.c name="scat:ccniannot"/>				<!-- C export -->
 	<import.c name="ccni" location="scat:ccni"/>	<!-- C import -->
 	
 </contribution>

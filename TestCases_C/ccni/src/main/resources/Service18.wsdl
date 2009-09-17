@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-	<!--
-		* * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved. * OASIS
-		trademark, IPR and other policies apply. * * WSDL version of the
-		Service1 interface
-	-->
-	<!--
-		WSDL for the Service18 interface
-	-->
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service18 interface
+-->
+<!--
+	WSDL for the Service18 interface
+-->
 <wsdl:definitions name="Service18Service"
 	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
 	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">

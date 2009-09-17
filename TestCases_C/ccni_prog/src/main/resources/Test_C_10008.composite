@@ -33,8 +33,8 @@
         	<interface.c header="test\Service1P.h" remotable="true"/>
         </service>
         <reference name="Reference1" target="TestComponent2/Service22P">
-        	<interface.c header="test\Service20P.h" remotable="true"/>
-         </reference>
+         	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service22P)"/>
+        </reference>
         <property name="serviceName">service1</property>
     </component>
  

@@ -12,7 +12,7 @@
  */
 
 struct TestExceptionMsg {
-   char faultInfo[255];
+   char *faultInfo;
 };
 
 /*

@@ -13,7 +13,7 @@
 
 /* @WebFault(name="TestException", targetNamespace="http://oasis/tests") */
 struct TestExceptionMsg {
-   char faultInfo[255];
+   char *faultInfo;
 };
 
 /*
