@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service32 interface
+-->
+<!--
+	WSDL for the Service32 interface
+-->
+<wsdl:definitions name="Service32Service"
+	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<wsdl:types>
+		<xs:schema attributeFormDefault="qualified"
+			elementFormDefault="unqualified" targetNamespace="http://test.sca.oasisopen.org/"
+			xmlns:xs="http://www.w3.org/2001/XMLSchema">
+			<xs:element name="operation1Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:string" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation1">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="input" type="xs:string" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation2Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:byte" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation2">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:short" />
+						<xs:element name="b" type="xs:int" />
+						<xs:element name="c" type="xs:long" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation3Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:unsignedByte" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation3">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:unsignedShort" />
+						<xs:element name="b" type="xs:unsignedInt" />
+						<xs:element name="c" type="xs:unsignedLong" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation4Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:boolean" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation4">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:boolean" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation5Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:float" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation5">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:double" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation6Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:decimal" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation6">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:integer" />
+						<xs:element name="b" type="xs:positiveInteger" />
+						<xs:element name="c" type="xs:negativeInteger" />
+						<xs:element name="d" type="xs:nonPositiveInteger" />
+						<xs:element name="e" type="xs:nonNegativeInteger" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation7Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:base64Binary" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation7">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:hexBinary" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation8Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:normalizedString" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation8">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:token" />
+						<xs:element name="b" type="xs:language" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation9Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:date" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation9">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:time" />
+						<xs:element name="b" type="xs:dateTime" />
+						<xs:element name="c" type="xs:duration" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation10Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:gYearMonth" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation10">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:gDay" />
+						<xs:element name="b" type="xs:gMonth" />
+						<xs:element name="c" type="xs:gMonthDay" />
+						<xs:element name="d" type="xs:gYear" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation11Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:anyURI" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation11">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:Name" />
+						<xs:element name="b" type="xs:NCName" />
+						<xs:element name="c" type="xs:QName" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation12Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:IDREF" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation12">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:ENTITY" />
+						<xs:element name="b" type="xs:ID" />
+						<xs:element name="c" type="xs:NMTOKEN" />
+						<xs:element name="d" type="xs:NOTATION" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation13Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:anySimpleType" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation13">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="a" type="xs:NMTOKENS" />
+						<xs:element name="b" type="xs:IDREFS" />
+						<xs:element name="c" type="xs:ENTITIES" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="operation1Response">
+		<wsdl:part name="operation1Response" element="tns:operation1Response" />
+	</wsdl:message>
+	<wsdl:message name="operation1">
+		<wsdl:part name="operation1" element="tns:operation1" />
+	</wsdl:message>
+	<wsdl:message name="operation2Response">
+		<wsdl:part name="operation2Response" element="tns:operation2Response" />
+	</wsdl:message>
+	<wsdl:message name="operation2">
+		<wsdl:part name="operation2" element="tns:operation2" />
+	</wsdl:message>
+	<wsdl:message name="operation3Response">
+		<wsdl:part name="operation3Response" element="tns:operation3Response" />
+	</wsdl:message>
+	<wsdl:message name="operation3">
+		<wsdl:part name="operation3" element="tns:operation3" />
+	</wsdl:message>
+	<wsdl:message name="operation4Response">
+		<wsdl:part name="operation4Response" element="tns:operation4Response" />
+	</wsdl:message>
+	<wsdl:message name="operation4">
+		<wsdl:part name="operation4" element="tns:operation4" />
+	</wsdl:message>
+	<wsdl:message name="operation5Response">
+		<wsdl:part name="operation5Response" element="tns:operation5Response" />
+	</wsdl:message>
+	<wsdl:message name="operation5">
+		<wsdl:part name="operation5" element="tns:operation5" />
+	</wsdl:message>
+	<wsdl:message name="operation6Response">
+		<wsdl:part name="operation6Response" element="tns:operation6Response" />
+	</wsdl:message>
+	<wsdl:message name="operation6">
+		<wsdl:part name="operation6" element="tns:operation6" />
+	</wsdl:message>
+	<wsdl:message name="operation7Response">
+		<wsdl:part name="operation7Response" element="tns:operation7Response" />
+	</wsdl:message>
+	<wsdl:message name="operation7">
+		<wsdl:part name="operation7" element="tns:operation7" />
+	</wsdl:message>
+	<wsdl:message name="operation8Response">
+		<wsdl:part name="operation8Response" element="tns:operation8Response" />
+	</wsdl:message>
+	<wsdl:message name="operation8">
+		<wsdl:part name="operation8" element="tns:operation8" />
+	</wsdl:message>
+	<wsdl:message name="operation9Response">
+		<wsdl:part name="operation9Response" element="tns:operation9Response" />
+	</wsdl:message>
+	<wsdl:message name="operation9">
+		<wsdl:part name="operation9" element="tns:operation9" />
+	</wsdl:message>
+	<wsdl:message name="operation10Response">
+		<wsdl:part name="operation10Response" element="tns:operation10Response" />
+	</wsdl:message>
+	<wsdl:message name="operation10">
+		<wsdl:part name="operation10" element="tns:operation10" />
+	</wsdl:message>
+	<wsdl:message name="operation11Response">
+		<wsdl:part name="operation11Response" element="tns:operation11Response" />
+	</wsdl:message>
+	<wsdl:message name="operation11">
+		<wsdl:part name="operation11" element="tns:operation11" />
+	</wsdl:message>
+	<wsdl:message name="operation12Response">
+		<wsdl:part name="operation12Response" element="tns:operation12Response" />
+	</wsdl:message>
+	<wsdl:message name="operation12">
+		<wsdl:part name="operation12" element="tns:operation12" />
+	</wsdl:message>
+	<wsdl:message name="operation13Response">
+		<wsdl:part name="operation13Response" element="tns:operation13Response" />
+	</wsdl:message>
+	<wsdl:message name="operation13">
+		<wsdl:part name="operation13" element="tns:operation13" />
+	</wsdl:message>
+	<wsdl:portType name="Service32">
+		<wsdl:operation name="operation1">
+			<wsdl:input message="tns:operation1" />
+			<wsdl:output message="tns:operation1Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation2">
+			<wsdl:input message="tns:operation2" />
+			<wsdl:output message="tns:operation2Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation3">
+			<wsdl:input message="tns:operation3" />
+			<wsdl:output message="tns:operation3Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation4">
+			<wsdl:input message="tns:operation4" />
+			<wsdl:output message="tns:operation4Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation5">
+			<wsdl:input message="tns:operation5" />
+			<wsdl:output message="tns:operation5Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation6">
+			<wsdl:input message="tns:operation6" />
+			<wsdl:output message="tns:operation6Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation7">
+			<wsdl:input message="tns:operation7" />
+			<wsdl:output message="tns:operation7Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation8">
+			<wsdl:input message="tns:operation8" />
+			<wsdl:output message="tns:operation8Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation9">
+			<wsdl:input message="tns:operation9" />
+			<wsdl:output message="tns:operation9Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation10">
+			<wsdl:input message="tns:operation10" />
+			<wsdl:output message="tns:operation10Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation11">
+			<wsdl:input message="tns:operation11" />
+			<wsdl:output message="tns:operation11Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation12">
+			<wsdl:input message="tns:operation12" />
+			<wsdl:output message="tns:operation12Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation13">
+			<wsdl:input message="tns:operation13" />
+			<wsdl:output message="tns:operation13Response" />
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>

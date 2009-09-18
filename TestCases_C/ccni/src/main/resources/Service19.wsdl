@@ -26,7 +26,6 @@
 			<xs:element name="operation1">
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="index" type="xs:short" />
 						<xs:element name="input" type="xs:string" />
 					</xs:sequence>
 				</xs:complexType>
@@ -42,6 +41,7 @@
 			<xs:element name="operation2">
 				<xs:complexType>
 					<xs:sequence>
+						<xs:element name="index" type="xs:short" />
 						<xs:element name="input" type="xs:string" />
 					</xs:sequence>
 				</xs:complexType>

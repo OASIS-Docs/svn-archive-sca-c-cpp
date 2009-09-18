@@ -56,7 +56,7 @@ uint8_t operation7(uint16_t a, uint32_t b, uint64_t c) {
 	return 0;
 };
 
-wchar_t *operation8(wchar_t input) {
+wchar_t *operation8(wchar_t a) {
 	return L"";
 };
 

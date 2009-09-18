@@ -77,10 +77,10 @@ uint8_t operation7(uint16_t a, uint32_t b, uint64_t c);
 
 /**
  * Function for invoking testcase service
- * @param input - wide char parameter
+ * @param a - wide char parameter
  * @return - output data as a wide char string
  */
-wchar_t *operation8(wchar_t input);
+wchar_t *operation8(wchar_t a);
 
 /**
  * Function for invoking testcase service

@@ -19,7 +19,7 @@
 			<xs:element name="operation1Response">
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="return" type="xs:string">
+						<xs:element name="return">
 							<xs:simpleType>
 								<xs:restriction base="xs:string">
 									<xs:maxLength value="254" />

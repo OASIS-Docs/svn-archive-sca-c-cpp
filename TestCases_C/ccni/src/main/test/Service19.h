@@ -5,6 +5,8 @@
  *
  */
 
+#include <stdint.h>
+
 /**
  * A test service interface with a function using different parameter styles
  * @author Bryan Aupperle
@@ -25,4 +27,4 @@ char *operation1(const char *input);
  * @param input - input parameter(s) as a string
  * @return - output data as a short
  */
-short operation2(short index, char *input);
+int16_t operation2(int16_t index, char *input);
