@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that multiple portTypes in a WSDL definition map to multiple header files.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_C_10020">
+           
+    <component name="TestClient">
+		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.c header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service1)"/>
+        </reference>
+        <property name="testName">C_10020</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.c module="Service1Impl42" path="bin\" componentType="Service1Imp42"/>
+        <service name="Service1">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service1)"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="Reference1" target="TestComponent2/Service33">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service34)"/>
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.c module="Service3435Impl" path="bin\" componentType="Service3435Impl"/>
+        <service name="Service34"/>
+        <service name="Service35"/>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

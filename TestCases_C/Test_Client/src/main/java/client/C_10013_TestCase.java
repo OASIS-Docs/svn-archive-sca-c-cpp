@@ -22,7 +22,7 @@ public class C_10013_TestCase extends BaseJAXWSTestCase {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni" };
+    	config.contributionNames	= new String[] { "ccni", "ccni_wsdl" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }
