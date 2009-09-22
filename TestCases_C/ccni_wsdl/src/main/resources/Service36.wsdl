@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service36 interface
+-->
+<!--
+  WSDL for the Service36 interface
+  1 operation "operation1"
+  - 1 string input parameter
+  - 1 int input parameter
+  - 1 string output parameter
+-->
+<wsdl:definitions name="Service36Service"
+	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+	<wsdl:message name="operation1Response">
+		<wsdl:part name="return" type="xs:string" />
+	</wsdl:message>
+	<wsdl:message name="operation1">
+		<wsdl:part name="input" type="xs:string" />
+		<wsdl:part name="index" type="xs:int"/>
+	</wsdl:message>
+	<wsdl:portType name="Service36">
+		<wsdl:operation name="operation1">
+			<wsdl:input message="tns:operation1" />
+			<wsdl:output message="tns:operation1Response" />
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="Service36Binding" type="tns:Service36">
+		<soap:binding style="rpc"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="operation1">
+			<soap:operation
+				soapAction="http://test.sca.oasisopen.org/operation1" />
+			<wsdl:input>
+				<soap:body parts="input" namespace="http://test.sca.oasisopen.org"
+				 use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body namespace="http://test.sca.oasisopen.org" 
+				use="literal" />
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+</wsdl:definitions>
