@@ -20,30 +20,30 @@
 #include "SCA.h"
 
 /* @Property */
-char serviceName[50];
+wchar_t serviceName[50];
 
 /* @Service(interfaceHeader="Service34.h */
-char *operation1(const char *input) {
+wchar_t *operation1(const wchar_t *input) {
 	int compCode, reason, size = 50, num_values = 1;
-	char *pServiceName = serviceName, *result;
+	wchar_t *pServiceName = serviceName, *result;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
+	SCAPropertyString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 
-	result = (char *)malloc(255);  /* infrastructure must free this */
-	strcpy(result, serviceName);
-	strcat(result, " operation1 invoked");
+	result = (wchar_t *)malloc(255);  /* infrastructure must free this */
+	wcscpy(result, serviceName);
+	wcscat(result, L" operation1 invoked");
 	return result;
 };
 
 /* @Service(interfaceHeader="Service35.h */
-char *operation2(const char *input) {
+wchar_t *operation2(const wchar_t *input) {
 	int compCode, reason, size = 50, num_values = 1;
-	char *pServiceName = serviceName, *result;
+	wchar_t *pServiceName = serviceName, *result;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
+	SCAPropertyString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 
-	result = (char *)malloc(255);  /* infrastructure must free this */
-	strcpy(result, serviceName);
-	strcat(result, " operation2 invoked");
+	result = (wchar_t *)malloc(255);  /* infrastructure must free this */
+	wcscpy(result, serviceName);
+	wcscat(result, L" operation2 invoked");
 	return result;
 };

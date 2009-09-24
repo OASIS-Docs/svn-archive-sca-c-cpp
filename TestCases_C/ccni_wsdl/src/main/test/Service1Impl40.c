@@ -18,29 +18,29 @@
 #include "SCA.h"
 
 /* @Property */
-char serviceName[50];
+wchar_t serviceName[50];
 
 /* @Reference(name="reference1", interfaceHeader="Service32.h") */
 
-char result[255];
+wchar_t result[255];
 
-char *operation1(const char *input) {
+wchar_t *operation1(const wchar_t *input) {
 	SCAREF serviceToken;
 	int compCode, reason, size = 50, num_values = 1;
-	char *pServiceName = serviceName, response1[255], *result;
+	wchar_t *pServiceName = serviceName, response1[255], *result;
 
-	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
+	SCAPropertyString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
 
-	result = (char *)malloc(255);  /* infrastructure must free this */
+	result = (wchar_t *)malloc(255);  /* infrastructure must free this */
 
 	SCAGetReference(L"reference1", &serviceToken, &compCode, &reason);
 	size = 255;
-	SCAInvoke(serviceToken, L"operation1", strlen(input), (void *)input,
+	SCAInvoke(serviceToken, L"operation1", wcslen(input), (void *)input,
 	          &size, (void *)response1, &compCode, &reason);
 
-	strcpy(result, serviceName);
-	strcat(result, " operation1 invoked ");
-	strcat(result, response1);
+	wcscpy(result, serviceName);
+	wcscat(result, L" operation1 invoked ");
+	wcscat(result, response1);
 
 	return result;
 };
