@@ -7,14 +7,14 @@
 
 /**
  * C component program-based implementation
- * 1 service with interface Service20
+ * 1 service with interface Service22
  * 0 references
  *
  * @author Bryan Aupperle
  *
  */
 
-#include "Service20P.h"
+#include "Service22P.h"
 #include "SCA.h"
 
 /* @Property */

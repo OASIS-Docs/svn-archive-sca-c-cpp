@@ -7,7 +7,7 @@
 # The libraries of the bin subdirectory after the make completes
 
 objs = bin/Service1Impl.o bin/Service1Impl11.o bin/Service1Impl12.o bin/Service1Impl13.o \
-       bin/Service1Impl14.o bin/Service1Impl15.o bin/Service1Impl16.o bin/Service1Impl18.o \
+       bin/Service1Impl15.o bin/Service1Impl16.o bin/Service1Impl18.o \
        bin/Service1Impl19.o bin/Service1Impl20.o bin/Service1Impl21.o bin/Service1Impl22.o \
        bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
        bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl32.o \
@@ -15,10 +15,10 @@ objs = bin/Service1Impl.o bin/Service1Impl11.o bin/Service1Impl12.o bin/Service1
        bin/Service11Impl.o bin/Service12Impl.o bin/Service15Impl.o bin/Service17Impl.o \
        bin/Service18Impl.o bin/Service19Impl.o bin/Service21Impl.o bin/Service22Impl.o \
        bin/Service23Impl.o bin/Service24Impl.o \
-       bin/C_0001_Client.o bin/C_0002_Client.o bin/C_0004_Client.o
-libs = bin/C_0001_Client.dll bin/C_0002_Client.dll bin/C_0004_Client.dll \
+       bin/C_0001_Client.o bin/C_0001_ClientNA.o bin/C_0002_Client.o bin/C_0004_Client.o
+libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C_0004_Client.dll \
        bin/Service1Impl.dll bin/Service1Impl11.dll bin/Service1Impl12.dll bin/Service1Impl13.dll \
-       bin/Service1Impl14.dll bin/Service1Impl15.dll bin/Service1Impl16.dll bin/Service1Impl18.dll \
+       bin/Service1Impl15.dll bin/Service1Impl16.dll bin/Service1Impl18.dll \
        bin/Service1Impl19.dll bin/Service1Impl20.dll bin/Service1Impl21.dll bin/Service1Impl22.dll \
        bin/Service1Impl23.dll bin/Service1Impl24.dll bin/Service1Impl26.dll bin/Service1Impl27.dll \
        bin/Service1Impl28.dll bin/Service1Impl29.dll bin/Service1Impl32.dll \
@@ -37,6 +37,9 @@ clean:
 
 bin/C_0001_Client.dll: bin/C_0001_Client.o 
 	gcc $(linkopt) -o bin/C_0001_Client.dll bin/C_0001_Client.o 
+
+bin/C_0001_ClientNA.dll: bin/C_0001_ClientNA.o 
+	gcc $(linkopt) -o bin/C_0001_ClientNA.dll bin/C_0001_ClientNA.o 
 
 bin/C_0002_Client.dll: bin/C_0002_Client.o 
 	gcc $(linkopt) -o bin/C_0002_Client.dll bin/C_0002_Client.o 
@@ -238,6 +241,9 @@ bin/Service24Impl.o: test/Service24Impl.c test/Service24.h
 
 bin/C_0001_Client.o: test/C_0001_Client.c test/TestInvocation.h
 	gcc $(ccopt) -o bin/C_0001_Client.o test/C_0001_Client.c
+
+bin/C_0001_ClientNA.o: test/C_0001_ClientNA.c test/TestInvocation.h
+	gcc $(ccopt) -o bin/C_0001_ClientNA.o test/C_0001_ClientNA.c
 
 bin/C_0002_Client.o: test/C_0002_Client.c test/TestInvocation.h
 	gcc $(ccopt) -o bin/C_0002_Client.o test/C_0002_Client.c

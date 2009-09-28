@@ -6,16 +6,14 @@
 # The interface header files and the componentType files of the test subdirectory
 # The executables of the bin subdirectory after the make completes
 
-objs = bin/Service1ImplP.o bin/Service1Impl15P.o bin/Service1Impl25P.o bin/Service1Impl27P.o \
+objs = bin/Service1ImplP.o bin/Service1Impl15P.o bin/Service1Impl27P.o \
        bin/Service1Callback5ImplP.o bin/Service1Callback12ImplP.o \
-       bin/Service5ImplP.o bin/Service11ImplP.o bin/Service12ImplP.o bin/Service20ImplP.o \
-       bin/Service22ImplP.o \
+       bin/Service5ImplP.o bin/Service11ImplP.o bin/Service12ImplP.o bin/Service22ImplP.o \
        bin/C_0003_Client.o
 libs = bin/C_0003_Client.exe \
-       bin/Service1ImplP.exe bin/Service1Impl15P.exe bin/Service1Impl25P.exe bin/Service1Impl27P.exe \
+       bin/Service1ImplP.exe bin/Service1Impl15P.exe bin/Service1Impl27P.exe \
        bin/Service1Callback5ImplP.exe bin/Service1Callback12ImplP.exe \
-       bin/Service5ImplP.exe bin/Service11ImplP.exe bin/Service12ImplP.exe bin/Service20ImplP.exe \
-       bin/Service22ImplP.exe
+       bin/Service5ImplP.exe bin/Service11ImplP.exe bin/Service12ImplP.exe bin/Service22ImplP.exe
 
 ccopt = -c -g -I..
 linkoptp = -g -L.. -lsca
@@ -33,9 +31,6 @@ bin/Service1ImplP.exe: bin/Service1ImplP.o
 
 bin/Service1Impl15P.exe: bin/Service1Impl15P.o 
 	gcc $(linkoptp) -o bin/Service1Impl15P.exe bin/Service1Impl15P.o 
-
-bin/Service1Impl25P.exe: bin/Service1Impl25P.o 
-	gcc $(linkoptp) -o bin/Service1Impl25P.exe bin/Service1Impl25P.o 
 
 bin/Service1Impl27P.exe: bin/Service1Impl27P.o 
 	gcc $(linkoptp) -o bin/Service1Impl27P.exe bin/Service1Impl27P.o 
@@ -55,9 +50,6 @@ bin/Service11ImplP.exe: bin/Service11ImplP.o
 bin/Service12ImplP.exe: bin/Service12ImplP.o 
 	gcc $(linkoptp) -o bin/Service12ImplP.exe bin/Service12ImplP.o 
 
-bin/Service20ImplP.exe: bin/Service20ImplP.o 
-	gcc $(linkoptp) -o bin/Service20ImplP.exe bin/Service20ImplP.o 
-
 bin/Service22ImplP.exe: bin/Service22ImplP.o 
 	gcc $(linkoptp) -o bin/Service22ImplP.exe bin/Service22ImplP.o 
 
@@ -66,9 +58,6 @@ bin/Service1ImplP.o: test/Service1ImplP.c test/Service1P.h
 
 bin/Service1Impl15P.o: test/Service1Impl15P.c test/Service1P.h
 	gcc $(ccopt) -o bin/Service1Impl15P.o test/Service1Impl15P.c
-
-bin/Service1Impl25P.o: test/Service1Impl25P.c test/Service1P.h
-	gcc $(ccopt) -o bin/Service1Impl25P.o test/Service1Impl25P.c
 
 bin/Service1Impl27P.o: test/Service1Impl27P.c test/Service1P.h
 	gcc $(ccopt) -o bin/Service1Impl27P.o test/Service1Impl27P.c
@@ -87,9 +76,6 @@ bin/Service11ImplP.o: test/Service11ImplP.c test/Service11P.h
 
 bin/Service12ImplP.o: test/Service12ImplP.c test/Service12P.h
 	gcc $(ccopt) -o bin/Service12ImplP.o test/Service12ImplP.c
-
-bin/Service20ImplP.o: test/Service20ImplP.c test/Service20P.h
-	gcc $(ccopt) -o bin/Service20ImplP.o test/Service20ImplP.c
 
 bin/Service22ImplP.o: test/Service22ImplP.c test/Service22P.h
 	gcc $(ccopt) -o bin/Service22ImplP.o test/Service22ImplP.c
