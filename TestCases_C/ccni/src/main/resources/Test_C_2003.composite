@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that a runtime supports composite scoped implementations.
+ Tests that a statless scoped implementation is reloaded for each operation invocation.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
