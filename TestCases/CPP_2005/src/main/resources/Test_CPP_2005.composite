@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a callbackClass named by an interface but not present in the header file is detected.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_2005">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"
+		 componentType="cppcni:test\"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_2005</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Callback5Impl"
+		 componentType="test\"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <reference name="reference1" target="TestComponent2/Service5"/>
+        <property name="serviceName">service1</property>
+     </component>
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service5Impl"
+		 componentType="test\"/>
+        <service name="Service5"/>
+        <property name="serviceName">service1</property>
+     </component>
+
+</composite>

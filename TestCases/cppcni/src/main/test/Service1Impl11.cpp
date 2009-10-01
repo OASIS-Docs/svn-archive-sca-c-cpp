@@ -50,7 +50,7 @@ std::string Service1Impl11::operation1(const std::string input) {
 	std::string response = serviceName + " operation1 invoked";
 
 	if (reference1) {
-		std:: string result = reference1->operation1(input);
+		std::string result = reference1->operation1(input);
 		response += " " + result;
 		result = reference1->operation1(input);
 		response += " " + result;

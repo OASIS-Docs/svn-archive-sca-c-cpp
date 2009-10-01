@@ -12,7 +12,7 @@
  */
 
 #import "TestInvocation.h"
-#import "Service1SupersetProxy.h"
+#import "Service1Proxy.h"
 
 class CPP_0001_Client : public TestInvocation {
 public:
@@ -21,7 +21,7 @@ public:
 
 	// required=false implies a multiplicity of 0..1 so that this component need not be wired
 	// @Reference(interfaceHeader="Service1.h", required="false")
-	Service1SupersetProxyPtr reference1;
+	Service1ProxyPtr reference1;
 
 	CPP_0001_Client();
 	virtual ~CPP_0001_Client();

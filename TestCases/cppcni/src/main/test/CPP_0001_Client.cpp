@@ -45,13 +45,13 @@ std::string CPP_0001_Client::invokeTest(const std::string input) {
 }
 
 std::string CPP_0001_Client::runTest(const std::string input) {
-	std::string response = "", response1;
+	std::string response = "", response1 = "no reference";
 
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
 	ServiceProxyPtr service = context->getService("reference1");
 	if (service) {
-		reference1 = dynamicCast<Service1SupersetProxy>(service);
+		reference1 = dynamicCast<Service1Proxy>(service);
 
 		if (reference1)
 			response1 = reference1->operation1(input);

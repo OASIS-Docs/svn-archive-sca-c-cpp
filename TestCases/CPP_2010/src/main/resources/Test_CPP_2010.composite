@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that each function explicitly identified in a c++ implementation is uniquely named.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_2010">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_2010</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Impl14"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TestComponent2/Service1">
+        	<interface.cpp header="test\Service11.h" remotable="true">
+            	<function name="operation2" />
+        	</interface.cpp>
+        </reference>
+    </component>
+
+
+<!--
+ operation2 is deliberately named twice in the implementation for TestComponent2.
+-->
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service11Impl">
+            <function name="operation2" />
+            <function name="operation2" />
+		</implementation.cpp>
+        <service name="Service11">
+        	<interface.cpp header="test\Service11.h" remotable="true">
+            	<function name="operation2" />
+        	</interface.cpp>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>
