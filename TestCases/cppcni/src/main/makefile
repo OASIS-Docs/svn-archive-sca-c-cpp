@@ -1,5 +1,5 @@
 objs = bin/Service1Impl.o bin/Service1Impl11.o bin/Service1Impl12.o bin/Service1Impl13.o \
-       bin/Service1Impl14.o \
+       bin/Service1Impl14.o bin/Service1Impl15.o \
        bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
        bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
        bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o
@@ -15,12 +15,12 @@ clean:
 
 bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o \
                 bin/Service1Impl.o bin/Service1Impl11.o bin/Service1Impl12.o bin/Service1Impl13.o \
-                bin/Service1Impl14.o \
+                bin/Service1Impl14.o bin/Service1Impl15.o \
                 bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
                 bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o
 	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o \
 	                  bin/Service1Impl.o bin/Service1Impl11.o bin/Service1Impl12.o bin/Service1Impl13.o \
-	                  bin/Service1Impl14.o \
+	                  bin/Service1Impl14.o bin/Service1Impl15.o \
 	                  bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
 	                  bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o
 
@@ -40,6 +40,9 @@ bin/Service1Impl13.o: test/Service1Impl13.cpp test/Service1Impl13.h test/Service
 bin/Service1Impl14.o: test/Service1Impl14.cpp test/Service1Impl14.h \
                       test/Service1.h/ test/Service11Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl14.o test/Service1Impl14.cpp
+
+bin/Service1Impl15.o: test/Service1Impl15.cpp test/Service1Impl15.h test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl15.o test/Service1Impl15.cpp
 
 bin/Service1Callback5Impl.o: test/Service1Callback5Impl.cpp test/Service1Callback5Impl.h \
                              test/Service1.h test/Service5Callback.h test/Service5Proxy.h
