@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that a statless scoped implementation is reloaded for each operation invocation.
+ Tests that a stateless scoped implementation is reloaded for each operation invocation.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"

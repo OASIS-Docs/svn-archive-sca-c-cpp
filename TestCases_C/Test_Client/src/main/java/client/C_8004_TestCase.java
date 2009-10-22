@@ -8,11 +8,11 @@ package client;
 import testClient.TestInvocation;
 
 /**
- * Client for C_9002_TestCase
+ * Client for C_8004_TestCase
  * Tests that a header file used to define a service interface using message formats contains
- * a interface definition.
+ * a struct declaration.
  */
-public class C_9002_TestCase extends BaseJAXWSTestCase {
+public class C_8004_TestCase extends BaseJAXWSTestCase {
 
  
     protected TestConfiguration getTestConfiguration() {
@@ -28,4 +28,4 @@ public class C_9002_TestCase extends BaseJAXWSTestCase {
     	return config;
     }
     
-} // end class Test_C_9002
+} // end class Test_C_8004

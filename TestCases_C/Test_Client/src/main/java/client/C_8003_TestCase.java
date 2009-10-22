@@ -8,10 +8,10 @@ package client;
 import testClient.TestInvocation;
 
 /**
- * Client for C_9001_TestCase
- * Tests that a header file used to define a service interface contains an interface definition.
+ * Client for C_8003_TestCase
+ * Tests that a header file used to define a service interface contains a function declaration.
  */
-public class C_9001_TestCase extends BaseJAXWSTestCase {
+public class C_8003_TestCase extends BaseJAXWSTestCase {
 
  
     protected TestConfiguration getTestConfiguration() {
@@ -27,4 +27,4 @@ public class C_9001_TestCase extends BaseJAXWSTestCase {
     	return config;
     }
     
-} // end class Test_C_9001
+} // end class Test_C_8003
