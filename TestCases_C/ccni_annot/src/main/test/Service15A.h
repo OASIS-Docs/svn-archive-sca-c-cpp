@@ -11,15 +11,18 @@
  *
  */
 
-/* @Interface(name="Service15") */
-union inputType {
-	char *string;
-	long value;
-};
+#if LIB_BUILD
+#  define DECLSPEC_FUNC(ReturnType) __declspec(dllimport) ReturnType
+#else
+#  define DECLSPEC_FUNC(ReturnType) __declspec(dllexport) ReturnType
+#endif
 
+typedef char *STRING;
+
+/* @Interface(name="Service15") */
 /*
  * Function for invoking testcase service
  * @param input - input parameter(s) as either a string or a long
  * @return - output data as a string
  */
-char *operation1(const union inputType input);
+DECLSPEC_FUNC(STRING) operation1(const STRING input);

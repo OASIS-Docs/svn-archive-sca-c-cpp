@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that unions are allowed in local interfaces.
+ Tests that macros and typedefs are processed when testing interface compatibility.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -32,7 +32,7 @@
         </service>
         <property name="serviceName">service1</property>
         <reference name="Reference1" target="TestComponent2/Service15">
-        	<interface.c header="test\Service15.h" />
+        	<interface.c header="test\Service15Exp.h" />
         </reference>
     </component>
 

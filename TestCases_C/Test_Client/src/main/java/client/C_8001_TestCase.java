@@ -9,7 +9,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for C_8001_TestCase
- * Tests that any types allowed in C are allowed in local interfaces.
+ * Tests that macros and typedefs are processed when testing interface compatibility.
  */
 public class C_8001_TestCase extends BaseJAXWSTestCase {
 

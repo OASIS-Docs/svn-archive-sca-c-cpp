@@ -11,15 +11,9 @@
  *
  */
 
-/* @Interface(name="Service15") */
-union inputType {
-	char *string;
-	long value;
-};
-
 /*
  * Function for invoking testcase service
  * @param input - input parameter(s) as either a string or a long
  * @return - output data as a string
  */
-char *operation1(const union inputType input);
+char *operation1(const char *input);

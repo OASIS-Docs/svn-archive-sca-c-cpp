@@ -17,7 +17,7 @@
    <property name="serviceName" type="test:boundedString50"/>
    
     <reference name="reference1">
-    	<interface.c header="test\Service15.h" />
+    	<interface.c header="test\Service15Exp.h" />
     </reference>
    
 </componentType>

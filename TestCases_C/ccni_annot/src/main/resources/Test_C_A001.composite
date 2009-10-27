@@ -32,7 +32,7 @@
         </service>
         <property name="serviceName">service1</property>
         <reference name="Reference1" target="TestComponent2/Service15">
-        	<interface.c header="test\Service15.h" />
+        	<interface.c header="test\Service15Exp.h" />
         </reference>
     </component>
 

@@ -1,14 +1,14 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
  * C component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service15
+ * 1 reference (1..1) with interface Service15Exp
  *
  * @author Bryan Aupperle
  *
@@ -20,7 +20,7 @@
 /* @Property */
 char serviceName[50];
 
-/* @Reference(name="reference1", interfaceHeader="Service15.h") */
+/* @Reference(name="reference1", interfaceHeader="Service15Exp.h") */
 
 char result[255];
 
@@ -30,7 +30,7 @@ char *operation1(const char *input) {
 	char *pServiceName = serviceName, response1[255], *result;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
-	
+
 	result = (char *)malloc(255);  /* infrastructure must free this */
 
 	SCAGetReference(L"reference1", &serviceToken, &compCode, &reason);
