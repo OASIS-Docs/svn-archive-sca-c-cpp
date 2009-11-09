@@ -2,7 +2,7 @@ objs = bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1I
        bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
        bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
-       bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o
+       bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o
 libs = bin/cppcni.dll
 
 ccopt = -c -g -I..
@@ -13,12 +13,13 @@ all: $(libs)
 clean:
 	-rm $(libs) $(objs)
 
-bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o \
+bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o \
                 bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
                 bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
                 bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
                 bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o
-	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/TestException.o \
+	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o \
+	                  bin/TestException.o \
 	                  bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
 	                  bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
 	                  bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
@@ -81,6 +82,10 @@ bin/CPP_0001_Client.o: test/CPP_0001_Client.cpp test/CPP_0001_Client.h \
 bin/CPP_0002_Client.o: test/CPP_0002_Client.cpp test/CPP_0002_Client.h \
                        test/Service1SupersetProxy.h test/TestInvocation.h
 	g++ $(ccopt) -o bin/CPP_0002_Client.o test/CPP_0002_Client.cpp
+
+bin/CPP_0003_Client.o: test/CPP_0003_Client.cpp test/CPP_0003_Client.h \
+                       test/Service1SupersetProxy.h test/TestInvocation.h
+	g++ $(ccopt) -o bin/CPP_0003_Client.o test/CPP_0003_Client.cpp
 
 bin/TestException.o: test/TestException.cpp test/TestException.h
 	g++ $(ccopt) -o bin/TestException.o test/TestException.cpp

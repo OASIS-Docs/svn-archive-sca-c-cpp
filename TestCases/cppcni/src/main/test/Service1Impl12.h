@@ -20,7 +20,7 @@
 // @Scope("composite")
 class Service1Impl12 : public Service1 {
 private:
-	static char staticStr[2];
+	char classStr[2];
 
 public:
 	// @Property

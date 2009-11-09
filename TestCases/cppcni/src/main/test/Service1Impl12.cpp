@@ -30,6 +30,8 @@ Service1Impl12::Service1Impl12()
 
 	serviceName = properties->getString("serviceName");
 
+	classStr[0] = 'a';
+
 	return;
 }
 
@@ -40,10 +42,8 @@ Service1Impl12::~Service1Impl12()
 }
 
 // Implementation
-char Service1Impl12::staticStr[2] = "a";
-
 std::string Service1Impl12::operation1(const std::string input) {
-	std::string response = serviceName + " operation1 invoked " + staticStr;
-	staticStr[0]++;
+	std::string response = serviceName + " operation1 invoked " + classStr;
+	classStr[0]++;
 	return response;
 }
