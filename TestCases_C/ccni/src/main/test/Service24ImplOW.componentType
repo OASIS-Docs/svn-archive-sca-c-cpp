@@ -10,7 +10,7 @@
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service24ImplOW">
-   <service name="Service24">
+   <service name="Service24OW">
       <interface.c header="test\Service24OW.h" remotable="true">
          <function name="operation2" oneWay="true"/>      
       </interface.c>

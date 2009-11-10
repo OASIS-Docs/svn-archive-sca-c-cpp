@@ -17,7 +17,9 @@
    <property name="serviceName" type="test:boundedString50"/>
    
     <reference name="reference1">
-    	<interface.c header="test\Service24OW.h" remotable="true" />
+      <interface.c header="test\Service24OW.h" remotable="true">
+         <function name="operation2" oneWay="true"/>      
+      </interface.c>
     </reference>
    
 </componentType>

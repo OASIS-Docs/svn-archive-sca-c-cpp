@@ -31,13 +31,15 @@
         	<interface.c header="test\Service1.h" remotable="true"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="Reference1" target="TestComponent2/Service24">
-        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service24OW)"/>
+        <reference name="Reference1" target="TestComponent2/Service24OW">
+        	<interface.c header="test\Service24OW.h" remotable="true">
+               <function name="operation2" oneWay="true"/>      
+            </interface.c>
         </reference>
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service24" path="bin\" componentType="Service24ImplOW"/>
+		<implementation.c module="Service24OW" path="bin\" componentType="Service24ImplOW"/>
         <service name="Service24">
         	<interface.c header="test\Service24OW.h" remotable="true">
                <function name="operation2" oneWay="true"/>      
