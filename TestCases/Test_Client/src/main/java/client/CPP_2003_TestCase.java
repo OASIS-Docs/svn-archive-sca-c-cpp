@@ -19,7 +19,7 @@ public class CPP_2003_TestCase extends BaseJAXWSTestCase {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		= this.getClass().getSimpleName().substring(0, 8);
     	config.input 			= "request";
-    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked service2 operation 1 invoked a service2 operation 1 invoked a";
+    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked service2 operation1 invoked a service2 operation1 invoked a";
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
