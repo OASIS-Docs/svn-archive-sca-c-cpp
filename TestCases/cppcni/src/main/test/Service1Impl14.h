@@ -8,7 +8,7 @@
 /**
  * C++ component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service1
+ * 1 reference (1..1) with interface Service11
  * reference gets called when service1 operation1 is invoked
  * @author Bryan Aupperle
  *

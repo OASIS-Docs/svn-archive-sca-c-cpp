@@ -1,7 +1,8 @@
 objs = bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
-       bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
+       bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o bin/Service1Impl29OW.o \
        bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
+       bin/Service12Impl2.o bin/Service24OWImpl.o \
        bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o
 libs = bin/cppcni.dll
 
@@ -15,15 +16,19 @@ clean:
 
 bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o \
                 bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
-                bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
+                bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o bin/Service1Impl29OW.o \
                 bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
-                bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o
+                bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o \
+                bin/Service12Impl2.o bin/Service24OWImpl.o
 	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o \
 	                  bin/TestException.o \
 	                  bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
 	                  bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
-	                  bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
-	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o
+	                  bin/Service1Impl29OW.o \
+	                  bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
+	                  bin/Service1SupersetImpl2.o \
+	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
+	                  bin/Service12Impl2.o bin/Service24OWImpl.o
 
 bin/Service1Impl.o: test/Service1Impl.cpp test/Service1Impl.h test/Service1.h
 	g++ $(ccopt) -o bin/Service1Impl.o test/Service1Impl.cpp
@@ -43,11 +48,15 @@ bin/Service1Impl13.o: test/Service1Impl13.cpp test/Service1Impl13.h test/Service
 	g++ $(ccopt) -o bin/Service1Impl13.o test/Service1Impl13.cpp
 
 bin/Service1Impl14.o: test/Service1Impl14.cpp test/Service1Impl14.h \
-                      test/Service1.h/ test/Service11Proxy.h
+                      test/Service1.h test/Service11Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl14.o test/Service1Impl14.cpp
 
 bin/Service1Impl15.o: test/Service1Impl15.cpp test/Service1Impl15.h test/Service1.h
 	g++ $(ccopt) -o bin/Service1Impl15.o test/Service1Impl15.cpp
+
+bin/Service1Impl29OW.o: test/Service1Impl29OW.cpp test/Service1Impl29OW.h \
+                        test/Service1.h test/Service24OWProxy.h
+	g++ $(ccopt) -o bin/Service1Impl29OW.o test/Service1Impl29OW.cpp
 
 bin/Service1Callback5Impl.o: test/Service1Callback5Impl.cpp test/Service1Callback5Impl.h \
                              test/Service1.h test/Service5Callback.h test/Service5Proxy.h
@@ -74,6 +83,13 @@ bin/Service11Impl.o: test/Service11Impl.cpp test/Service11Impl.h test/Service11.
 bin/Service12Impl.o: test/Service12Impl.cpp test/Service12Impl.h test/Service12.h \
                     test/Service12CallbackProxy.h
 	g++ $(ccopt) -o bin/Service12Impl.o test/Service12Impl.cpp
+
+bin/Service12Impl2.o: test/Service12Impl2.cpp test/Service12Impl2.h test/Service12.h \
+                    test/Service12CallbackProxy.h
+	g++ $(ccopt) -o bin/Service12Impl2.o test/Service12Impl2.cpp
+
+bin/Service24OWImpl.o: test/Service24OWImpl.cpp test/Service24OWImpl.h test/Service24OW.h
+	g++ $(ccopt) -o bin/Service24OWImpl.o test/Service24OWImpl.cpp
 
 bin/CPP_0001_Client.o: test/CPP_0001_Client.cpp test/CPP_0001_Client.h \
                        test/Service1Proxy.h test/TestInvocation.h

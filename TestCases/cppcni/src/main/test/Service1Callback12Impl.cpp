@@ -57,7 +57,7 @@ std::string Service1Callback12Impl::operation1(const std::string input) {
 }
 
 std::string Service1Callback12Impl::callback1(const std::string input) {
-	return " callback1 invoked";
+	return serviceName + " callback1 invoked";
 }
 
 std::string Service1Callback12Impl::callback2(const std::string input) {

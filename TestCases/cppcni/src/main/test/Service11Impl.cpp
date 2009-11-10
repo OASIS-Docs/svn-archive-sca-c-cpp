@@ -7,7 +7,7 @@
 
 /**
  * C++ component implementation
- * 1 service with interface Service1
+ * 1 service with interface Service11
  * 0 references
  *
  * @author Bryan Aupperle
