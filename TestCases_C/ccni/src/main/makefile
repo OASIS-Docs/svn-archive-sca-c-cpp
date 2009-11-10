@@ -10,7 +10,7 @@ objs = bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1I
        bin/Service1Impl13.o bin/Service1Impl15.o bin/Service1Impl16.o bin/Service1Impl18.o \
        bin/Service1Impl19.o bin/Service1Impl20.o bin/Service1Impl21.o bin/Service1Impl22.o \
        bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
-       bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl32.o \
+       bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o bin/Service1Impl32.o \
        bin/Service1_16Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service11Impl.o bin/Service12Impl.o bin/Service15Impl.o \
        bin/Service17Impl.o bin/Service18Impl.o bin/Service19Impl.o bin/Service21Impl.o \
@@ -21,7 +21,7 @@ libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C
        bin/Service1Impl13.dll bin/Service1Impl15.dll bin/Service1Impl16.dll bin/Service1Impl18.dll \
        bin/Service1Impl19.dll bin/Service1Impl20.dll bin/Service1Impl21.dll bin/Service1Impl22.dll \
        bin/Service1Impl23.dll bin/Service1Impl24.dll bin/Service1Impl26.dll bin/Service1Impl27.dll \
-       bin/Service1Impl28.dll bin/Service1Impl29.dll bin/Service1Impl32.dll \
+       bin/Service1Impl28.dll bin/Service1Impl29.dll bin/Service1Impl29OW.dll bin/Service1Impl32.dll \
        bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1SupersetImpl2.dll \
        bin/Service4Impl.dll bin/Service11Impl.dll bin/Service12Impl.dll bin/Service15Impl.dll \
        bin/Service17Impl.dll bin/Service18Impl.dll bin/Service19Impl.dll bin/Service21Impl.dll \
@@ -103,6 +103,9 @@ bin/Service1Impl28.dll: bin/Service1Impl28.o
 
 bin/Service1Impl29.dll: bin/Service1Impl29.o 
 	gcc $(linkopt) -o bin/Service1Impl29.dll bin/Service1Impl29.o 
+
+bin/Service1Impl29OW.dll: bin/Service1Impl29OW.o 
+	gcc $(linkopt) -o bin/Service1Impl29OW.dll bin/Service1Impl29OW.o 
 
 bin/Service1Impl32.dll: bin/Service1Impl32.o 
 	gcc $(linkopt) -o bin/Service1Impl32.dll bin/Service1Impl32.o 
@@ -205,6 +208,9 @@ bin/Service1Impl28.o: test/Service1Impl28.c test/Service1.h
 
 bin/Service1Impl29.o: test/Service1Impl29.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl29.o test/Service1Impl29.c
+
+bin/Service1Impl29OW.o: test/Service1Impl29OW.c test/Service1.h
+	gcc $(ccopt) -o bin/Service1Impl29OW.o test/Service1Impl29OW.c
 
 bin/Service1Impl32.o: test/Service1Impl32.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl32.o test/Service1Impl32.c
