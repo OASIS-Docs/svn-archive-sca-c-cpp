@@ -1,0 +1,34 @@
+# This is a sample makefile and can be modified as needed for a specific implementation
+#
+# The actual SCA contribution is constructed by copying:
+# The META-INF subdirectory
+# The resources subidirectory
+# The interface header files and the componentType files of the test subdirectory
+# The libraries of the bin subdirectory after the make completes
+#
+# Also add:
+# The necessary generated componentType files to the test subdirectory
+# The necessary generated composite files to the resources subdirectory
+
+objs = bin/Service1Callback5ImplL.o bin/Service5ImplRL.o
+libs = bin/Service1Callback5ImplL.dll bin/Service5ImplRL.dll
+
+ccopt = -c -g -I..
+linkopt = -shared -g -L.. -lsca
+
+all: $(libs)
+
+clean:
+	-rm $(libs) $(objs)
+
+bin/Service1Callback5ImplL.dll: bin/Service1Callback5ImplL.o 
+	gcc $(linkopt) -o bin/Service1Callback5ImplL.dll bin/Service1Callback5ImplL.o 
+
+bin/Service5ImplRL.dll: bin/Service5ImplRL.o 
+	gcc $(linkopt) -o bin/Service5ImplRL.dll bin/Service5ImplRL.o 
+
+bin/Service1Callback5ImplL.o: test/Service1Callback5ImplL.c test/Service1.h test/Service5CallbackL.h
+	gcc $(ccopt) -o bin/Service1Callback5ImplL.o test/Service1Callback5ImplL.c
+
+bin/Service5ImplRL.o: test/Service5ImplRL.c test/Service5RL.h
+	gcc $(ccopt) -o bin/Service5ImplRL.o test/Service5ImplRL.c
