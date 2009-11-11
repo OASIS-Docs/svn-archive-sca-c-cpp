@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that the callback interface of a @Remotable interface is also @Remotable.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_1002">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_1002</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Callback6Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TestComponent2/Service6">
+        	<interface.cpp header="test\Service6.h" callbackHeader="test\Service6Callback.h"
+        	 remotable="true"/>
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcni" path="bin\" class="Service6Impl"/>
+        <service name="Service6">
+       		<interface.cpp header="test\Service6.h" callbackHeader="test\Service6Callback.h"
+        	 remotable="true"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

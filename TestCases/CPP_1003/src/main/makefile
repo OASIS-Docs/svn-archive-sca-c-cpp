@@ -1,0 +1,28 @@
+# This is a sample makefile and can be modified as needed for a specific implementation
+#
+# The actual SCA contribution is constructed by copying:
+# The META-INF subdirectory
+# The resources subidirectory
+# The interface header files and the componentType files of the test subdirectory
+# The libraries of the bin subdirectory after the make completes
+
+bin/objs = Service7Impl.o bin/Service1Callback7Impl.o
+bin/libs = CPP_1002.dll
+
+ccopt = -c -g -I..
+linkopt = -shared -g -L.. -lsca
+
+all: $(libs)
+
+clean:
+	-rm $(libs) $(objs)
+
+bin/CPP_1002.dll: bin/Service7Impl.o bin/Service1Callback7Impl.o
+	g++ $(linkopt) -o bin/CPP_1002.dll bin/Service7Impl.o bin/Service1Callback7Impl.o
+
+bin/Service7Impl.o: Service7Impl.cpp Service7Impl.h
+	g++ $(ccopt) -o bin/Service7Impl.o Service7Impl.cpp
+
+bin/Service1Callback7Impl.o: Service1Callback7Impl.cpp Service1Callback7Impl.h
+	g++ $(ccopt) -o bin/Service1Callback7Impl.o Service1Callback7Impl.cpp
+	

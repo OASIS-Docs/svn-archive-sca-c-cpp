@@ -7,7 +7,7 @@
 -->
 
 <!-- A simple componentType which provides a single service with an operation that has non-const
-     paramater and no references -->
+     parameter and no references -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:xsd="http://www.w3.org/2001/XMLSchema"
