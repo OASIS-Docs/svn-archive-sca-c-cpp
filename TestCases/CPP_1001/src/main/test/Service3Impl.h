@@ -1,29 +1,29 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.
- *
+ * OASIS trademark, IPR and other policies apply.    
+ *   
  */
 
 /**
  * C++ component implementation
- * 1 service with interface Service1Overload
+ * 1 service with interface Service3
  * 0 references
  *
  * @author Bryan Aupperle
  *
  */
 
-#include "Service1Overload.h"
+#include "Service3.h"
 #include <string>
 
-class Service1OverloadImpl : public Service1Overload {
+class Service3Impl : public Service3 {
 public:
 	// @Property
 	std::string serviceName;
 
-	Service1OverloadImpl();
-	virtual ~Service1OverloadImpl();
+	Service3Impl();
+	virtual ~Service3Impl();
 
 	virtual std::string operation1(const std::string input);
 

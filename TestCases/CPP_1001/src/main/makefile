@@ -1,4 +1,12 @@
-objs = bin/Service1OverloadImpl.o bin/CPP_0003_Client.o bin/TestException.o
+# This is a sample makefile and can be modified as needed for a specific implementation
+#
+# The actual SCA contribution is constructed by copying:
+# The META-INF subdirectory
+# The resources subidirectory
+# The interface header files and the componentType files of the test subdirectory
+# The libraries of the bin subdirectory after the make completes
+
+objs = bin/Service3Impl.o
 libs = bin/cpp_1001.dll
 
 ccopt = -c -g -I..
@@ -9,17 +17,9 @@ all: $(libs)
 clean:
 	-rm $(libs) $(objs)
 
-bin/cpp_1001.dll: bin/CPP_0003_Client.o bin/Service1OverloadImpl.o bin/TestException.o
-	g++ $(linkopt) -o bin/cpp_1001.dll bin/CPP_0003_Client.o bin/Service1OverloadImpl.o \
-	               bin/TestException.o
+bin/cpp_1001.dll: bin/Service3Impl.o
+	g++ $(linkopt) -o bin/cpp_1001.dll bin/Service3Impl.o
 
-bin/Service1OverloadImpl.o: test/Service1OverloadImpl.cpp test/Service1OverloadImpl.h \
-                            test/Service1Overload.h
-	g++ $(ccopt) -o bin/Service1OverloadImpl.o test/Service1OverloadImpl.cpp
-
-bin/CPP_0003_Client.o: test/CPP_0003_Client.cpp test/CPP_0003_Client.h test/TestInvocation.h
-	g++ $(ccopt) -o bin/CPP_0003_Client.o test/CPP_0003_Client.cpp
-
-bin/TestException.o: test/TestException.cpp test/TestException.h
-	g++ $(ccopt) -o bin/TestException.o test/TestException.cpp
+bin/Service3Impl.o: test/Service3Impl.cpp test/Service3Impl.h
+	g++ $(ccopt) -o bin/Service3Impl.o test/Service3Impl.cpp
 	

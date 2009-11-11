@@ -1,14 +1,13 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.
- *
+ * OASIS trademark, IPR and other policies apply.    
+ *   
  */
 
 /**
- * Service1Overload interface
- * - a remotable C++ interface which is a superset of the Service1 interface
- * - operation1 operation is overloaded
+ * A remotable service interface containing 2 operations with the same name
+ * This is a superset of the basic Service1 interface
  * @author Bryan Aupperle
  *
  */
@@ -16,7 +15,7 @@
 #include <string>
 
 // @Remotable
-class Service1Overload {
+class Service3 {
 public:
 	/**
 	 * Member function for invoking testcase service
@@ -26,7 +25,7 @@ public:
 	virtual std::string operation1(const std::string input) const = 0;
 
 	/**
-	 * Overloaded member function - same operation name, different parameter type
+	 * Member function for invoking testcase service
 	 * @param input - input parameter(s) as an int
 	 * @return - output data as a std::string
 	 */

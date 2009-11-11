@@ -19,7 +19,7 @@
         	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
 			<binding.ws/>
 		</service>
-		<reference name="reference1" target="TestComponent1/Service1Overload" />
+		<reference name="reference1" target="TestComponent1/Service3" />
 		<property name="testName">CPP_1001</property>
 	</component>
 
@@ -28,9 +28,9 @@
 		remotable service interface which has an overloaded service method
 	-->
 	<component name="TestComponent1">
-		<implementation.cpp library="cpp_1001" path="bin\" class="Service1OverloadImpl" />
-		<service name="Service1Overload">
-			<interface.cpp header="test\Service1Overload.h"	remotable="true" />
+		<implementation.cpp library="cpp_1001" path="bin\" class="Service3Impl" />
+		<service name="Service3">
+			<interface.cpp header="test\Service3.h"	remotable="true" />
 		</service>
 		<property name="serviceName">service1</property>
 	</component>

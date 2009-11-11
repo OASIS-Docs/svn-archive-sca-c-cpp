@@ -6,15 +6,15 @@
  *   
 -->
 
-<!-- A simple componentType which provides a single service and a single reference with overloaded
-     member function
--->
+<!-- A simple componentType which provides a single service with overloaded operations
+     and no references -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-              name="Service1Overload">
-   <service name="Service1Overload">
-      <interface.cpp header="test\Service1Overload.h" remotable="true" />
+              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="Service3Impl">
+   <service name="Service3">
+      <interface.cpp header="test\Service3.h" remotable="true" />
    </service>
 
    <property name="serviceName" type="xsd:string"/>
