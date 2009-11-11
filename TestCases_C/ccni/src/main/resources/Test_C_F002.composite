@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that the default mapping of a function with only in paramaters and a void return type
+ Tests that the default mapping of a function with only in parameters and a void return type
  to WSDL uses a request-response message exchange pattern.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
