@@ -10,8 +10,8 @@
 # The necessary generated componentType files to the test subdirectory
 # The necessary generated composite files to the resources subdirectory
 
-objs = bin/Service1Callback5Impl.o bin/Service5ImplL.o
-libs = bin/Service1Callback5Impl.dll bin/Service5ImplL.dll
+objs = bin/Service1Callback7Impl.o bin/Service7Impl.o
+libs = bin/Service1Callback7Impl.dll bin/Service7Impl.dll
 
 ccopt = -c -g -I..
 linkopt = -shared -g -L.. -lsca
@@ -21,14 +21,14 @@ all: $(libs)
 clean:
 	-rm $(libs) $(objs)
 
-bin/Service1Callback5Impl.dll: bin/Service1Callback5Impl.o 
-	gcc $(linkopt) -o bin/Service1Callback5Impl.dll bin/Service1Callback5Impl.o 
+bin/Service1Callback7Impl.dll: bin/Service1Callback7Impl.o 
+	gcc $(linkopt) -o bin/Service1Callback7Impl.dll bin/Service1Callback7Impl.o 
 
-bin/Service5ImplL.dll: bin/Service5ImplL.o 
-	gcc $(linkopt) -o bin/Service5ImplL.dll bin/Service5ImplL.o 
+bin/Service7Impl.dll: bin/Service7Impl.o 
+	gcc $(linkopt) -o bin/Service7Impl.dll bin/Service7Impl.o 
 
-bin/Service1Callback5Impl.o: test/Service1Callback5Impl.c test/Service1.h test/Service5Callback.h
-	gcc $(ccopt) -o bin/Service1Callback5Impl.o test/Service1Callback5Impl.c
+bin/Service1Callback7Impl.o: test/Service1Callback7Impl.c test/Service1.h test/Service7Callback.h
+	gcc $(ccopt) -o bin/Service1Callback7Impl.o test/Service1Callback7Impl.c
 
-bin/Service5ImplL.o: test/Service5ImplL.c test/Service5L.h
-	gcc $(ccopt) -o bin/Service5ImplL.o test/Service5ImplL.c
+bin/Service7Impl.o: test/Service7Impl.c test/Service7.h
+	gcc $(ccopt) -o bin/Service7Impl.o test/Service7Impl.c

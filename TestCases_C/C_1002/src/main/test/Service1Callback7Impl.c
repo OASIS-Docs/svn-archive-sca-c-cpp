@@ -17,13 +17,13 @@
 
 
 #include "Service1.h"
-#include "Service5Callback.h"
+#include "Service7.h"
 #include "SCA.h"
 
 /* @Property */
 char serviceName[50];
 
-/* @Reference(name="reference1", interfaceHeader="Service5.h") */
+/* @Reference(name="reference1", interfaceHeader="Service1.h") */
 
 char result[255];
 
@@ -47,7 +47,7 @@ char *operation1(const char *input) {
 	return result;
 };
 
-char *callback1(const char *input) {
+char *calback1(const char *input) {
 	char *result;
 
 	result = (char *)malloc(255);  /* infrastructure must free this */

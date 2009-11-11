@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.
- *
+ * OASIS trademark, IPR and other policies apply.    
+ *   
  */
 
 /**
@@ -17,13 +17,13 @@
 
 
 #include "Service1.h"
-#include "Service5CallbackL.h"
+#include "Service6.h"
 #include "SCA.h"
 
 /* @Property */
 char serviceName[50];
 
-/* @Reference(name="reference1", interfaceHeader="Service5RL.h") */
+/* @Reference(name="reference1", interfaceHeader="Service1.h") */
 
 char result[255];
 
@@ -33,7 +33,7 @@ char *operation1(const char *input) {
 	char *pServiceName = serviceName, response1[255], *result;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
-
+	
 	result = (char *)malloc(255);  /* infrastructure must free this */
 
 	SCAGetReference(L"reference1", &serviceToken, &compCode, &reason);
@@ -47,7 +47,7 @@ char *operation1(const char *input) {
 	return result;
 };
 
-char *callback1(const char *input) {
+char *calback1(const char *input) {
 	char *result;
 
 	result = (char *)malloc(255);  /* infrastructure must free this */

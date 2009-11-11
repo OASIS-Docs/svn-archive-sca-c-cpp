@@ -26,19 +26,19 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.c module="Service1Callback5Impl" path="bin\" componentType="Service1Callback5Impl"/>
+		<implementation.c module="Service1Callback7Impl" path="bin\" componentType="Service1Callback7Impl"/>
         <service name="Service1">
         	<interface.c header="test\Service1.h" remotable="true"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="Reference1" target="TestComponent2/Service5">
-        	<interface.c header="test\Service5L.h" callbackHeader="test\Service5Callback.h" remotable="true"/>
+        <reference name="Reference1" target="TestComponent2/Service7">
+        	<interface.c header="test\Service7.h" callbackHeader="test\Service7Callback.h" remotable="true"/>
         </reference>
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service5ImplL" path="bin\" componentType="Service5ImplL"/>
-        <service name="Service5">
+		<implementation.c module="Service7Impl" path="bin\" componentType="Service7Impl"/>
+        <service name="Service7">
         </service>
         <property name="serviceName">service2</property>
     </component>

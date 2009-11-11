@@ -1,20 +1,18 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.
- *
+ * OASIS trademark, IPR and other policies apply.    
+ *   
  */
 
 /**
- * A remotable service interface containing 1 operation
- * with a local callback interface the same name
+ * A local service interface containing 1 operation
+ * with a callback interface which is remotable
  * @author Bryan Aupperle
  *
  */
 
-/* @Remotable
- * @Callback(header="test/Service5CallbackL.h")
- */
+/* @Callback(header="Service7Callback.h") */
 /**
  * Function for invoking testcase service
  * @param input - input parameter(s) as a string
