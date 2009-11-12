@@ -6,27 +6,24 @@
  */
 
 /**
- * C component implementation with a static variable and composite scope
+ * C component implementation with init function
  * 1 service with interface Service1
  * 0 references
  * @author Bryan Aupperle
  *
  */
 
-
 #include "Service1.h"
 #include "SCA.h"
-
-/* @Scope("composite") */
 
 /* @Property */
 char serviceName[50];
 
-char staticStr[2];
+char globalStr[2] = "";
 
 /* @Init */
 void setup() {
-	strcpy(staticStr, "a");
+	strcpy(globalStr, "a");
 };
 
 char *operation1(const char *input) {
@@ -38,7 +35,6 @@ char *operation1(const char *input) {
 	result = (char *)malloc(255);  /* infrastructure must free this */
 	strcpy(result, serviceName);
 	strcat(result, " operation1 invoked ");
-	strcat(result, staticStr);
-	staticStr[0]++;
+	strcat(result, globalStr);
 	return result;
 };

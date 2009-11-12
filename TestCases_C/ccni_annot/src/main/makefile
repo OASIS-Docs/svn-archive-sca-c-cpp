@@ -10,11 +10,13 @@
 # The necessary generated componentType files to the test subdirectory
 # The necessary generated composite files to the resources subdirectory
 
-objs = bin/Service1Impl15A.o bin/Service1Impl15W.o bin/Service1Impl30.o bin/Service1Impl31.o \
+objs = bin/Service1Impl2.o bin/Service1Impl15A.o bin/Service1Impl15W.o bin/Service1Impl30.o \
+       bin/Service1Impl31.o \
        bin/Service1Callback5Impl.o \
        bin/Service5Impl.o bin/Service5ImplAS.o bin/Service11ImplA.o bin/Service11ImplW.o \
        bin/Service15ImplA.o 
-libs = bin/Service1Impl15A.dll bin/Service1Impl15W.dll bin/Service1Impl30.dll bin/Service1Impl31.dll \
+libs = bin/Service1Impl2.dll bin/Service1Impl15A.dll bin/Service1Impl15W.dll bin/Service1Impl30.dll \
+       bin/Service1Impl31.dll \
        bin/Service1Callback5Impl.dll \
        bin/Service5Impl.dll bin/Service5ImplAS.dll bin/Service11ImplA.dll bin/Service11ImplW.dll \
        bin/Service15ImplA.dll
@@ -26,6 +28,9 @@ all: $(libs)
 
 clean:
 	-rm $(libs) $(objs)
+
+bin/Service1Impl2.dll: bin/Service1Impl2.o 
+	gcc $(linkopt) -o bin/Service1Impl2.dll bin/Service1Impl2.o 
 
 bin/Service1Impl15A.dll: bin/Service1Impl15A.o 
 	gcc $(linkopt) -o bin/Service1Impl15A.dll bin/Service1Impl15A.o 
@@ -56,6 +61,9 @@ bin/Service11ImplW.dll: bin/Service11ImplW.o
 
 bin/Service15ImplA.dll: bin/Service15ImplA.o 
 	gcc $(linkopt) -o bin/Service15ImplA.dll bin/Service15ImplA.o 
+
+bin/Service1Impl2.o: test/Service1Impl2.c test/Service1.h
+	gcc $(ccopt) -o bin/Service1Impl2.o test/Service1Impl2.c
 
 bin/Service1Impl15A.o: test/Service1Impl15A.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl15A.o test/Service1Impl15A.c
