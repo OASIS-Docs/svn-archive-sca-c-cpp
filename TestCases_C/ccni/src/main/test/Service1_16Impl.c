@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -28,14 +28,14 @@ char *operation1(const char *input) {
 	char *pServiceName = serviceName, response1[255], *result;
 
 	SCAPropertyCString(L"serviceName", &pServiceName, &size, &num_values, &compCode, &reason);
-	
+
 	result = (char *)malloc(255);  /* infrastructure must free this */
-	
+
 	SCASelf(L"Service16", &serviceToken, &compCode, &reason);
 	size = 255;
 	SCAInvoke(serviceToken, L"operation1", strlen(input), (void *)input,
 	          &size, (void *)response1, &compCode, &reason);
-	
+
 	strcpy(result, serviceName);
 	strcat(result, " operation1 invoked ");
 	strcat(result, response1);
@@ -47,6 +47,6 @@ char *operation2(const char *input) {
 	char *result;
 
 	result = (char *)malloc(255);  /* infrastructure must free this */
-	strcpy(result, " operation2 invoked");
+	strcpy(result, "operation2 invoked");
 	return result;
 };
