@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that ServiceReferences for all instances of a multiplicity 1..n reference can be obtained
+ and used to invoke a service operation.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_6003">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_6003</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl19"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="Reference1" multiplicity="1..n" target="TestComponent2/Service1 TestComponent3/Service1 TestComponent4/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+    <component name="TestComponent3">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component>
+
+    <component name="TestComponent4">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service4</property>
+    </component>
+
+</composite>

@@ -1,6 +1,16 @@
-objs = bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
-       bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o bin/Service1Impl29OW.o \
-       bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
+# This is a sample makefile and can be modified as needed for a specific implementation
+#
+# The actual SCA contribution is constructed by copying:
+# The META-INF subdirectory
+# The resources subidirectory
+# The interface header files and the componentType files of the test subdirectory
+# The libraries of the bin subdirectory after the make completes
+
+objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
+       bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
+       bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl29OW.o \
+       bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
+       bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
        bin/Service12Impl2.o bin/Service24OWImpl.o \
        bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o
@@ -15,23 +25,30 @@ clean:
 	-rm $(libs) $(objs)
 
 bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o \
-                bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
-                bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o bin/Service1Impl29OW.o \
-                bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
+                bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
+                bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
+                bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl29OW.o \
+                bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
+                bin/Service1SupersetImpl2.o \
                 bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o \
                 bin/Service12Impl2.o bin/Service24OWImpl.o
 	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o \
 	                  bin/TestException.o \
-	                  bin/Service1Impl.o bin/Service1Impl7.o bin/Service1Impl11.o bin/Service1Impl12.o \
-	                  bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
+	                  bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
+	                  bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o \
+	                  bin/Service1Impl15.o bin/Service1Impl18.o bin/Service1Impl19.o \
 	                  bin/Service1Impl29OW.o \
-	                  bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
+	                  bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
 	                  bin/Service1SupersetImpl2.o \
 	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
 	                  bin/Service12Impl2.o bin/Service24OWImpl.o
 
 bin/Service1Impl.o: test/Service1Impl.cpp test/Service1Impl.h test/Service1.h
 	g++ $(ccopt) -o bin/Service1Impl.o test/Service1Impl.cpp
+
+bin/Service1Impl3.o: test/Service1Impl3.cpp test/Service1Impl3.h \
+                      test/Service1.h/ test/Service1Proxy.h
+	g++ $(ccopt) -o bin/Service1Impl3.o test/Service1Impl3.cpp
 
 bin/Service1Impl7.o: test/Service1Impl7.cpp test/Service1Impl7.h \
                       test/Service1.h/ test/Service4Proxy.h
@@ -54,9 +71,19 @@ bin/Service1Impl14.o: test/Service1Impl14.cpp test/Service1Impl14.h \
 bin/Service1Impl15.o: test/Service1Impl15.cpp test/Service1Impl15.h test/Service1.h
 	g++ $(ccopt) -o bin/Service1Impl15.o test/Service1Impl15.cpp
 
+bin/Service1Impl18.o: test/Service1Impl18.cpp test/Service1Impl18.h test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl18.o test/Service1Impl18.cpp
+
+bin/Service1Impl19.o: test/Service1Impl19.cpp test/Service1Impl19.h test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl19.o test/Service1Impl19.cpp
+
 bin/Service1Impl29OW.o: test/Service1Impl29OW.cpp test/Service1Impl29OW.h \
                         test/Service1.h test/Service24OWProxy.h
 	g++ $(ccopt) -o bin/Service1Impl29OW.o test/Service1Impl29OW.cpp
+
+bin/Service1_16Impl.o: test/Service1_16Impl.cpp test/Service1_16Impl.h \
+                      test/Service1.h/ test/Service16.h test/Service16Proxy.h
+	g++ $(ccopt) -o bin/Service1_16Impl.o test/Service1_16Impl.cpp
 
 bin/Service1Callback5Impl.o: test/Service1Callback5Impl.cpp test/Service1Callback5Impl.h \
                              test/Service1.h test/Service5Callback.h test/Service5Proxy.h

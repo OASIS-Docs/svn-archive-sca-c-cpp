@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that getSelfReference can be used to access other services of a component.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_6004">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_6004</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1_16Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <service name="Service16">
+        	<interface.cpp header="test\Service16.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>
+
+</composite>
