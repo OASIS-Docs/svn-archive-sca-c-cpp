@@ -8,7 +8,7 @@
 
 objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
        bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
-       bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl29OW.o \
+       bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o bin/Service1Impl29OW.o \
        bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
        bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
@@ -27,7 +27,7 @@ clean:
 bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o \
                 bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
                 bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
-                bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl29OW.o \
+                bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o bin/Service1Impl29OW.o \
                 bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
                 bin/Service1SupersetImpl2.o \
                 bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o \
@@ -37,7 +37,7 @@ bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0002_Client.o bin/CPP_0003_Client.
 	                  bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
 	                  bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o \
 	                  bin/Service1Impl15.o bin/Service1Impl18.o bin/Service1Impl19.o \
-	                  bin/Service1Impl29OW.o \
+	                  bin/Service1Impl20.o bin/Service1Impl29OW.o \
 	                  bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
 	                  bin/Service1SupersetImpl2.o \
 	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
@@ -76,6 +76,9 @@ bin/Service1Impl18.o: test/Service1Impl18.cpp test/Service1Impl18.h test/Service
 
 bin/Service1Impl19.o: test/Service1Impl19.cpp test/Service1Impl19.h test/Service1.h
 	g++ $(ccopt) -o bin/Service1Impl19.o test/Service1Impl19.cpp
+
+bin/Service1Impl20.o: test/Service1Impl20.cpp test/Service1Impl20.h test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl20.o test/Service1Impl20.cpp
 
 bin/Service1Impl29OW.o: test/Service1Impl29OW.cpp test/Service1Impl29OW.h \
                         test/Service1.h test/Service24OWProxy.h
