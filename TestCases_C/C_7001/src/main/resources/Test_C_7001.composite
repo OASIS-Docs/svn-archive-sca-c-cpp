@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that each c export is uniquely named.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_C_7001">
+           
+    <component name="TestClient">
+		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.c header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.c header="test\Service1.h" remotable="true"/>
+        </reference>
+        <property name="testName">C_7001</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.c module="Service1Impl17" path="bin\" componentType="test\Service1Imp17"/>
+        <service name="Service1">
+        	<interface.c header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="Reference1" target="TestComponent2/Service4">
+         	<interface.c header="test\Service4.h" remotable="true" />
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.c module="Service4Impl" path="bin\" componentType="test\Service4Impl"/>
+        <service name="Service4">
+         	<interface.c header="test\Service4.h" remotable="true" />
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

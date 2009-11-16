@@ -6,7 +6,7 @@
  */
 
 /**
- * A test service interface, designed to be incompatible with the Service1 interface
+ * A test service interface
  * @author Bryan Aupperle
  *
  */
@@ -14,7 +14,7 @@
 /* @Remotable */
 /**
  * Function for invoking testcase service
- * @param input - input parameter(s) as a lonh
- * @return - output data as a long
+ * @param input - input parameter(s) as a string
+ * @return - output data as a string
  */
-long operation1(const long input);
+char *operation1(const char *input);

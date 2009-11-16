@@ -5,14 +5,14 @@
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
-
-<!-- A simple componentType which provides a single service and single incompatible referenc -->
+<!-- A simple componentType which provides a single service with an operation that has non-const
+     paramater and no references -->
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              name="Service2Impl">
-   <service name="Service2">
-      <interface.c header="test\Service2.h" remotable="true" />
+              name="Service4">
+   <service name="Service4">
+      <interface.c header="test\Service4.h" remotable="true" />
    </service>
 
    <property name="serviceName" type="test:boundedString50"/>
