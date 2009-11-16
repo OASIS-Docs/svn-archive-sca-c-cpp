@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="ASCII"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *    
+-->
+<!-- This contribution should be rejected if the cppcni contribution has been loaded due to multiple
+     <export.cpp/> elements with the same @name values -->
+<!-- sca-contribution for CPP_7001 contribution -->
+<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              xmlns:scat="http://docs.oasis-open.org/ns/opencsa/scatests/200903/">
+
+	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace -->
+
+	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
+	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/2009032"/> 	<!-- Contributions namespace 2 -->
+	<export namespace="http://test.sca.oasisopen.org/"/> 			<!-- WSDL namespace -->
+	<export.cpp name="scat:cppcni"/>				<!-- C++ export -->
+	
+</contribution>

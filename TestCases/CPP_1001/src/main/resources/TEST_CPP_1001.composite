@@ -14,7 +14,7 @@
 	name="TEST_CPP_1001">
 
 	<component name="TestClient">
-		<implementation.cpp library="cpp_1001" path="bin\" class="CPP_0003_Client"/>
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0003_Client"/>
 		<service name="TestInvocation">
         	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
 			<binding.ws/>

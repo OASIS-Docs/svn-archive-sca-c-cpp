@@ -27,7 +27,7 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Callback5Impl"
+		<implementation.cpp library="cpp_2005" path="bin\" class="Service1Callback5Impl"
 		 componentType="test\"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
@@ -37,7 +37,7 @@
      </component>
 
     <component name="TestComponent2">
-		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service5Impl"
+		<implementation.cpp library="cpp_2005" path="bin\" class="Service5Impl"
 		 componentType="test\"/>
         <service name="Service5"/>
         <property name="serviceName">service1</property>
