@@ -9,6 +9,8 @@
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               xmlns:scat="http://docs.oasis-open.org/ns/opencsa/scatests/200903/">
 
+	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace -->
+
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://test.sca.oasisopen.org/"/> 			<!-- WSDL namespace -->
 	<import.c name="ccni" location="scat:ccni"/>	<!-- C import -->
