@@ -1,0 +1,56 @@
+/*
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ */
+
+/**
+ * C++ component implementation with
+ * 1 service with interface Service1,
+ * 1 reference (1..1) with interface Service15Exp
+ * reference gets called when service1 operation1 is invoked
+ * @author Bryan Aupperle
+ *
+ */
+
+#include "Service1Impl16.h"
+#include "RefCountingPointer.h"
+#include "ComponentContext.h"
+#include "SDO.h"
+using namespace oasis::sca;
+
+// Construction/Destruction
+
+Service1Impl16::Service1Impl16()
+{
+	ComponentContextPtr context = ComponentContext::getCurrent();
+
+	DataObjectPtr properties = context->getProperties();
+
+	serviceName = properties->getString("serviceName");
+
+	return;
+}
+
+
+Service1Impl16::~Service1Impl16()
+{
+	return;
+}
+
+// Implementation
+
+std::string Service1Impl16::operation1(const std::string input) {
+	std::string result;
+
+	ComponentContextPtr context = ComponentContext::getCurrent();
+
+	ServiceProxyPtr service = context->getService("reference1");
+	reference1 = dynamicCast<Service15ExpProxy>(service);
+
+	if (reference1)
+		result = reference1->operation1(input);
+
+	return serviceName + " operation1 invoked" + " " + result;
+}
