@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that the default mapping of C parameter passing styles to WSDL is correct.
+ Tests that the default mapping of C parameter and return types to WSDL is correct.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
