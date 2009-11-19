@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_F003_TestCase
  * Tests the WSDL mapping of C++ names containing "_x" and starting with "xml".
  */
-public class CPP_F003_TestCase extends BaseJAXWSTestCase {
+public class CPP_F003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

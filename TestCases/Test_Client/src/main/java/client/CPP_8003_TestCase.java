@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a header file used to define a service interface contains a class declaration with
  public member functions.
  */
-public class CPP_8003_TestCase extends BaseJAXWSTestCase {
+public class CPP_8003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

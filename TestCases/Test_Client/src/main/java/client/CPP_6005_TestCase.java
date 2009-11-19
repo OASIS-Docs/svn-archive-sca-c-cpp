@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_6005_TestCase
  * Tests RefCountingPointer operations and casting.
  */
-public class CPP_6005_TestCase extends BaseJAXWSTestCase {
+public class CPP_6005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

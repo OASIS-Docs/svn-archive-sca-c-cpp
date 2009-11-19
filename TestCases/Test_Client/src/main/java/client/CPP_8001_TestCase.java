@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_8001_TestCase
  * Tests that macros and typedefs are processed when testing interface compatibility.
  */
-public class CPP_8001_TestCase extends BaseJAXWSTestCase {
+public class CPP_8001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

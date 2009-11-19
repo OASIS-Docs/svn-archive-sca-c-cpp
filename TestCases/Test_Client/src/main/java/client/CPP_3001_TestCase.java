@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_3001_TestCase
  * Tests that client can invoke any member of a interface via a proxy.
  */
-public class CPP_3001_TestCase extends BaseJAXWSTestCase {
+public class CPP_3001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

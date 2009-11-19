@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_F001_TestCase
  * Tests the core default C++ to WSDL mapping.
  */
-public class CPP_F001_TestCase extends BaseJAXWSTestCase {
+public class CPP_F001_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

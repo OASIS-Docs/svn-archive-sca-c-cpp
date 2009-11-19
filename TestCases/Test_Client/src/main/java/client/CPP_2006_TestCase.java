@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2006_TestCase
  * Tests that functions excluded from a service interface cannot be invoked.
  */
-public class CPP_2006_TestCase extends BaseJAXWSTestCase {
+public class CPP_2006_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

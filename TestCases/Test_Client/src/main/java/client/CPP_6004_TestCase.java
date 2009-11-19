@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_6004_TestCase
  * Tests that a component implementation can access its own services.
  */
-public class CPP_6004_TestCase extends BaseJAXWSTestCase {
+public class CPP_6004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

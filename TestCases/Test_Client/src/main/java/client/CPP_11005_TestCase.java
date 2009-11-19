@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_11005_TestCase
  * Tests that a contribution containing incorrect import.c attributes is rejected.
  */
-public class CPP_11005_TestCase extends BaseJAXWSTestCase {
+public class CPP_11005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

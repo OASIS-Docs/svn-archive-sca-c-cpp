@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_4001_TestCase
  * Tests that the OneWay MEP can be used.
  */
-public class CPP_4001_TestCase extends BaseJAXWSTestCase {
+public class CPP_4001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

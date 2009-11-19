@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2004_TestCase
  * Tests that a class named by an interface is present in the header file.
  */
-public class CPP_2004_TestCase extends BaseJAXWSTestCase {
+public class CPP_2004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

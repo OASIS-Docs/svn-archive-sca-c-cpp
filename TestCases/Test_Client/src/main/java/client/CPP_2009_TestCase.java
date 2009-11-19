@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2009_TestCase
  * Tests that each function explicitly identified in a c++ callback interface is uniquely named.
  */
-public class CPP_2009_TestCase extends BaseJAXWSTestCase {
+public class CPP_2009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

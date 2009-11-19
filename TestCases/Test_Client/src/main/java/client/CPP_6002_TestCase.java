@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_6002_TestCase
  * Tests that a ServiceReference can be obtained and used to invoke a service operation.
  */
-public class CPP_6002_TestCase extends BaseJAXWSTestCase {
+public class CPP_6002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

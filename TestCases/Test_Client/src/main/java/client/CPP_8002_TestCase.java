@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_8002_TestCase
  * Tests that use of a UDT in a remotable interfaces is rejected.
  */
-public class CPP_8002_TestCase extends BaseJAXWSTestCase {
+public class CPP_8002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_1002_TestCase
  * Tests that the callback interface of a @Remotable interface is also @Remotable.
  */
-public class CPP_1002_TestCase extends BaseJAXWSTestCase {
+public class CPP_1002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

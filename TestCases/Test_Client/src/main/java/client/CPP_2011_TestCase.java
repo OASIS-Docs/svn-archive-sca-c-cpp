@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2011_TestCase
  * Tests that a componentType file exists for every implementation class.
  */
-public class CPP_2011_TestCase extends BaseJAXWSTestCase {
+public class CPP_2011_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

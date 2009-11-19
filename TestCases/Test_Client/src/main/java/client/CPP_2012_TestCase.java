@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2012_TestCase
  * Tests that every implementation class has a default constructor.
  */
-public class CPP_2012_TestCase extends BaseJAXWSTestCase {
+public class CPP_2012_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

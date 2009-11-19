@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_2005_TestCase
  * Tests that a callbackClass named by an interface is present in the header file.
  */
-public class CPP_2005_TestCase extends BaseJAXWSTestCase {
+public class CPP_2005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

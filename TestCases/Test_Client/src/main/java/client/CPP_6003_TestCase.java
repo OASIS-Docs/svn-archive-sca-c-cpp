@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that ServiceReferences for all instances of a multiplicity 1..n reference can be obtained
  * and used to invoke a service operation.
  */
-public class CPP_6003_TestCase extends BaseJAXWSTestCase {
+public class CPP_6003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

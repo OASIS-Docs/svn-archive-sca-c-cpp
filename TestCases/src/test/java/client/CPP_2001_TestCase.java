@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that the runtime can detect that a component implementation fails to implement all of 
  * the operations of a service interface.
  */
-public class CPP_2001_TestCase extends BaseJAXWSTestCase {
+public class CPP_2001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a class used to define a service interface contains no public member functions
  * that are not pure virtual.
  */
-public class CPP_8004_TestCase extends BaseJAXWSTestCase {
+public class CPP_8004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

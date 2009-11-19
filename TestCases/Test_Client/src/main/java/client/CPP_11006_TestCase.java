@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_11006_TestCase
  * Tests that a WSDL containing incorrect wsdl extension elements is rejected.
  */
-public class CPP_11006_TestCase extends BaseJAXWSTestCase {
+public class CPP_11006_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_F004_TestCase
  * Tests the WSDL mapping of C++ memberfunctions with only in parameters and a void return type.
  */
-public class CPP_F004_TestCase extends BaseJAXWSTestCase {
+public class CPP_F004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

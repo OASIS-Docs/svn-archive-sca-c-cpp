@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_11002_TestCase
  * Tests that a componentType containing incorrect interface.c elements is rejected.
  */
-public class CPP_11002_TestCase extends BaseJAXWSTestCase {
+public class CPP_11002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

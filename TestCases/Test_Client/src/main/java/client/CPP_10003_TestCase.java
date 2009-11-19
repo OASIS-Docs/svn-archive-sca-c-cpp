@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_10003_TestCase
  * Tests the core default mapping of an unannotated header to WSDL is correct.
  */
-public class CPP_10003_TestCase extends BaseJAXWSTestCase {
+public class CPP_10003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

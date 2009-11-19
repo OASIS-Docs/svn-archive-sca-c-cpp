@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_4002_TestCase
  * Tests that a callback proxy has a member function for each operation of the callback interface.
  */
-public class CPP_4002_TestCase extends BaseJAXWSTestCase {
+public class CPP_4002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

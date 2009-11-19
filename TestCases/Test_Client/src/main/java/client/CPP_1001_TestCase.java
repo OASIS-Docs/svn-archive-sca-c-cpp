@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_1001_TestCase
  * Tests that a C++ service which is marked remotable does not use method overloading.
  */
-public class CPP_1001_TestCase extends BaseJAXWSTestCase {
+public class CPP_1001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

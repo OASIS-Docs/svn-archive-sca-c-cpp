@@ -14,7 +14,7 @@ import testClient.TestInvocation;
  * implementation methods are not marked "allows pass by reference" that invocations of 
  * the service use "pass by value" semantics.
  */
-public class CPP_2013_TestCase extends BaseJAXWSTestCase {
+public class CPP_2013_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

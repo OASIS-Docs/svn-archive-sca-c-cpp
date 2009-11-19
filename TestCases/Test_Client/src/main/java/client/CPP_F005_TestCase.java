@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for CPP_F005_TestCase
  * Tests the  mapping of inherited C++ classes to WSDL.
  */
-public class CPP_F005_TestCase extends BaseJAXWSTestCase {
+public class CPP_F005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {
