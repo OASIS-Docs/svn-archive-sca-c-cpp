@@ -14,7 +14,7 @@ import testClient.TestInvocation;
  * implementation methods are marked with @AllowsPassByReference but the client is not marked 
  * with @AllowsPassByReference that invocations of the service use "pass by value" semantics.
  */
-public class C_2013_TestCase extends BaseJAXWSTestCase {
+public class C_2013_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

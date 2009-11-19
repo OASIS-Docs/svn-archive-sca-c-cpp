@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_2005_TestCase
  * Tests that only functions included in a service interface can be invoked.
  */
-public class C_2005_TestCase extends BaseJAXWSTestCase {
+public class C_2005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

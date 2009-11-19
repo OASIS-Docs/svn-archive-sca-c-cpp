@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6007_TestCase
  * Tests that an internal business fault can be detected and returned.
  */
-public class C_6007_TestCase extends BaseJAXWSTestCase {
+public class C_6007_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

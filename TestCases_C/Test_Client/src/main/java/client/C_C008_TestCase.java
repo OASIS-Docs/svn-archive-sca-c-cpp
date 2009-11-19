@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C008_TestCase
  * Tests that @WebResult simple type errors are detected.
  */
-public class C_C008_TestCase extends BaseJAXWSTestCase {
+public class C_C008_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

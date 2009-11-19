@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_8001_TestCase
  * Tests that any types allowed in C are allowed in local interfaces.
  */
-public class C_8001_TestCase extends BaseJAXWSTestCase {
+public class C_8001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

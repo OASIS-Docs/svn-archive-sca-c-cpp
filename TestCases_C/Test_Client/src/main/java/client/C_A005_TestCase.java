@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A005_TestCase
  * Tests that @Reference generates correct SCDL.
  */
-public class C_A005_TestCase extends BaseJAXWSTestCase {
+public class C_A005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

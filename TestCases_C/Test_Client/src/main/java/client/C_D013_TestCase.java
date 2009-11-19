@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D013_TestCase
  * Tests that a C WSDL extension overrides a JAX-WS WSDL extension.
  */
-public class C_D013_TestCase extends BaseJAXWSTestCase {
+public class C_D013_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

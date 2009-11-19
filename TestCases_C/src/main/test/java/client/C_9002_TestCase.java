@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a header file used to define a service interface using message formats contains
  * a interface definition.
  */
-public class C_9002_TestCase extends BaseJAXWSTestCase {
+public class C_9002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_B001_TestCase
  * Tests that @Requires generates correct SCDL.
  */
-public class C_B001_TestCase extends BaseJAXWSTestCase {
+public class C_B001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

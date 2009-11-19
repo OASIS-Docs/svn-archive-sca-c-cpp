@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F009_TestCase
  * Tests the the OneWay MEP correctly maps to WSDL.
  */
-public class C_F009_TestCase extends BaseJAXWSTestCase {
+public class C_F009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

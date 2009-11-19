@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A009_TestCase
  * Tests that annotations in multiple comment blocks are processed correctly.
  */
-public class C_A009_TestCase extends BaseJAXWSTestCase {
+public class C_A009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

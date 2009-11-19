@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A013_TestCase
  * Tests that @WebOperation generates same SCDL as equivalent, but missing @Operation.
  */
-public class C_A013_TestCase extends BaseJAXWSTestCase {
+public class C_A013_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

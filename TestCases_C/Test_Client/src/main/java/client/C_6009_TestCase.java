@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6009_TestCase
  * Tests that operations in a service interface defined by message formats can be invoked.
  */
-public class C_6009_TestCase extends BaseJAXWSTestCase {
+public class C_6009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

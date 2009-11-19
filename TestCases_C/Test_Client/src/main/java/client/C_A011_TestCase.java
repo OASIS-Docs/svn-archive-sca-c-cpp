@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A011_TestCase
  * Tests that @WebFunction generates same SCDL as equivalent, but missing @Function.
  */
-public class C_A011_TestCase extends BaseJAXWSTestCase {
+public class C_A011_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

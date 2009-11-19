@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D005_TestCase
  * Tests the mapping of a prefix WSDL extension.
  */
-public class C_D005_TestCase extends BaseJAXWSTestCase {
+public class C_D005_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

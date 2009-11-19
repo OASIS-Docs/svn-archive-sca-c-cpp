@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10012_TestCase
  * Tests the mapping of WSDL faults to C.
  */
-public class C_10012_TestCase extends BaseJAXWSTestCase {
+public class C_10012_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

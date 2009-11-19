@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D007_TestCase
  * Tests the mapping of a parameter WSDL extension with a simple type.
  */
-public class C_D007_TestCase extends BaseJAXWSTestCase {
+public class C_D007_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

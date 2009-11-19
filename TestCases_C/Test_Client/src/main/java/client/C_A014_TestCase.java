@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A014_TestCase
  * Tests that all properties with a given name in an implementation have the same type.
  */
-public class C_A014_TestCase extends BaseJAXWSTestCase {
+public class C_A014_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

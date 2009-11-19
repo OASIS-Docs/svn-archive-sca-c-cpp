@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10013_TestCase
  * Tests the default mapping of WSDL operation parameters to C parameter styles.
  */
-public class C_10013_TestCase extends BaseJAXWSTestCase {
+public class C_10013_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

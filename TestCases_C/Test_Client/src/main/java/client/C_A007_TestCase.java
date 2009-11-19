@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A007_TestCase
  * Tests that lifecycle annotations generate correct SCDL
  */
-public class C_A007_TestCase extends BaseJAXWSTestCase {
+public class C_A007_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

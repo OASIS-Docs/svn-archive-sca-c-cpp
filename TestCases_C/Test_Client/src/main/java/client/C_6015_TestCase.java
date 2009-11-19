@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6015_TestCase
  * Tests that all instances of a multiplicity 1..n reference are called.
  */
-public class C_6015_TestCase extends BaseJAXWSTestCase {
+public class C_6015_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

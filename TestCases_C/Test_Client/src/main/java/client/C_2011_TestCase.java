@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_2011_TestCase
  * Tests that operations excluded from a callback interface defined by message formats cannot be invoked.
  */
-public class C_2011_TestCase extends BaseJAXWSTestCase {
+public class C_2011_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D009_TestCase
  * Tests that a second struct WSDL extension in one binding is detected.
  */
-public class C_D009_TestCase extends BaseJAXWSTestCase {
+public class C_D009_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

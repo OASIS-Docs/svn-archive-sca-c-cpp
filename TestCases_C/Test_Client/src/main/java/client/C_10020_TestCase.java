@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10020_TestCase
  * Tests the mapping of multiple portTypes in a WSDL definition.
  */
-public class C_10020_TestCase extends BaseJAXWSTestCase {
+public class C_10020_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

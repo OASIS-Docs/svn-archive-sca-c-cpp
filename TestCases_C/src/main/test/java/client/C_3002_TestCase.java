@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_3002_TestCase
  * Tests that operations in a callback interface can be invoked via proxy functions.
  */
-public class C_3002_TestCase extends BaseJAXWSTestCase {
+public class C_3002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_2004_TestCase
  * Tests that component implementations with lifestyle functions that have paramaters are rejected.
  */
-public class C_2004_TestCase extends BaseJAXWSTestCase {
+public class C_2004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

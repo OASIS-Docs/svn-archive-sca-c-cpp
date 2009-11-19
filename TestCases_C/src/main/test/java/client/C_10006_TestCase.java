@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10006_TestCase
  * Tests the default WSDL mapping of C types.
  */
-public class C_10006_TestCase extends BaseJAXWSTestCase {
+public class C_10006_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

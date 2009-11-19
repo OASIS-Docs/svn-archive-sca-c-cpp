@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a component specifying input message formats are not part of the service interface
  * are result in an error.
  */
-public class C_2012_TestCase extends BaseJAXWSTestCase {
+public class C_2012_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

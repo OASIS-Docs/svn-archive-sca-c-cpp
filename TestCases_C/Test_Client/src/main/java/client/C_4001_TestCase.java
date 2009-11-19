@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_4001_TestCase
  * Tests the the OneWay MEP can be used.
  */
-public class C_4001_TestCase extends BaseJAXWSTestCase {
+public class C_4001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

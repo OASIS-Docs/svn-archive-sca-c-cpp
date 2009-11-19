@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_8003_TestCase
  * Tests that a header file used to define a service interface contains a function declaration.
  */
-public class C_8003_TestCase extends BaseJAXWSTestCase {
+public class C_8003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

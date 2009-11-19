@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C001_TestCase
  * Tests that @WebService generates the correct WSDL.
  */
-public class C_C001_TestCase extends BaseJAXWSTestCase {
+public class C_C001_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

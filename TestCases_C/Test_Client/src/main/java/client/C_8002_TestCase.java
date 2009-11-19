@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_8002_TestCase
  * Tests that use of a union in a remotable interfaces is rejected.
  */
-public class C_8002_TestCase extends BaseJAXWSTestCase {
+public class C_8002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

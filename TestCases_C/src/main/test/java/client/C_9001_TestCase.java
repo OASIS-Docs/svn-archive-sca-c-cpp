@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_9001_TestCase
  * Tests that a header file used to define a service interface contains an interface definition.
  */
-public class C_9001_TestCase extends BaseJAXWSTestCase {
+public class C_9001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

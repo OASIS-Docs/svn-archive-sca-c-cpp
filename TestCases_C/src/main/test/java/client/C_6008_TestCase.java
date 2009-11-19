@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6008_TestCase
  * Tests that multi-valued property values can be accessed.
  */
-public class C_6008_TestCase extends BaseJAXWSTestCase {
+public class C_6008_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

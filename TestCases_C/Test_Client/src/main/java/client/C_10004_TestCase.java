@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10004_TestCase
  * Tests the WSDL mapping of C parameter passing styles.
  */
-public class C_10004_TestCase extends BaseJAXWSTestCase {
+public class C_10004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

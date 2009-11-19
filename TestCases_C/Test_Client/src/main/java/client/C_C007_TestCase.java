@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C007_TestCase
  * Tests that that @WebParam complex type errors are detected.
  */
-public class C_C007_TestCase extends BaseJAXWSTestCase {
+public class C_C007_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

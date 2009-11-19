@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F006_TestCase
  * Tests that fparameter name clashes are detected.
  */
-public class C_F006_TestCase extends BaseJAXWSTestCase {
+public class C_F006_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

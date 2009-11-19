@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that the runtime rejects a contribution that exports the same C name as a previously
  * loaded contribution.
  */
-public class C_7002_TestCase extends BaseJAXWSTestCase {
+public class C_7002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

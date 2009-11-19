@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F002_TestCase
  * Tests the WSDL mapping of C functions with only in parameters and a void return type.
  */
-public class C_F002_TestCase extends BaseJAXWSTestCase {
+public class C_F002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

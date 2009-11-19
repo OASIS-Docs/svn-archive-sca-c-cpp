@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a component with a <interface.c/> with two <callbackFunction/> with identical @name
  * attribute values is rejected.
  */
-public class C_2008_TestCase extends BaseJAXWSTestCase {
+public class C_2008_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

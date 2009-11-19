@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_2010_TestCase
  * Tests that operations excluded from a service interface defined by message formats cannot be invoked.
  */
-public class C_2010_TestCase extends BaseJAXWSTestCase {
+public class C_2010_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

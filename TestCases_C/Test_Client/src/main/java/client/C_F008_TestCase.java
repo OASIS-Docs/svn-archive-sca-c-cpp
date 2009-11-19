@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F008_TestCase
  * Tests the mapping of a SOAP binding to C.
  */
-public class C_F008_TestCase extends BaseJAXWSTestCase {
+public class C_F008_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

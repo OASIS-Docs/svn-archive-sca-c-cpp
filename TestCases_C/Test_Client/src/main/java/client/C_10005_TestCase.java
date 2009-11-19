@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that request and response message structs with members having the same name but different
  * types results in an error.
  */
-public class C_10005_TestCase extends BaseJAXWSTestCase {
+public class C_10005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

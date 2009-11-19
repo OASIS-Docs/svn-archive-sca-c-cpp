@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6010_TestCase
  * Tests that operations in a callback interface defined by message formats can be invoked.
  */
-public class C_6010_TestCase extends BaseJAXWSTestCase {
+public class C_6010_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

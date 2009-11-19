@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that the runtime invokes a new instance stateless scoped component implementations for
  * each operation invocation.
  */
-public class C_2003_TestCase extends BaseJAXWSTestCase {
+public class C_2003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

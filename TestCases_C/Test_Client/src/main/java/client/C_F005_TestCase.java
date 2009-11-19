@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F005_TestCase
  * Tests the mapping or OneWay WSDL operations to C.
  */
-public class C_F005_TestCase extends BaseJAXWSTestCase {
+public class C_F005_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

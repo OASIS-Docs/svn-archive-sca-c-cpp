@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that data truncation is detected and that full truncated reply messages are retrieved by
  * SCAGetReplyMessage.
  */
-public class C_6005_TestCase extends BaseJAXWSTestCase {
+public class C_6005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

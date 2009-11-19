@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10017_TestCase
  * Tests the mapping of WSDL unwrapped parameters to C for program implementations.
  */
-public class C_10017_TestCase extends BaseJAXWSTestCase {
+public class C_10017_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

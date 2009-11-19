@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6002_TestCase
  * Tests that property values can be as accessed as boolean and floating point types.
  */
-public class C_6002_TestCase extends BaseJAXWSTestCase {
+public class C_6002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

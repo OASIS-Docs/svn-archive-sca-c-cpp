@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A002_TestCase
  * Tests that @Remotable generates correct SCDL.
  */
-public class C_A002_TestCase extends BaseJAXWSTestCase {
+public class C_A002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D006_TestCase
  * Tests that a second function WSDL extension in one binding is detected.
  */
-public class C_D006_TestCase extends BaseJAXWSTestCase {
+public class C_D006_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

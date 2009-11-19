@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_D004_TestCase
  * Tests the mapping of an enableWrapperStyle WSDL extension.
  */
-public class C_D004_TestCase extends BaseJAXWSTestCase {
+public class C_D004_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A004_TestCase
  * Tests that @OneWay generates correct SCDL.
  */
-public class C_A004_TestCase extends BaseJAXWSTestCase {
+public class C_A004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

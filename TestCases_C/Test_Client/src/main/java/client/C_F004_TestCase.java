@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F004_TestCase
  * Tests that functions with a non-void return type but annotated OneWay are detected.
  */
-public class C_F004_TestCase extends BaseJAXWSTestCase {
+public class C_F004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

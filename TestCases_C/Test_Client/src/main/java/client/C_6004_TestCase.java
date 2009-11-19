@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_6004_TestCase
  * Tests that property values can be accessed as struct types.
  */
-public class C_6004_TestCase extends BaseJAXWSTestCase {
+public class C_6004_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

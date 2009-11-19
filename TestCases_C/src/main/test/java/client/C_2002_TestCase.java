@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_2002_TestCase
  * Tests that the runtime supports composite scoped component implementations.
  */
-public class C_2002_TestCase extends BaseJAXWSTestCase {
+public class C_2002_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

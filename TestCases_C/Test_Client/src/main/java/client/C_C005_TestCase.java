@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C005_TestCase
  * Tests that a struct that is listed in a @WebThrows annotation has a @WebFault annotation.
  */
-public class C_C005_TestCase extends BaseJAXWSTestCase {
+public class C_C005_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

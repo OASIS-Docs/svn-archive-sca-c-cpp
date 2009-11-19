@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a component specifying output message formats are not part of the callback interface
  * are result in an error.
  */
-public class C_6014_TestCase extends BaseJAXWSTestCase {
+public class C_6014_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

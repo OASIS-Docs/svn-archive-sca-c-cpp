@@ -12,7 +12,7 @@ import testClient.TestInvocation;
  * Tests that a component with a <implementation.c/> with two <function/> elements with identical
  * @name attribute values is rejected.
  */
-public class C_2009_TestCase extends BaseJAXWSTestCase {
+public class C_2009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

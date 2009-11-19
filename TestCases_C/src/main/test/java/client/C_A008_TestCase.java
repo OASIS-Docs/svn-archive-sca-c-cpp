@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_A008_TestCase
  * Tests that annotations are ignored at runtime
  */
-public class C_A008_TestCase extends BaseJAXWSTestCase {
+public class C_A008_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

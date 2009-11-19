@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_10018_TestCase
  * Tests the default mapping of WSDL operation parameters to C struct members.
  */
-public class C_10018_TestCase extends BaseJAXWSTestCase {
+public class C_10018_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

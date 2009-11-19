@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_F001_TestCase
  * Tests the WSDL mapping of C names containingg "_x" and starting with "xml".
  */
-public class C_F001_TestCase extends BaseJAXWSTestCase {
+public class C_F001_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

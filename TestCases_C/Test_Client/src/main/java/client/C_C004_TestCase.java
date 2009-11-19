@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C004_TestCase
  * Tests that @WebService results in a remotable SCDL interface definition.
  */
-public class C_C004_TestCase extends BaseJAXWSTestCase {
+public class C_C004_TestCase extends BaseJAXWSTestRunner {
 
 	
     protected TestConfiguration getTestConfiguration() {

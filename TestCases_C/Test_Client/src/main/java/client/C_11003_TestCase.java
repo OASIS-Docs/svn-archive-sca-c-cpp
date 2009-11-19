@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_11003_TestCase
  * Tests that a composite containing incorrect implementation.c attributes is rejected.
  */
-public class C_11003_TestCase extends BaseJAXWSTestCase {
+public class C_11003_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {

@@ -11,7 +11,7 @@ import testClient.TestInvocation;
  * Client for C_C009_TestCase
  * Tests that @WebParam matches a named parameter.
  */
-public class C_C009_TestCase extends BaseJAXWSTestCase {
+public class C_C009_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {
