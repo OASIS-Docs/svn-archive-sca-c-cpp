@@ -37,7 +37,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.c module="Service24Impl" path="ccni:bin\" componentType="Service24ImplOW"/>
+		<implementation.c module="Service24Impl" path="ccni:bin\" componentType="ccni:test\Service24ImplOW"/>
         <service name="Service24"/>
         <property name="serviceName">service2</property>
     </component>

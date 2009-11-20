@@ -8,10 +8,10 @@ package client;
 import testClient.TestInvocation;
 
 /**
- * Client for C_F009_TestCase
+ * Client for C_C010_TestCase
  * Tests the the OneWay MEP correctly maps to WSDL.
  */
-public class C_F009_TestCase extends BaseJAXWSTestRunner {
+public class C_C010_TestCase extends BaseJAXWSTestRunner {
 
  
     protected TestConfiguration getTestConfiguration() {
@@ -22,9 +22,9 @@ public class C_F009_TestCase extends BaseJAXWSTestRunner {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni" };
+    	config.contributionNames	= new String[] { "ccni", "ccni_wsant" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }
     
-} // end class Test_C_F009
+} // end class Test_C_C010
