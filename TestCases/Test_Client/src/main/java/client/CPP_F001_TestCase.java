@@ -22,7 +22,7 @@ public class CPP_F001_TestCase extends BaseJAXWSTestRunner {
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
-    	config.contributionNames	= new String[] { "ccni" };
+    	config.contributionNames	= new String[] { "cppcni" };
     	config.serviceInterface = TestInvocation.class;
     	return config;
     }

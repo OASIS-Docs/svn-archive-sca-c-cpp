@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that the mapping of wrapped WSDL parameters passing styles to C++ is correct.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_10005">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_10005</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Impl24"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TestComponent2/Service19">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service19)"/>
+        </reference>
+    </component>
+
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service19Impl"/>
+        <service name="Service19">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service19)"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>

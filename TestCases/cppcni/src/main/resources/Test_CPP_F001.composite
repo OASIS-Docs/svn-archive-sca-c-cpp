@@ -26,7 +26,7 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.cpp library="cppcni" path="bin\" class="Service1"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1" remotable="true"/>
         </service>

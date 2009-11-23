@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service19U interface
+-->
+<!--
+	WSDL for the Service19U interface
+-->
+<wsdl:definitions name="Service19UService"
+	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<wsdl:message name="operation1Response">
+		<wsdl:part name="return" type="xs:string" />
+	</wsdl:message>
+	<wsdl:message name="operation1">
+		<wsdl:part name="input" type="xs:string" />
+	</wsdl:message>
+	<wsdl:message name="operation2Response">
+		<wsdl:part name="return" type="xs:short" />
+		<wsdl:part name="input" type="xs:string" />
+	</wsdl:message>
+	<wsdl:message name="operation2">
+		<wsdl:part name="index" type="xs:short" />
+		<wsdl:part name="input" type="xs:string" />
+	</wsdl:message>
+	<wsdl:portType name="Service19U">
+		<wsdl:operation name="operation1">
+			<wsdl:input message="tns:operation1" />
+			<wsdl:output message="tns:operation1Response" />
+		</wsdl:operation>
+		<wsdl:operation name="operation2">
+			<wsdl:input message="tns:operation2" />
+			<wsdl:output message="tns:operation2Response" />
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>

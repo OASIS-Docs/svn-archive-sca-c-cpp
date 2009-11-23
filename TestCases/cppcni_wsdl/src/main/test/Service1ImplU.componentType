@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+
+<!-- A simple componentType which provides a single service and no references -->
+<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+              targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+              xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+              name="Service1ImplU">
+   <service name="Service1U">
+      <interface.cpp header="test\Service1U.h" remotable="true" />
+   </service>
+
+   <property name="serviceName" type="xsd:string"/>
+   
+</componentType>
+              

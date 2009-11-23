@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service1U interface
+-->
+<!--
+  WSDL for the Service1U interface
+  1 operation "operation1"
+  - 1 string input parameter
+  - 1 string output parameter
+-->
+<wsdl:definitions name="Service1UService"
+	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<wsdl:message name="operation1Response">
+		<wsdl:part name="return" type="xs:string" />
+	</wsdl:message>
+	<wsdl:message name="operation1">
+		<wsdl:part name="input" type="xs:string" />
+	</wsdl:message>
+	<wsdl:portType name="Service1U">
+		<wsdl:operation name="operation1">
+			<wsdl:input message="tns:operation1" />
+			<wsdl:output message="tns:operation1Response" />
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>
