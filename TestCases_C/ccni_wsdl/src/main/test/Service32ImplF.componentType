@@ -9,9 +9,9 @@
 <componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-              name="Service31ImplF2">
-   <service name="Service31F2">
-      <interface.c header="test\Service31F2.h" remotable="true" />
+              name="Service32ImplF">
+   <service name="Service32F">
+      <interface.c header="test\Service32F.h" remotable="true" />
    </service>
 
    <property name="serviceName" type="test:boundedString50"/>
