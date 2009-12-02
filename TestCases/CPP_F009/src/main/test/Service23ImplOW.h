@@ -7,25 +7,25 @@
 
 /**
  * C++ component implementation
- * 1 service with interface Service21
+ * 1 service with interface Service23
  * 0 references
  *
  * @author Bryan Aupperle
  *
  */
 
-#include "Service20.h"
+#include "Service23.h"
 #include <string>
 
-class Service20Impl : public Service20 {
+class Service23ImplOW : public Service23 {
 public:
 	// @Property
 	std::string serviceName;
 
-	Service20Impl();
-	virtual ~Service20Impl();
+	Service23ImplOW();
+	virtual ~Service23ImplOW();
 
 	virtual std::string operation1(const std::string input);
-	virtual std::string operation2(const std::string input);
+	virtual short operation2(short a_x, const std::string xml);
 
 };

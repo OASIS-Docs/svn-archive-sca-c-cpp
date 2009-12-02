@@ -9,13 +9,13 @@
 objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
        bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
        bin/Service1Impl16.o bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o \
-       bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl25.o bin/Service1Impl26.o \
+       bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
        bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o \
        bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
        bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
        bin/Service12Impl2.o bin/Service15Impl.o bin/Service18Impl.o bin/Service19Impl.o \
-       bin/Service20Impl.o bin/Service21Impl.o bin/Service23Impl.o bin/Service24Impl.o \
+       bin/Service21Impl.o bin/Service22Impl.o bin/Service23Impl.o bin/Service24Impl.o \
        bin/Service24OWImpl.o \
        bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o bin/CPP_0002_Client.o bin/CPP_0003_Client.o \
        bin/TestException.o
@@ -34,13 +34,13 @@ bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o bin/CPP_0002_Clien
                 bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Impl11.o \
                 bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o bin/Service1Impl15.o \
                 bin/Service1Impl16.o bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o \
-                bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl25.o bin/Service1Impl26.o \
+                bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
                 bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o \
                 bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
                 bin/Service1SupersetImpl2.o \
                 bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o \
                 bin/Service12Impl2.o bin/Service15Impl.o bin/Service18Impl.o bin/Service19Impl.o \
-                bin/Service20Impl.o bin/Service21Impl.o bin/Service23Impl.o bin/Service24Impl.o \
+                bin/Service21Impl.o bin/Service22Impl.o bin/Service23Impl.o bin/Service24Impl.o \
                 bin/Service24OWImpl.o
 	g++ $(linkopt) -o bin/cppcni.dll bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o \
 	                  bin/CPP_0002_Client.o bin/CPP_0003_Client.o bin/TestException.o \
@@ -48,13 +48,13 @@ bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o bin/CPP_0002_Clien
 	                  bin/Service1Impl12.o bin/Service1Impl13.o bin/Service1Impl14.o \
 	                  bin/Service1Impl15.o bin/Service1Impl16.o bin/Service1Impl18.o \
 	                  bin/Service1Impl19.o bin/Service1Impl20.o bin/Service1Impl23.o \
-	                  bin/Service1Impl24.o bin/Service1Impl25.o bin/Service1Impl26.o \
+	                  bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
 	                  bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o \
 	                  bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
 	                  bin/Service1SupersetImpl2.o \
 	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
 	                  bin/Service12Impl2.o bin/Service15Impl.o bin/Service18Impl.o bin/Service19Impl.o \
-	                  bin/Service20Impl.o bin/Service21Impl.o bin/Service23Impl.o \
+	                  bin/Service21Impl.o bin/Service22Impl.o bin/Service23Impl.o \
 	                  bin/Service24Impl.o bin/Service24OWImpl.o
 
 bin/Service1Impl.o: test/Service1Impl.cpp test/Service1Impl.h test/Service1.h
@@ -106,13 +106,13 @@ bin/Service1Impl24.o: test/Service1Impl24.cpp test/Service1Impl24.h test/Service
                       test/Service19Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl24.o test/Service1Impl24.cpp
 
-bin/Service1Impl25.o: test/Service1Impl25.cpp test/Service1Impl25.h test/Service1.h \
-                      test/Service20Proxy.h
-	g++ $(ccopt) -o bin/Service1Impl25.o test/Service1Impl25.cpp
-
 bin/Service1Impl26.o: test/Service1Impl26.cpp test/Service1Impl26.h test/Service1.h \
                       test/Service21Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl26.o test/Service1Impl26.cpp
+
+bin/Service1Impl27.o: test/Service1Impl27.cpp test/Service1Impl27.h test/Service1.h \
+                      test/Service22Proxy.h
+	g++ $(ccopt) -o bin/Service1Impl27.o test/Service1Impl27.cpp
 
 bin/Service1Impl28.o: test/Service1Impl28.cpp test/Service1Impl28.h test/Service1.h \
                       test/Service23Proxy.h
@@ -169,11 +169,11 @@ bin/Service18Impl.o: test/Service18Impl.cpp test/Service18Impl.h test/Service18.
 bin/Service19Impl.o: test/Service19Impl.cpp test/Service19Impl.h test/Service19.h
 	g++ $(ccopt) -o bin/Service19Impl.o test/Service19Impl.cpp
 
-bin/Service20Impl.o: test/Service20Impl.cpp test/Service20Impl.h test/Service20Super.h test/Service20.h
-	g++ $(ccopt) -o bin/Service20Impl.o test/Service20Impl.cpp
-
 bin/Service21Impl.o: test/Service21Impl.cpp test/Service21Impl.h test/Service21.h
 	g++ $(ccopt) -o bin/Service21Impl.o test/Service21Impl.cpp
+
+bin/Service22Impl.o: test/Service22Impl.cpp test/Service22Impl.h test/Service22Super.h test/Service22.h
+	g++ $(ccopt) -o bin/Service22Impl.o test/Service22Impl.cpp
 
 bin/Service23Impl.o: test/Service23Impl.cpp test/Service23Impl.h test/Service23.h
 	g++ $(ccopt) -o bin/Service23Impl.o test/Service23Impl.cpp

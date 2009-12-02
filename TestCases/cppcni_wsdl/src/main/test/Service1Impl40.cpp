@@ -42,19 +42,15 @@ Service1Impl40::~Service1Impl40()
 // Implementation
 
 std::string Service1Impl40::operation1(const std::string input) {
+	std::string result;
+
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
 	ServiceProxyPtr service = context->getService("reference1");
 	reference1 = dynamicCast<Service32Proxy>(service);
 
-	std::string response = serviceName + " operation1 invoked";
-
-	if (reference1) {
-		std::string result = reference1->operation1(input);
-		response += " " + result;
+	if (reference1)
 		result = reference1->operation1(input);
-		response += " " + result;
-	}
 
-	return response;
+	return serviceName + " operation1 invoked" + " " + result;
 }

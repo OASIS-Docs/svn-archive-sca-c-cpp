@@ -14,7 +14,7 @@
            name="TEST_CPP_F003">
            
     <component name="TestClient">
-		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"/>
+		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
 		<service name="TestInvocation">
         	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
 			<binding.ws/>
@@ -26,7 +26,7 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Impl28"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl28"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
         </service>
@@ -38,7 +38,7 @@
 
 
     <component name="TestComponent2">
-		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service23Impl"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service23Impl"/>
         <service name="Service23">
         	<interface.cpp header="test\Service23.h" remotable="true"/>
         </service>

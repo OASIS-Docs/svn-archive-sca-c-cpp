@@ -14,7 +14,7 @@
  *
  */
 
-#include "Service20Impl.h"
+#include "Service23ImplOW.h"
 #include "RefCountingPointer.h"
 #include "ComponentContext.h"
 #include "SDO.h"
@@ -22,7 +22,7 @@ using namespace oasis::sca;
 
 // Construction/Destruction
 
-Service20Impl::Service20Impl()
+Service23ImplOW::Service23ImplOW()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
@@ -34,17 +34,17 @@ Service20Impl::Service20Impl()
 }
 
 
-Service20Impl::~Service20Impl()
+Service23ImplOW::~Service23ImplOW()
 {
 	return;
 }
 
 // Implementation
 
-std::string Service20Impl::operation1(const std::string input) {
+std::string Service23ImplOW::operation1(const std::string input) {
 	return serviceName + " operation1 invoked";
 }
 
-std::string Service20Impl::operation2(const std::string input) {
-	return serviceName + " operation2 invoked";
+short Service23ImplOW::operation2(short a_x, const std::string xml) {
+	return 0;
 }

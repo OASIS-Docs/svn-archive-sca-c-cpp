@@ -26,7 +26,7 @@
     </component>
 
     <component name="TestComponent1">
-		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl24U"/>
+		<implementation.cpp library="cppcniwsdl" path="bin\" class="Service1Impl24U"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
         </service>
@@ -38,7 +38,7 @@
 
 
     <component name="TestComponent2">
-		<implementation.cpp library="cppcni" path="bin\" class="Service19ImplU"/>
+		<implementation.cpp library="cppcniwsdl" path="bin\" class="Service19ImplU"/>
         <service name="Service19U">
         	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service19U)"/>
         </service>

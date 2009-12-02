@@ -4,10 +4,10 @@
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  *
- * WSDL version of the Service23 interface
+ * WSDL version of the Service20 interface
 -->
 <!--
-	WSDL for the Service23 interface
+	WSDL for the Service20 interface
 -->
 <wsdl:definitions name="Service20Service"
 	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
@@ -33,14 +33,14 @@
 			<xs:element name="operation2Response">
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="return" type="xs:string" />
+						<xs:element name="data" type="xs:long" />
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
 			<xs:element name="operation2">
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="input" type="xs:string" />
+						<xs:element name="data" type="xs:string" />
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
