@@ -11,15 +11,15 @@
 # The necessary generated composite files to the resources subdirectory
 
 objs = bin/Service1Impl2.o bin/Service1Impl15A.o bin/Service1Impl15W.o bin/Service1Impl30.o \
-       bin/Service1Impl31.o \
+       bin/Service1Impl31.o bin/Service1Impl52.o \
        bin/Service1Callback5Impl.o \
        bin/Service5Impl.o bin/Service5ImplAS.o bin/Service11ImplA.o bin/Service11ImplW.o \
-       bin/Service15ImplA.o 
+       bin/Service15ImplA.o bin/Service45Impl.o 
 libs = bin/Service1Impl2.dll bin/Service1Impl15A.dll bin/Service1Impl15W.dll bin/Service1Impl30.dll \
-       bin/Service1Impl31.dll \
+       bin/Service1Impl31.dll bin/Service1Impl52.dll \
        bin/Service1Callback5Impl.dll \
        bin/Service5Impl.dll bin/Service5ImplAS.dll bin/Service11ImplA.dll bin/Service11ImplW.dll \
-       bin/Service15ImplA.dll
+       bin/Service15ImplA.dll bin/Service45Impl.dll 
 
 ccopt = -c -g -I..
 linkopt = -shared -g -L.. -lsca
@@ -44,6 +44,9 @@ bin/Service1Impl30.dll: bin/Service1Impl30.o
 bin/Service1Impl31.dll: bin/Service1Impl31.o 
 	gcc $(linkopt) -o bin/Service1Impl31.dll bin/Service1Impl31.o 
 
+bin/Service1Impl52.dll: bin/Service1Impl52.o 
+	gcc $(linkopt) -o bin/Service1Impl52.dll bin/Service1Impl52.o 
+
 bin/Service1Callback5Impl.dll: bin/Service1Callback5Impl.o 
 	gcc $(linkopt) -o bin/Service1Callback5Impl.dll bin/Service1Callback5Impl.o 
 
@@ -62,6 +65,9 @@ bin/Service11ImplW.dll: bin/Service11ImplW.o
 bin/Service15ImplA.dll: bin/Service15ImplA.o 
 	gcc $(linkopt) -o bin/Service15ImplA.dll bin/Service15ImplA.o 
 
+bin/Service45Impl.dll: bin/Service45Impl.o 
+	gcc $(linkopt) -o bin/Service45Impl.dll bin/Service45Impl.o 
+
 bin/Service1Impl2.o: test/Service1Impl2.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl2.o test/Service1Impl2.c
 
@@ -76,6 +82,9 @@ bin/Service1Impl30.o: test/Service1Impl30.c test/Service1.h
 
 bin/Service1Impl31.o: test/Service1Impl31.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl31.o test/Service1Impl31.c
+
+bin/Service1Impl52.o: test/Service1Impl52.c test/Service1.h
+	gcc $(ccopt) -o bin/Service1Impl52.o test/Service1Impl52.c
 
 bin/Service1Callback5Impl.o: test/Service1Callback5Impl.c test/Service1.h test/Service5Callback.h
 	gcc $(ccopt) -o bin/Service1Callback5Impl.o test/Service1Callback5Impl.c
@@ -94,3 +103,7 @@ bin/Service11ImplW.o: test/Service11ImplW.c test/Service11W.h
 
 bin/Service15ImplA.o: test/Service15ImplA.c test/Service15A.h
 	gcc $(ccopt) -o bin/Service15ImplA.o test/Service15ImplA.c
+
+bin/Service45Impl.o: test/Service45Impl.c test/Service45.h
+	gcc $(ccopt) -o bin/Service45Impl.o test/Service45Impl.c
+	
