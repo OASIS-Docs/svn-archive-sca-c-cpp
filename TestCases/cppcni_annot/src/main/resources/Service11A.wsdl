@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.
+ *
+ * WSDL version of the Service11A interface
+-->
+<!--
+	WSDL for the Service11A interface
+	1 operation "operation2"
+	- 1 string input parameter
+	- 1 string output parameter
+-->
+<wsdl:definitions name="Service11WService"
+	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<wsdl:types>
+		<xs:schema attributeFormDefault="qualified"
+			elementFormDefault="unqualified" targetNamespace="http://test.sca.oasisopen.org/"
+			xmlns:xs="http://www.w3.org/2001/XMLSchema">
+			<xs:element name="operation2Response">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="return" type="xs:string" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="operation2">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="input" type="xs:string" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:schema>
+	</wsdl:types>
+	<wsdl:message name="operation2Response">
+		<wsdl:part name="operation2Response" element="tns:operation2Response" />
+	</wsdl:message>
+	<wsdl:message name="operation2">
+		<wsdl:part name="operation2" element="tns:operation2" />
+	</wsdl:message>
+	<wsdl:portType name="Service11A">
+		<wsdl:operation name="operation2">
+			<wsdl:input message="tns:operation2" />
+			<wsdl:output message="tns:operation2Response" />
+		</wsdl:operation>
+	</wsdl:portType>
+</wsdl:definitions>
