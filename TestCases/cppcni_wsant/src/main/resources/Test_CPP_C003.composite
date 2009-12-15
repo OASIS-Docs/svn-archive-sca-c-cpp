@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that @WebResult generates the correct WSDL.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_C003">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcniwsant" path="bin\" class="CPP_0005_Client"/>
+		<service name="TestInvocation">
+         	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.c header="test\Service1.h" remotable="true"/>
+        </reference>
+        <property name="testName">CPP_C003</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcniwsant" path="bin\" class="Service1Impl34"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TestComponent2/Service26">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service26)"/>
+        </reference>
+    </component>
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcniwsant" path="bin\" class="Service26Impl"/>
+        <service name="Service26">
+        	<interface.cpp header="test\Service26.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>
