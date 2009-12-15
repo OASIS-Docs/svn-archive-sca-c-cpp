@@ -6,12 +6,12 @@
  *   
 -->
 <!--
- Tests that @<Intent> generates correct SCDL.
+ Tests that @Requires generates correct SCDL.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_C_B002">
+           name="TEST_C_B001">
            
     <component name="TestClient">
 		<implementation.c module="C_0001_Client" path="ccni:bin\" componentType="ccni:test\C_0001_Client"/>
@@ -22,7 +22,7 @@
         <reference name="reference1" target="TestComponent1/Service1">
         	<interface.c header="test\Service1.h" remotable="true"/>
         </reference>
-        <property name="testName">C_B002</property>
+        <property name="testName">C_B001</property>
     </component>
 
     <component name="TestComponent1">
