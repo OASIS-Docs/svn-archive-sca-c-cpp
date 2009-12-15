@@ -6,12 +6,12 @@
  *   
 -->
 <!--
- Tests that @WebService generates same SCDL as equivalent, but missing @Remotable.
+ Tests that @Remotable generates correct SCDL.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_CPP_A009">
+           name="TEST_CPP_A002">
            
     <component name="TestClient">
 		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"/>
@@ -22,21 +22,23 @@
         <reference name="reference1" target="TestComponent1/Service1">
         	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
         </reference>
-        <property name="testName">CPP_A009</property>
+        <property name="testName">CPP_A002</property>
     </component>
 
     <component name="TestComponent1">
-		<implementation.cpp library="cppcniannot" path="bin\" class="Service1Impl52"/>
+		<implementation.cpp library="cppcniannot" path="bin\" class="Service1Impl2"/>
         <service name="Service1"/>
         <property name="serviceName">service1</property>
-        <reference name="reference1" target="TestComponent2/Service45">
-        	<interface.cpp header="test\Service45.h" />
+        <reference name="reference1" target="TestComponent2/Service1">
+        	<interface.cpp header="test\Service1.h" />
         </reference>
     </component>
 
     <component name="TestComponent2">
-		<implementation.cpp library="cppcniannot" path="bin\" class="Service45Impl"/>
-        <service name="Service45"/>
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="Service1Impl"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
         <property name="serviceName">service2</property>
     </component>
 

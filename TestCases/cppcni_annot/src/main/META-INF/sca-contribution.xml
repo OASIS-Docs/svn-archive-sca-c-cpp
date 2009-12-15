@@ -14,7 +14,7 @@
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/2009032"/> 	<!-- Contributions namespace 2 -->
 	<export namespace="http://test.sca.oasisopen.org/"/> 			<!-- WSDL namespace -->
-	<export.cpp name="scat:cppcniwsdl"/>			<!-- C++ export -->
+	<export.cpp name="scat:cppcniannot"/>			<!-- C++ export -->
 	<import.c name="cppcni" location="scat:cppcni"/>	<!-- C++ import -->
 	
 </contribution>

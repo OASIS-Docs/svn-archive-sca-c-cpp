@@ -6,8 +6,8 @@
 # The interface header files and the componentType files of the test subdirectory
 # The libraries of the bin subdirectory after the make completes
 
-objs = bin/Service1Impl2.o bin/Service1Impl12.o bin/Service1Impl14A.o bin/Service1Impl14W.o \
-       bin/Service1Impl30.o bin/Service1Impl52.o \
+objs = bin/Service1ImplRequires.o bin/Service1ImplIntent.o bin/Service1Impl2.o bin/Service1Impl12.o \
+       bin/Service1Impl14A.o bin/Service1Impl14W.o bin/Service1Impl30.o bin/Service1Impl52.o \
        bin/Service5Impl.o bin/Service5ImplA.o bin/Service11ImplA.o bin/Service11ImplW.o \
        bin/Service15ImplA.o bin/Service24OWImpl.o bin/Service45Impl.o 
 libs = bin/cppcniannot.dll
@@ -20,15 +20,25 @@ all: $(libs)
 clean:
 	-rm $(libs) $(objs)
 
-bin/cppcniannot.dll: bin/Service1Impl2.o bin/Service1Impl12.o bin/Service1Impl14A.o \
-                     bin/Service1Impl14W.o bin/Service1Impl30.o bin/Service1Impl52.o \
+bin/cppcniannot.dll: bin/Service1ImplRequires.o bin/Service1ImplIntent.o bin/Service1Impl2.o \
+                     bin/Service1Impl12.o bin/Service1Impl14A.o bin/Service1Impl14W.o \
+                     bin/Service1Impl30.o bin/Service1Impl52.o \
                      bin/Service5Impl.o bin/Service5ImplA.o bin/Service11ImplA.o bin/Service11ImplW.o \
                      bin/Service15ImplA.o bin/Service24OWImpl.o bin/Service45Impl.o 
 	g++ $(linkopt) -o bin/cppcniannot.dll \
-	                  bin/Service1Impl2.o bin/Service1Impl12.o bin/Service1Impl14A.o \
-	                  bin/Service1Impl14W.o bin/Service1Impl30.o bin/Service1Impl52.o \
+	                  bin/Service1ImplRequires.o bin/Service1ImplIntent.o bin/Service1Impl2.o \
+	                  bin/Service1Impl12.o bin/Service1Impl14A.o bin/Service1Impl14W.o \
+	                  bin/Service1Impl30.o bin/Service1Impl52.o \
 	                  bin/Service5Impl.o bin/Service5ImplA.o bin/Service11ImplA.o bin/Service11ImplW.o \
 	                  bin/Service15ImplA.o bin/Service24OWImpl.o bin/Service45Impl.o 
+
+bin/Service1ImplRequires.o: test/Service1ImplRequires.cpp test/Service1ImplRequires.h \
+                            test/Service1Requires.h
+	g++ $(ccopt) -o bin/Service1ImplRequires.o test/Service1ImplRequires.cpp
+
+bin/Service1ImplIntent.o: test/Service1ImplIntent.cpp test/Service1ImplIntent.h \
+                            test/Service1Intent.h
+	g++ $(ccopt) -o bin/Service1ImplIntent.o test/Service1ImplIntent.cpp
 
 bin/Service1Impl2.o: test/Service1Impl2.cpp test/Service1Impl2.h test/Service1.h test/Service1Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl2.o test/Service1Impl2.cpp
