@@ -6,7 +6,7 @@
  */
 
 /**
- * A test service interface with functions using different parameter and return types
+ * A test service interface with a function with an unnamed parameter and an @WebParam annotation
  * @author Bryan Aupperle
  *
  */
@@ -21,7 +21,7 @@ char *operation1(const char *input);
 
 /**
  * Function for invoking testcase service
- * @param - input parameter(s) nunamed but @WebParam used.
+ * @param - input parameter(s) unnamed but @WebParam used.
  * @return - output data as a string
  */
 /* @WebParam(paramName="input", type="xs:date") */
