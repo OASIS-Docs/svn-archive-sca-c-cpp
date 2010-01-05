@@ -50,10 +50,10 @@ std::string Service1Impl47::operation1(const std::string input) {
 	reference1 = dynamicCast<Service40Proxy>(service);
 
 	if (reference1) {
-		DataObject inputDO;
-		DataObjectPtr piDO = RefCountingPointer<DataObject>(&inputDO);
-		inputDO.setString("input", input);
-		DataObjectPtr resultDO = reference1->operation1(piDO);
+		DataFactoryPtr df = context->getDataFactory();
+		DataObjectPtr inputDO = df->create("","result");
+		inputDO->setString("input", input);
+		DataObjectPtr resultDO = reference1->operation1(inputDO);
 		result = resultDO->getString("result");
 	}
 

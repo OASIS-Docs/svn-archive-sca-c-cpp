@@ -42,8 +42,10 @@ Service40Impl::~Service40Impl()
 // Implementation
 
 DataObjectPtr Service40Impl::operation1(DataObjectPtr operation1) {
-	DataObject resultDO;
-	DataObjectPtr prDO = RefCountingPointer<DataObject>(&resultDO);
-	resultDO.setString("result", "operation1 invoked");
-	return prDO;
+	ComponentContextPtr context = ComponentContext::getCurrent();
+
+	DataFactoryPtr df = context->getDataFactory();
+	DataObjectPtr result = df->create("","result");
+	result->setString("result", "operation1 invoked");
+	return result;
 }

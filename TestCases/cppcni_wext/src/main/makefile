@@ -6,9 +6,9 @@
 # The interface header files and the componentType files of the test subdirectory
 # The libraries of the bin subdirectory after the make completes
 
-objs = bin/Service1Impl42.o bin/Service1Impl44.o bin/Service1Impl45.o bin/Service1Impl46.o /
+objs = bin/Service1Impl42.o bin/Service1Impl44.o bin/Service1Impl45.o bin/Service1Impl46.o \
        bin/Service1Impl47.o \
-       bin/Service35Impl.o bin/Service37Impl.o bin/Service38Impl.o bin/Service39Impl.o /
+       bin/Service35Impl.o bin/Service37Impl.o bin/Service38Impl.o bin/Service39Impl.o \
        bin/Service40Impl.o
 libs = bin/cppcniwext.dll
 
