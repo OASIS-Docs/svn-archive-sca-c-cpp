@@ -4,7 +4,7 @@
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  *
- * WSDL version of the Service40 interface
+ * WSDL version of the Service41 interface
 -->
 <!--
 	WSDL for the Service40 interface
@@ -12,7 +12,7 @@
 	- 1 string input parameter
 	- 1 string output parameter
 -->
-<wsdl:definitions name="Service40Service"
+<wsdl:definitions name="Service41Service"
 	targetNamespace="http://test.sca.oasisopen.org/" xmlns:tns="http://test.sca.oasisopen.org/"
 	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema"
 	xmlns:sca-c="http://docs.oasis-open.org/ns/opencsa/sca-c-cpp/c/200901">
@@ -42,7 +42,7 @@
 	<wsdl:message name="operation1">
 		<wsdl:part name="operation1" element="tns:operation1" />
 	</wsdl:message>
-	<wsdl:portType name="Service40">
+	<wsdl:portType name="Service41Bad">
 		<sca-c:bindings>
 			<sca-c:prefix name="test"/>
 			<sca-c:prefix name="testBad"/>

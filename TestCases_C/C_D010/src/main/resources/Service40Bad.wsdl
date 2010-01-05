@@ -42,7 +42,7 @@
 	<wsdl:message name="operation1">
 		<wsdl:part name="operation1" element="tns:operation1" />
 	</wsdl:message>
-	<wsdl:portType name="Service40">
+	<wsdl:portType name="Service40Bad">
 		<sca-c:bindings>
 			<sca-c:enableWrapperStyle>false</sca-c:enableWrapperStyle>
 			<sca-c:enableWrapperStyle>true</sca-c:enableWrapperStyle>
