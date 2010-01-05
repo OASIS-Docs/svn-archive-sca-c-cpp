@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests the type mapping of a parameter WSDL extension.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_D010">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="cppcni:bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service1)"/>
+        </reference>
+        <property name="testName">CPP_D010</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcniwext" path="bin\" class="Service1Impl49"/>
+        <service name="Service1">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service1)"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TestComponent2/Service42">
+        	<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(Service42)"/>
+        </reference>
+    </component>
+
+
+    <component name="TestComponent2">
+		<implementation.cpp library="cppcniwext" path="bin\" class="Service42Impl"/>
+        <service name="Service42"/>
+        <property name="serviceName">service2</property>
+    </component>
+
+</composite>
