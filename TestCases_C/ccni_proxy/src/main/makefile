@@ -7,8 +7,10 @@
 # The libraries of the bin subdirectory after the make completes
 
 objs = bin/Service1Proxy.o bin/Service1Impl2X.o bin/Service1Callback5ImplX.o \
-       bin/Service5ImplX.o bin/Service5Proxy.o bin/Service5CallbackProxy.o 
-libs = bin/Service1Impl2X.dll bin/Service1Callback5ImplX.dll bin/Service5ImplX.dll
+       bin/Service5ImplX.o bin/Service5Proxy.o bin/Service5CallbackProxy.o bin/Service1Impl53X.o  \
+       bin/Service1Impl53X.o bin/Service46Proxy.o  
+libs = bin/Service1Impl2X.dll bin/Service1Callback5ImplX.dll bin/Service5ImplX.dll \
+       bin/Service1Impl53X.dll bin/Service1Impl54X.dll 
 
 ccopt = -c -g -I..
 linkopt = -shared -g -L.. -lsca
@@ -20,6 +22,12 @@ clean:
 
 bin/Service1Impl2X.dll: bin/Service1Impl2X.o bin/Service1Proxy.o
 	gcc $(linkopt) -o bin/Service1Impl2X.dll bin/Service1Impl2X.o bin/Service1Proxy.o
+
+bin/Service1Impl53X.dll: bin/Service1Impl53X.o bin/Service46Proxy.o
+	gcc $(linkopt) -o bin/Service1Impl53X.dll bin/Service1Impl53X.o bin/Service46Proxy.o
+
+bin/Service1Impl54X.dll: bin/Service1Impl54X.o bin/Service46Proxy.o
+	gcc $(linkopt) -o bin/Service1Impl54X.dll bin/Service1Impl54X.o bin/Service46Proxy.o
 
 bin/Service1Callback5ImplX.dll: bin/Service1Callback5ImplX.o bin/Service5Proxy.o
 	gcc $(linkopt) -o bin/Service1Callback5ImplX.dll bin/Service1Callback5ImplX.o bin/Service5Proxy.o
@@ -33,6 +41,12 @@ bin/Service1Proxy.o: test/Service1Proxy.c test/Service1Proxy.h
 bin/Service1Impl2X.o: test/Service1Impl2X.c test/Service1.h test/Service1Proxy.h
 	gcc $(ccopt) -o bin/Service1Impl2X.o test/Service1Impl2X.c
 
+bin/Service1Impl53X.o: test/Service1Impl53X.c test/Service1.h test/Service46Proxy.h
+	gcc $(ccopt) -o bin/Service1Impl53X.o test/Service1Impl53X.c
+
+bin/Service1Impl54X.o: test/Service1Impl54X.c test/Service1.h test/Service46Proxy.h
+	gcc $(ccopt) -o bin/Service1Impl54X.o test/Service1Impl54X.c
+
 bin/Service1Callback5ImplX.o: test/Service1Callback5ImplX.c test/Service1.h test/Service5Callback.h \
                               test/Service5Proxy.h
 	gcc $(ccopt) -o bin/Service1Callback5ImplX.o test/Service1Callback5ImplX.c
@@ -45,6 +59,10 @@ bin/Service5Proxy.o: test/Service5Proxy.c test/Service5Proxy.h
 	
 bin/Service5CallbackProxy.o: test/Service5CallbackProxy.c test/Service5CallbackProxy.h
 	gcc $(ccopt) -o bin/Service5CallbackProxy.o test/Service5CallbackProxy.c
+
+bin/Service46Proxy.o: test/Service46Proxy.c test/Service46Proxy.h
+	gcc $(ccopt) -o bin/Service46Proxy.o test/Service46Proxy.c
+	
 
 
 	

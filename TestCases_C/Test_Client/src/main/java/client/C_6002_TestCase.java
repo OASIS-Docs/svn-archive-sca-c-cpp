@@ -27,4 +27,4 @@ public class C_6002_TestCase extends BaseJAXWSTestRunner {
     	return config;
     }
     
-} // end class Test_C_6001
+} // end class Test_C_6002

@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- Tests that specified out[put message formats are part of the callback interface.
+ Tests that specified output message formats are part of the callback interface.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
