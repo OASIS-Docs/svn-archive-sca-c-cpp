@@ -1,7 +1,7 @@
-/** @file 
+/** @file
  * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
- * 
+ *
  * This file contains definitions used in the SCA API.
  * @author SCA-C-C++ TC
  * @version 1.1
@@ -47,7 +47,7 @@ typedef void *SCAREF;
 /**
  * One of the paramaters has an incorrect value.
  */
-#define SCA_PARAMATER_ERROR        4
+#define SCA_PARAMETER_ERROR        4
 /**
  * Only one outstanding long running operation is allowed on a reference or callback at one time.
  */
