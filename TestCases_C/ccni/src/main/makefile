@@ -12,10 +12,12 @@ objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Im
        bin/Service1Impl26.o bin/Service1Impl27.o bin/Service1Impl28.o bin/Service1Impl29.o \
        bin/Service1Impl29OW.o bin/Service1Impl32.o bin/Service1Impl53.o bin/Service1Impl54.o \
        bin/Service1Impl55.o \
-       bin/Service1_16Impl.o bin/Service1Callback12Impl.o bin/Service1SupersetImpl2.o \
+       bin/Service1_16Impl.o bin/Service1Callback12Impl.o bin/Service1Callback47Impl.o \
+       bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service11Impl.o bin/Service12Impl.o bin/Service15Impl.o \
        bin/Service17Impl.o bin/Service18Impl.o bin/Service19Impl.o bin/Service21Impl.o \
        bin/Service22Impl.o bin/Service23Impl.o bin/Service24Impl.o bin/Service46Impl.o \
+       bin/Service47Impl.o \
        bin/C_0001_Client.o bin/C_0001_ClientNA.o bin/C_0002_Client.o bin/C_0004_Client.o
 libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C_0004_Client.dll \
        bin/Service1Impl.dll bin/Service1Impl3.dll bin/Service1Impl7.dll bin/Service1Impl15.dll  \
@@ -24,10 +26,12 @@ libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C
        bin/Service1Impl26.dll bin/Service1Impl27.dll bin/Service1Impl28.dll bin/Service1Impl29.dll \
        bin/Service1Impl29OW.dll bin/Service1Impl32.dll bin/Service1Impl53.dll bin/Service1Impl54.dll \
        bin/Service1Impl55.dll \
-       bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1SupersetImpl2.dll \
+       bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1Callback47Impl.o \
+       bin/Service1SupersetImpl2.dll \
        bin/Service4Impl.dll bin/Service11Impl.dll bin/Service12Impl.dll bin/Service15Impl.dll \
        bin/Service17Impl.dll bin/Service18Impl.dll bin/Service19Impl.dll bin/Service21Impl.dll \
-       bin/Service22Impl.dll bin/Service23Impl.dll bin/Service24Impl.dll bin/Service46Impl.dll
+       bin/Service22Impl.dll bin/Service23Impl.dll bin/Service24Impl.dll bin/Service46Impl.dll \
+       bin/Service47Impl.dll
 
 ccopt = -c -g -I..
 linkopt = -shared -g -L.. -lsca
@@ -121,6 +125,9 @@ bin/Service1_16Impl.dll: bin/Service1_16Impl.o
 bin/Service1Callback12Impl.dll: bin/Service1Callback12Impl.o 
 	gcc $(linkopt) -o bin/Service1Callback12Impl.dll bin/Service1Callback12Impl.o 
 
+bin/Service1Callback47Impl.dll: bin/Service1Callback47Impl.o 
+	gcc $(linkopt) -o bin/Service1Callback47Impl.dll bin/Service1Callback47Impl.o 
+
 bin/Service1SupersetImpl2.dll: bin/Service1SupersetImpl2.o 
 	gcc $(linkopt) -o bin/Service1SupersetImpl2.dll bin/Service1SupersetImpl2.o 
 
@@ -159,6 +166,9 @@ bin/Service24Impl.dll: bin/Service24Impl.o
 
 bin/Service46Impl.dll: bin/Service46Impl.o 
 	gcc $(linkopt) -o bin/Service46Impl.dll bin/Service46Impl.o 
+
+bin/Service47Impl.dll: bin/Service47Impl.o 
+	gcc $(linkopt) -o bin/Service47Impl.dll bin/Service47Impl.o 
 
 bin/Service1Impl.o: test/Service1Impl.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl.o test/Service1Impl.c
@@ -232,6 +242,9 @@ bin/Service1_16Impl.o: test/Service1_16Impl.c test/Service1.h test/Service16.h
 bin/Service1Callback12Impl.o: test/Service1Callback12Impl.c test/Service1.h test/Service12Callback.h
 	gcc $(ccopt) -o bin/Service1Callback12Impl.o test/Service1Callback12Impl.c
 
+bin/Service1Callback47Impl.o: test/Service1Callback47Impl.c test/Service1.h test/Service47Callback.h
+	gcc $(ccopt) -o bin/Service1Callback47Impl.o test/Service1Callback47Impl.c
+
 bin/Service1SupersetImpl2.o: test/Service1SupersetImpl2.c test/Service1Superset.h
 	gcc $(ccopt) -o bin/Service1SupersetImpl2.o test/Service1SupersetImpl2.c
 
@@ -270,6 +283,9 @@ bin/Service24Impl.o: test/Service24Impl.c test/Service24.h
 
 bin/Service46Impl.o: test/Service46Impl.c test/Service46.h
 	gcc $(ccopt) -o bin/Service46Impl.o test/Service46Impl.c
+
+bin/Service47Impl.o: test/Service47Impl.c test/Service47.h
+	gcc $(ccopt) -o bin/Service47Impl.o test/Service47Impl.c
 
 bin/C_0001_Client.o: test/C_0001_Client.c test/TestInvocation.h
 	gcc $(ccopt) -o bin/C_0001_Client.o test/C_0001_Client.c

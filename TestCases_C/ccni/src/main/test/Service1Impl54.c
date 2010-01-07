@@ -21,7 +21,6 @@
 
 /* @Property */
 char serviceName[50];
-char async_rsp[255];
 
 /* @Reference(name="reference1", interfaceHeader="Service46.h") */
 

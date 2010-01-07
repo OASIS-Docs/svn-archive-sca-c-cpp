@@ -40,7 +40,7 @@ char *operation1(const char *input) {
 	SCAInvokePoll(serviceToken, L"operation1", strlen(input), (void *)input, &compCode, &reason);
 
 	strcpy(result, serviceName);
-	strcat(result, " operation1 invoked ");
+	strcat(result, " operation1 invoked");
 
 	SCACheckResponse(serviceToken, &rspType, &compCode, &reason);
 	if (rspType == SCA_REPLY_MESSAGE)
