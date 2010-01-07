@@ -13,7 +13,7 @@
               xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               name="Service46Impl">
    <service name="Service46">
-      <interface.cpp header="test\Service1.h" remotable="true"  requires="sca:asyncInvocation"/>
+      <interface.cpp header="test\Service1.h" remotable="true" requires="sca:asyncInvocation"/>
    </service>
 
    <property name="serviceName" type="xsd:string"/>

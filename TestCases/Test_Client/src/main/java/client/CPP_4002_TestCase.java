@@ -18,7 +18,7 @@ public class CPP_4002_TestCase extends BaseJAXWSTestRunner {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		= this.getClass().getSimpleName().substring(0, 8);
     	config.input 			= "request";
-    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked service2 operation1 invoked service1 callback1 invoked";
+    	config.output[0] 			= config.testName + " " + config.input + " service1 operation1 invoked service2 operation1 invoked service1 callback2 invoked";
     	config.composite 		= "Test_" + config.testName + ".composite";
     	config.testServiceName 	= "TestClient";
     	config.testClass 		= null;
