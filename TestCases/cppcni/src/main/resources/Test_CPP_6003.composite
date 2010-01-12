@@ -9,7 +9,7 @@
  Tests that ServiceReferences for all instances of a multiplicity 1..n reference can be obtained
  and used to invoke a service operation.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_CPP_6003">

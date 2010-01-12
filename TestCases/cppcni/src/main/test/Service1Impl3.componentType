@@ -7,7 +7,7 @@
 -->
 
 <!-- A simple componentType which provides a single service and a single (1..n) reference -->
-<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<componentType xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
               targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
               xmlns:xsd="http://www.w3.org/2001/XMLSchema"
               xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
