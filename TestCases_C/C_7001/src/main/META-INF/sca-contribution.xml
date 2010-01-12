@@ -8,7 +8,7 @@
 <!-- This contribution should be rejected if the ccni contribution has been loaded due to multiple
      <export.c/> elements with the same @name values -->
 <!-- sca-contribution for C_7001 contribution -->
-<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
               xmlns:scat="http://docs.oasis-open.org/ns/opencsa/scatests/200903/">
 
 	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace -->
