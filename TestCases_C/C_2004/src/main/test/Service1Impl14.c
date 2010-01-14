@@ -21,7 +21,7 @@
 char serviceName[50];
 
 /* @Init */
-/* This function is incorrect - lifecycle functions should not have paramaters */
+/* This function is incorrect - lifecycle functions should not have PARAMETERs */
 void setup(const char *value) {
 	char *pServiceName = serviceName;
 	strcpy(serviceName, value);

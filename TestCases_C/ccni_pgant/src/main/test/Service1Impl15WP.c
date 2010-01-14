@@ -47,7 +47,7 @@ main () {
 			case (SCACC_ERROR):
 				strcpy(response.result, "Test service got an error during execution: ");
 				switch (reason) {
-					case (SCA_PARAMATER_ERROR):
+					case (SCA_PARAMETER_ERROR):
 						strcat(response.result, "Incorrect parameter value");
 						break;
 					case (SCA_RUNTIME_ERROR):

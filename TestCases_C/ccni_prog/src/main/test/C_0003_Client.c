@@ -74,7 +74,7 @@ main () {
 						case (SCA_MULTIPLE_SERVICES):
 							strcat(result, "Multiple services");
 							break;
-						case (SCA_PARAMATER_ERROR):
+						case (SCA_PARAMETER_ERROR):
 							strcat(result, "Incorrect parameter value");
 							break;
 						default:
