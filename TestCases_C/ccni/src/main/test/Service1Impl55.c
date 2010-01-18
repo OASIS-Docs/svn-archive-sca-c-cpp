@@ -17,11 +17,9 @@
 
 #include "Service1.h"
 #include "SCA.h"
-#include <unistd.h>
 
 /* @Property */
 char serviceName[50];
-char async_rsp[255];
 
 /* @Reference(name="reference1", interfaceHeader="Service46.h") */
 
