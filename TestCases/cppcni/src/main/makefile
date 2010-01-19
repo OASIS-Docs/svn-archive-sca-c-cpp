@@ -11,7 +11,8 @@ objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Im
        bin/Service1Impl16.o bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o \
        bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
        bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o bin/Service1Impl47.o \
-       bin/Service1Impl53.o bin/Service1Impl54.o bin/Service1Impl55.o \
+       bin/Service1Impl53.o bin/Service1Impl54.o bin/Service1Impl55.o bin/Service1Impl56.o \
+       bin/Service1Impl57.o bin/Service1Impl58.o \
        bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
        bin/Service1Callback47Impl.o bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
@@ -37,7 +38,8 @@ bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o bin/CPP_0002_Clien
                 bin/Service1Impl16.o bin/Service1Impl18.o bin/Service1Impl19.o bin/Service1Impl20.o \
                 bin/Service1Impl23.o bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
                 bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o bin/Service1Impl47.o \
-                bin/Service1Impl53.o bin/Service1Impl54.o bin/Service1Impl55.o \
+                bin/Service1Impl53.o bin/Service1Impl54.o bin/Service1Impl55.o bin/Service1Impl56.o \
+                bin/Service1Impl57.o bin/Service1Impl58.o \
                 bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
                 bin/Service1Callback47Impl.o bin/Service1SupersetImpl2.o \
                 bin/Service4Impl.o bin/Service5Impl.o  bin/Service11Impl.o bin/Service12Impl.o \
@@ -53,7 +55,8 @@ bin/cppcni.dll: bin/CPP_0001_Client.o bin/CPP_0001_ClientNA.o bin/CPP_0002_Clien
 	                  bin/Service1Impl24.o bin/Service1Impl26.o bin/Service1Impl27.o \
 	                  bin/Service1Impl28.o bin/Service1Impl29.o bin/Service1Impl29OW.o \
 	                  bin/Service1Impl47.o bin/Service1Impl53.o bin/Service1Impl54.o \
-	                  bin/Service1Impl55.o \
+	                  bin/Service1Impl55.o bin/Service1Impl56.o bin/Service1Impl57.o \
+	                  bin/Service1Impl58.o \
 	                  bin/Service1_16Impl.o bin/Service1Callback5Impl.o bin/Service1Callback12Impl.o \
 	                  bin/Service1Callback47Impl.o bin/Service1SupersetImpl2.o \
 	                  bin/Service4Impl.o bin/Service5Impl.o bin/Service11Impl.o bin/Service12Impl.o \
@@ -146,6 +149,16 @@ bin/Service1Impl54.o: test/Service1Impl54.cpp test/Service1Impl54.h \
 bin/Service1Impl55.o: test/Service1Impl55.cpp test/Service1Impl55.h \
                         test/Service1.h test/Service46Proxy.h
 	g++ $(ccopt) -o bin/Service1Impl55.o test/Service1Impl55.cpp
+
+bin/Service1Impl56.o: test/Service1Impl56.cpp test/Service1Impl56.h \
+                        test/Service1.h test/Service1Proxy.h
+	g++ $(ccopt) -o bin/Service1Impl56.o test/Service1Impl56.cpp
+
+bin/Service1Impl57.o: test/Service1Impl57.cpp test/Service1Impl57.h  test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl57.o test/Service1Impl57.cpp
+
+bin/Service1Impl58.o: test/Service1Impl58.cpp test/Service1Impl58.h  test/Service1.h
+	g++ $(ccopt) -o bin/Service1Impl58.o test/Service1Impl58.cpp
 
 bin/Service1_16Impl.o: test/Service1_16Impl.cpp test/Service1_16Impl.h \
                       test/Service1.h/ test/Service16.h test/Service16Proxy.h
