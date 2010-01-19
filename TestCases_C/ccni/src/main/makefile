@@ -11,7 +11,7 @@ objs = bin/Service1Impl.o bin/Service1Impl3.o bin/Service1Impl7.o bin/Service1Im
        bin/Service1Impl21.o bin/Service1Impl22.o bin/Service1Impl23.o bin/Service1Impl24.o \
        bin/Service1Impl26.o bin/Service1Impl27.o bin/Service1Impl28.o bin/Service1Impl29.o \
        bin/Service1Impl29OW.o bin/Service1Impl32.o bin/Service1Impl53.o bin/Service1Impl54.o \
-       bin/Service1Impl55.o \
+       bin/Service1Impl55.o bin/Service1Impl56.o bin/Service1Impl57.o \
        bin/Service1_16Impl.o bin/Service1Callback12Impl.o bin/Service1Callback47Impl.o \
        bin/Service1SupersetImpl2.o \
        bin/Service4Impl.o bin/Service11Impl.o bin/Service12Impl.o bin/Service15Impl.o \
@@ -25,7 +25,7 @@ libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C
        bin/Service1Impl21.dll bin/Service1Impl22.dll bin/Service1Impl23.dll bin/Service1Impl24.dll \
        bin/Service1Impl26.dll bin/Service1Impl27.dll bin/Service1Impl28.dll bin/Service1Impl29.dll \
        bin/Service1Impl29OW.dll bin/Service1Impl32.dll bin/Service1Impl53.dll bin/Service1Impl54.dll \
-       bin/Service1Impl55.dll \
+       bin/Service1Impl55.dll bin/Service1Impl56.dll bin/Service1Impl57.dll \
        bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1Callback47Impl.o \
        bin/Service1SupersetImpl2.dll \
        bin/Service4Impl.dll bin/Service11Impl.dll bin/Service12Impl.dll bin/Service15Impl.dll \
@@ -118,6 +118,12 @@ bin/Service1Impl54.dll: bin/Service1Impl54.o
 
 bin/Service1Impl55.dll: bin/Service1Impl55.o 
 	gcc $(linkopt) -o bin/Service1Impl55.dll bin/Service1Impl55.o 
+
+bin/Service1Impl56.dll: bin/Service1Impl56.o 
+	gcc $(linkopt) -o bin/Service1Impl56.dll bin/Service1Impl56.o 
+
+bin/Service1Impl57.dll: bin/Service1Impl57.o 
+	gcc $(linkopt) -o bin/Service1Impl57.dll bin/Service1Impl57.o 
 
 bin/Service1_16Impl.dll: bin/Service1_16Impl.o 
 	gcc $(linkopt) -o bin/Service1_16Impl.dll bin/Service1_16Impl.o 
@@ -235,6 +241,12 @@ bin/Service1Impl54.o: test/Service1Impl54.c test/Service1.h
 
 bin/Service1Impl55.o: test/Service1Impl55.c test/Service1.h
 	gcc $(ccopt) -o bin/Service1Impl55.o test/Service1Impl55.c
+
+bin/Service1Impl56.o: test/Service1Impl56.c test/Service1.h
+	gcc $(ccopt) -o bin/Service1Impl56.o test/Service1Impl56.c
+
+bin/Service1Impl57.o: test/Service1Impl57.c test/Service1.h
+	gcc $(ccopt) -o bin/Service1Impl57.o test/Service1Impl57.c
 
 bin/Service1_16Impl.o: test/Service1_16Impl.c test/Service1.h test/Service16.h
 	gcc $(ccopt) -o bin/Service1_16Impl.o test/Service1_16Impl.c

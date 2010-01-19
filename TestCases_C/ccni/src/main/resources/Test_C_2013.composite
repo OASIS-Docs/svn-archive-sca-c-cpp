@@ -38,7 +38,7 @@
         	<interface.c header="test\Service1.h" remotable="true"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="Reference1" target="TestComponent2/Service1">
+        <reference name="Reference1" target="TestComponent2/Service4">
         	<interface.c header="test\Service4.h" remotable="true"/>
         </reference>
     </component>
@@ -47,7 +47,7 @@
 		<implementation.c module="Service4Impl" path="bin\" componentType="Service4Impl">
 			<function name="operation1" allowsPassByReference="true" />
 		</implementation.c>
-        <service name="Service1">
+        <service name="Service4">
         	<interface.c header="test\Service4.h" remotable="true"/>
         </service>
         <property name="serviceName">service2</property>
