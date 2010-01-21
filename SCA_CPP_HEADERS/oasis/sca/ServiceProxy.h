@@ -1,24 +1,32 @@
+#include "refcountingpointer.h"
 /*
- * Copyright(C) OASIS(R) 2006,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2006,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
- * 
- * @author SCA-C-C++ TC
- * @version 1.1
- * @date 19 March 2009
  */
+
+/** @file */
+
+#ifndef _oasis_sca_ServiceProxy_h_
+#define _oasis_sca_ServiceProxy_h_
+
 
 namespace oasis {
     namespace sca {
-        
-        /*
+
+        /**
          * Defines the ServiceProxy interface from which all generated Service Proxies derive.
          */
         class ServiceProxy {
             public:
-        	    virtual ~ServiceProxy();     
+        	    virtual ~ServiceProxy();
         };
-        
-        typedef RefCountingPointer<ServiceProxy> ServiceProxyPtr;
-                
+
+        /**
+         * RefCounting Pointer for a ServiceProxy.
+         */
+         typedef RefCountingPointer<ServiceProxy> ServiceProxyPtr;
+
     } // namespace sca
-} // namespace oasis 
+} // namespace oasis
+
+#endif /* _oasis_sca_ServiceProxy_h_ */
