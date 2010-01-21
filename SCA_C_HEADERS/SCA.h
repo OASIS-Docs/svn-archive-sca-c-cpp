@@ -1,5 +1,5 @@
 /** @file
- * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2007,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  *
  * This file contains the SCA API functions declarations for implementing SCA components and clients.

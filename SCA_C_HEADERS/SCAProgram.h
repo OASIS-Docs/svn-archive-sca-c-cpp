@@ -1,7 +1,7 @@
-/** @file 
- * Copyright(C) OASIS(R) 2007,2009. All Rights Reserved.
+/** @file
+ * Copyright(C) OASIS(R) 2007,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
- * 
+ *
  * This file contains the SCA API functions declarations for implementing components in programs.
  * @author SCA-C-C++ TC
  * @version 1.1
@@ -35,12 +35,12 @@ void SCAOperation(wchar_t *operationName, int *compCode, int *reason);
  * @param bufferLen Input: Maximum number of bytes that can be returned.
  *                  Output: Actual number of bytes returned or size needed to hold entire message.
  * @param buffer Request message.
- * @param compCode 
+ * @param compCode
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the request data was truncated.
  *                                The buffer size needs to be increased and the call repeated with the
  *                                larger buffer.
- * @param reason SCA_DATA_TRUNCATED if the request data was truncated. 
+ * @param reason SCA_DATA_TRUNCATED if the request data was truncated.
  */
 void SCAMessageIn(wchar_t *serviceName,
                   wchar_t *operationName,
