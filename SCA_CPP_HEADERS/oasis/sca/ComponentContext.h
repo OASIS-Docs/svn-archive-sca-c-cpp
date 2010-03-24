@@ -1,6 +1,6 @@
 #include <string>
 #include <list>
-#include "sdo.h"
+#include "commonj/sdo/sdo.h"
 
 /*
  * Copyright(C) OASIS(R) 2006,2010. All Rights Reserved.
@@ -86,7 +86,7 @@ namespace oasis {
                  * Used to get a component's configured property values.
                  * @return An SDO from which all the properties defined in the componentType file can be retrieved.
                  */
-                virtual DataObjectPtr getProperties() const = 0;
+                virtual commonj::sdo::DataObjectPtr getProperties() const = 0;
 
 
                 /**
@@ -94,7 +94,7 @@ namespace oasis {
                  * used by this component.
                  * @return An SDO DataFactory which has definitions for all complex data types used by a component
                  */
-                virtual DataFactoryPtr getDataFactory() const = 0;
+                virtual commonj::sdo::DataFactoryPtr getDataFactory() const = 0;
 
 
 
