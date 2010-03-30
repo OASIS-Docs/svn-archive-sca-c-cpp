@@ -29,42 +29,27 @@ namespace oasis {
                  * @return A reference to the value of the pointer.
                  * @throws SCANullPointerException if the pointer is NULL
                  */
-                T& operator* () const {
-                	return this;
-                };
+                T& operator* () const;
 
                 /**
                  * Used to invoke member functions on the underlying pointer. This is equivalent to invoking p->func()
                  * where func() is a member function defined on the underlying pointer type.
                  * @throws SCANullPointerException if the pointer is NULL
                  */
-                T* operator-> () const {
-                	return 0;
-                };
+                T* operator-> () const;
 
                 /**
                  * Used to determine if the underlying pointer is set, i.e. if (p)
                  * @return Zero if the underlying pointer is null, otherwise a non-zero value.
                  */
-                operator void* () const {
-                	return 0;
-                };
+                operator void* () const;
 
                 /**
                  * Used to determine if the underlying pointer is not set, i.e. if (!p)
                  * @return A non-zero value if the underlying pointer is null, otherwise zero.
                  */
-                bool operator! () const {
-                	return 0;
-                };
+                bool operator! () const;
 
-				RefCountingPointer(T* ptr) : ptr_(ptr) {};
-				RefCountingPointer() {};
-
-				template <typename U>
-				RefCountingPointer(RefCountingPointer<U> ptr) : ptr_(dynamic_cast<T*>(ptr.ptr_)) {};
-
-				T* ptr_;
         };
 
 
@@ -74,9 +59,7 @@ namespace oasis {
          * @param other Pointer to cast
          * @return A RefCountingPointer instance templatized on the target type.
          */
-        RefCountingPointer<T> constCast(RefCountingPointer<U> other) {
-        	return NULL;
-        };
+        RefCountingPointer<T> constCast(RefCountingPointer<U> other);
 
 
         template <typename T, typename U>
@@ -86,9 +69,7 @@ namespace oasis {
          * @return A RefCountingPointer instance templatized on the target type.
          *         This may return an invalid RefCountingPointer instance if the cast fails.
          */
-        RefCountingPointer<T> dynamicCast(RefCountingPointer<U> other) {
-        	return RefCountingPointer<T>(dynamic_cast<T*>(other.ptr_));
-        };
+        RefCountingPointer<T> dynamicCast(RefCountingPointer<U> other);
 
 
         template <typename T, typename U>
@@ -97,9 +78,7 @@ namespace oasis {
          * @param other Pointer to cast
          * @return A RefCountingPointer instance templatized on the target type.
          */
-        RefCountingPointer<T> reinterpretCast(RefCountingPointer<U> other) {
-        	return NULL;
-        };
+        RefCountingPointer<T> reinterpretCast(RefCountingPointer<U> other);
 
 
         template <typename T, typename U>
@@ -108,9 +87,7 @@ namespace oasis {
          * @param other Pointer to cast
          * @return A RefCountingPointer instance templatized on the target type.
          */
-        RefCountingPointer<T> staticCast(RefCountingPointer<U> other) {
-        	return NULL;
-        };
+        RefCountingPointer<T> staticCast(RefCountingPointer<U> other);
 
 
     } // namespace sca

@@ -9,6 +9,9 @@
 #ifndef _oasis_sca_ServiceReference_h_
 #define _oasis_sca_ServiceReference_h_
 
+#include "oasis/sca/ServiceProxy.h"
+#include "oasis/sca/RefCountingPointer.h"
+
 namespace oasis {
     namespace sca {
 

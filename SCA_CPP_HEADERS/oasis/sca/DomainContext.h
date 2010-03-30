@@ -1,4 +1,4 @@
-#include "serviceproxy.h"
+#include "oasis/sca/ServiceProxy.h"
 #include <string>
 
 /*
