@@ -1,8 +1,8 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
@@ -12,25 +12,25 @@
  */
 
 #include "CPP_0002_Client.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SCAException.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "oasis/sca/SCAException.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 CPP_0002_Client::CPP_0002_Client() {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	std::string testName = properties->getString("testName");
-	
+
 	return;
 }
 
 CPP_0002_Client::~CPP_0002_Client()
 {
-	return; 
+	return;
 }
 
 std::string CPP_0002_Client::invokeTest(const std::string input) {
@@ -42,10 +42,10 @@ std::string CPP_0002_Client::invokeTest(const std::string input) {
 		throw new TestException("SCA Runtime Exception", "Test service got an exception during execution: " + *e.getMessageText());
 	} // end try
 	return response;
-} 
+}
 
 std::string CPP_0002_Client::runTest(const std::string input) {
-	std::string response = "", response1;
+	std::string response = "", response1 = "no reference";
 
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
@@ -60,7 +60,7 @@ std::string CPP_0002_Client::runTest(const std::string input) {
 	}
 	else
 		response = testName + " " + input + " no invocation";
-	
-	
+
+
 	return response;
 }

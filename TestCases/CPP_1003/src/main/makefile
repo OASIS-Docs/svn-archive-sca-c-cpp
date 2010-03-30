@@ -10,7 +10,7 @@ objs = bin/Service7Impl.o bin/Service1Callback7Impl.o
 libs = bin/cpp_1003.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

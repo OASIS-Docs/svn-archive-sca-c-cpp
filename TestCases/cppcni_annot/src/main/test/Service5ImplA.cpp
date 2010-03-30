@@ -13,9 +13,9 @@
  */
 
 #include "Service5ImplA.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -24,7 +24,7 @@ Service5ImplA::Service5ImplA()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 

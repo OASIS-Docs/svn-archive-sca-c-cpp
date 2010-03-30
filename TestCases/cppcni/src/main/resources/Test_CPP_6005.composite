@@ -11,7 +11,7 @@
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_CPP_6004">
+           name="TEST_CPP_6005">
            
     <component name="TestClient">
 		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
@@ -22,7 +22,7 @@
         <reference name="reference1" target="TestComponent1/Service1">
         	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
         </reference>
-        <property name="testName">CPP_6004</property>
+        <property name="testName">CPP_6005</property>
     </component>
 
     <component name="TestComponent1">

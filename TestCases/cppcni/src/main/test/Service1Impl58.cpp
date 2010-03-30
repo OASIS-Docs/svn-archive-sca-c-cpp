@@ -15,9 +15,9 @@
  */
 
 #include "Service1Impl58.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 #include <string>
 #include <unistd.h>
 using namespace oasis::sca;
@@ -28,7 +28,7 @@ Service1Impl58::Service1Impl58()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 

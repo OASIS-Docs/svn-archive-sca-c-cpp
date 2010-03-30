@@ -32,7 +32,7 @@ public:
 	virtual float operation5(double a, long double b);
 	virtual int8_t operation6(int16_t a, int32_t b, int64_t c);
 	virtual uint8_t operation7(uint16_t a, uint32_t b, uint64_t c);
-	virtual wchar_t *operation8(wchar_t a, oasis::sca::DataObjectPtr b, const char *c);
+	virtual wchar_t *operation8(wchar_t a, commonj::sdo::DataObjectPtr b, const char *c);
 	virtual bool operation9(time_t a,  struct tm b);
 
 };

@@ -15,9 +15,9 @@
  */
 
 #include "Service21Impl.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,7 +26,7 @@ Service21Impl::Service21Impl()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 
@@ -69,7 +69,7 @@ uint8_t Service21Impl::operation7(uint16_t a, uint32_t b, uint64_t c) {
 	return 0;
 }
 
-wchar_t *Service21Impl::operation8(wchar_t a, DataObjectPtr b, const char *c) {
+wchar_t *Service21Impl::operation8(wchar_t a, commonj::sdo::DataObjectPtr b, const char *c) {
 	return L"";
 }
 

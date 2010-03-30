@@ -13,7 +13,7 @@ objs = bin/Service1ImplRequires.o bin/Service1ImplIntent.o bin/Service1Impl2.o b
 libs = bin/cppcniannot.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

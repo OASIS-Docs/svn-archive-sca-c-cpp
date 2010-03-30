@@ -10,7 +10,7 @@ objs = bin/Service1Impl25.o bin/Service20Impl.o
 libs = bin/cpp_F010.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

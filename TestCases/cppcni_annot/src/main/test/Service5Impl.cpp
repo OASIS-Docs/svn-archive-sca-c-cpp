@@ -1,23 +1,21 @@
 /*
  *
  * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
- * OASIS trademark, IPR and other policies apply.    
- *   
+ * OASIS trademark, IPR and other policies apply.
+ *
  */
 
 /**
  * C++ component implementation with
- * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service1
- * reference gets called when service1 operation1 is invoked
+ * 1 service with interface Service5, which has a callback
  * @author Bryan Aupperle
  *
  */
 
 #include "Service5Impl.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,17 +24,17 @@ Service5Impl::Service5Impl()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
-	
+
 	return;
 }
 
 
 Service5Impl::~Service5Impl()
 {
-	return; 
+	return;
 }
 
 // Implementation
@@ -51,6 +49,6 @@ std::string Service5Impl::operation1(const std::string input) {
 
 	if (callback1)
 		callbackResult = callback1->callback1(input);
-		
+
 	return serviceName + " operation1 invoked" + " " + callbackResult;
 }

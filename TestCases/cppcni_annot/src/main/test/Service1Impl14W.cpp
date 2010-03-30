@@ -15,10 +15,10 @@
  */
 
 #include "Service1Impl14W.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SCAException.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "oasis/sca/SCAException.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -27,7 +27,7 @@ Service1Impl14W::Service1Impl14W()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 

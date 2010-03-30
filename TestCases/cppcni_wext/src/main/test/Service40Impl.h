@@ -16,7 +16,7 @@
 
 #include "Service40.h"
 #include <string>
-#include "SDO.h"
+#include "commonj/sdo/sdo.h"
 
 class Service40Impl : public Service40 {
 public:
@@ -26,6 +26,6 @@ public:
 	Service40Impl();
 	virtual ~Service40Impl();
 
-	virtual oasis::sca::DataObjectPtr operation1(oasis::sca::DataObjectPtr operation1);
+	virtual commonj::sdo::DataObjectPtr operation1(commonj::sdo::DataObjectPtr operation1);
 
 };

@@ -10,7 +10,7 @@ objs = bin/Service1Impl47.o bin/Service40Impl.o
 libs = bin/cppcni_D007.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

@@ -15,9 +15,9 @@
  */
 
 #include "Service32ImplF.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,7 +26,7 @@ Service32ImplF::Service32ImplF()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 
@@ -89,6 +89,6 @@ std::string Service32ImplF::operation12(std::string a, std::string b, std::strin
 	return "";
 }
 
-std::string Service32ImplF::operation13(std::string a, std::string b, std::string c, DataObjectPtr d) {
+std::string Service32ImplF::operation13(std::string a, std::string b, std::string c, commonj::sdo::DataObjectPtr d) {
 	return "";
 }

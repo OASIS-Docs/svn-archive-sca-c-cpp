@@ -10,7 +10,7 @@ objs = bin/CPP_0008_Client.o bin/TestException2.o
 libs = bin/cppcni_C009.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

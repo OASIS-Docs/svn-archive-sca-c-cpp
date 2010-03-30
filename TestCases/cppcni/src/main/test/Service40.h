@@ -11,15 +11,15 @@
  *
  */
 
-#include "SDO.h"
+#include "commonj/sdo/sdo.h"
 
 // @Remotable
 class Service40 {
 public:
 	/**
 	 * Member function for invoking testcase service
-	 * @param input - operation1 parameter(s) as a oasis::sca::DataObjectPtr
-	 * @return - output data as a oasis::sca::DataObjectPtr
+	 * @param input - operation1 parameter(s) as a commonj::sdo::DataObjectPtr
+	 * @return - output data as a commonj::sdo::DataObjectPtr
 	 */
-	virtual oasis::sca::DataObjectPtr operation1(oasis::sca::DataObjectPtr operation1) const = 0;
+	virtual commonj::sdo::DataObjectPtr operation1(commonj::sdo::DataObjectPtr operation1) const = 0;
 };

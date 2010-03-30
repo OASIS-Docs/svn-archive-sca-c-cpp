@@ -15,7 +15,7 @@
 #include <wchar.h>
 #include <stdint.h>
 #include <time.h>
-#include "SDO.h"
+#include "commonj/sdo/sdo.h"
 
 // @Remotable
 class Service21 {
@@ -86,7 +86,7 @@ public:
 	 * @param c - char * parameter
 	 * @return - output data as a wide char string
 	 */
-	virtual wchar_t *operation8(wchar_t a, oasis::sca::DataObjectPtr b, const char *c) const = 0;
+	virtual wchar_t *operation8(wchar_t a, commonj::sdo::DataObjectPtr b, const char *c) const = 0;
 
 	/**
 	 * Member function for invoking testcase service

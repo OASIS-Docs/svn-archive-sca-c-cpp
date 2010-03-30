@@ -38,7 +38,7 @@
     </component>
 
     <component name="TestComponent2">
-		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl20"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
         </service>
@@ -46,7 +46,7 @@
     </component>
 
     <component name="TestComponent3">
-		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl20"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
         </service>
@@ -54,7 +54,7 @@
     </component>
 
     <component name="TestComponent4">
-		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl"/>
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl20"/>
         <service name="Service1">
         	<interface.cpp header="test\Service1.h" remotable="true"/>
         </service>

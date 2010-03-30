@@ -15,9 +15,9 @@
  */
 
 #include "Service40Impl.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,7 +26,7 @@ Service40Impl::Service40Impl()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 
@@ -41,11 +41,11 @@ Service40Impl::~Service40Impl()
 
 // Implementation
 
-DataObjectPtr Service40Impl::operation1(DataObjectPtr operation1) {
+commonj::sdo::DataObjectPtr Service40Impl::operation1(commonj::sdo::DataObjectPtr operation1) {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataFactoryPtr df = context->getDataFactory();
-	DataObjectPtr result = df->create("","result");
+	commonj::sdo::DataFactoryPtr df = context->getDataFactory();
+	commonj::sdo::DataObjectPtr result = df->create("","result");
 	result->setString("result", "operation1 invoked");
 	return result;
 }

@@ -13,7 +13,7 @@ objs = bin/Service1Impl42.o bin/Service1Impl44.o bin/Service1Impl45.o bin/Servic
 libs = bin/cppcniwext.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

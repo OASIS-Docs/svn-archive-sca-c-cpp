@@ -17,8 +17,8 @@
 
 #include "Service1.h"
 #include "Service1Proxy.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
 #include <string>
 
 class Service1Impl56 : public Service1 {

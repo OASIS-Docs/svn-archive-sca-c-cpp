@@ -8,16 +8,16 @@
 /**
  * C++ component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service30
+ * 1 reference (1..1) with interface Service27
  * reference gets called when service1 operation1 is invoked
  * @author Bryan Aupperle
  *
  */
 
 #include "Service1Impl35.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,7 +26,7 @@ Service1Impl35::Service1Impl35()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 

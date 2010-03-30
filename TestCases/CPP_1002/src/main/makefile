@@ -10,7 +10,7 @@ objs = bin/Service6Impl.o bin/Service1Callback6Impl.o
 libs = bin/ASM_8004.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

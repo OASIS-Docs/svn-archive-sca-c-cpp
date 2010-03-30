@@ -14,7 +14,7 @@ objs = bin/Service1Impl.o bin/Service1ImplU.o bin/Service1Impl24U.o bin/Service1
 libs = bin/cppcniwsdl.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

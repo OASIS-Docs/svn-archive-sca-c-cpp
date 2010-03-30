@@ -15,9 +15,9 @@
  */
 
 #include "Service1Impl47.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "commonj/sdo/sdo.h"
 using namespace oasis::sca;
 
 // Construction/Destruction
@@ -26,7 +26,7 @@ Service1Impl47::Service1Impl47()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 
@@ -50,10 +50,10 @@ std::string Service1Impl47::operation1(const std::string input) {
 	reference1 = dynamicCast<Service40Proxy>(service);
 
 	if (reference1) {
-		DataFactoryPtr df = context->getDataFactory();
-		DataObjectPtr inputDO = df->create("","result");
+		commonj::sdo::DataFactoryPtr df = context->getDataFactory();
+		commonj::sdo::DataObjectPtr inputDO = df->create("","result");
 		inputDO->setString("input", input);
-		DataObjectPtr resultDO = reference1->operation1(inputDO);
+		commonj::sdo::DataObjectPtr resultDO = reference1->operation1(inputDO);
 		result = resultDO->getString("result");
 	}
 

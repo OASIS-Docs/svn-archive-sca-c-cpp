@@ -10,7 +10,7 @@ objs = bin/Service23ImplOW.o
 libs = bin/cpp_F009.dll
 
 ccopt = -c -g -I..
-linkopt = -shared -g -L.. -lsca
+linkopt = -shared -g -L.. -lsca -lsdo
 
 all: $(libs)
 

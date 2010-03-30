@@ -37,6 +37,6 @@ public:
 	virtual std::string operation10(std::string a, std::string b, std::string c, std::string d);
 	virtual std::string operation11(std::string a, std::string b, std::string c);
 	virtual std::string operation12(std::string a, std::string b, std::string c, std::string d);
-	virtual std::string operation13(std::string a, std::string b, std::string c, oasis::sca::DataObjectPtr d);
+	virtual std::string operation13(std::string a, std::string b, std::string c, commonj::sdo::DataObjectPtr d);
 
 };

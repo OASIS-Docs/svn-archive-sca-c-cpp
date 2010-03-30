@@ -14,10 +14,10 @@
  */
 
 #include "Service47Impl.h"
-#include "RefCountingPointer.h"
-#include "ComponentContext.h"
-#include "SCAException.h"
-#include "SDO.h"
+#include "oasis/sca/RefCountingPointer.h"
+#include "oasis/sca/ComponentContext.h"
+#include "oasis/sca/SCAException.h"
+#include "commonj/sdo/sdo.h"
 #include <unistd.h>
 using namespace oasis::sca;
 
@@ -27,7 +27,7 @@ Service47Impl::Service47Impl()
 {
 	ComponentContextPtr context = ComponentContext::getCurrent();
 
-	DataObjectPtr properties = context->getProperties();
+	commonj::sdo::DataObjectPtr properties = context->getProperties();
 
 	serviceName = properties->getString("serviceName");
 
