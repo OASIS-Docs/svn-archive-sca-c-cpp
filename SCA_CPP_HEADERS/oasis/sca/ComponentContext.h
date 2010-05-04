@@ -1,9 +1,3 @@
-#include <string>
-#include <vector>
-#include "commonj/sdo/sdo.h"
-#include "oasis/sca/ServiceProxy.h"
-#include "oasis/sca/ServiceReference.h"
-
 /*
  * Copyright(C) OASIS(R) 2006,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
@@ -13,6 +7,12 @@
 
 #ifndef _oasis_sca_ComponentContext_h_
 #define _oasis_sca_ComponentContext_h_
+
+#include "oasis/sca/ServiceReference.h"
+#include "oasis/sca/ServiceProxy.h"
+#include "commonj/sdo/sdo.h"
+#include <string>
+#include <vector>
 
 namespace oasis {
     namespace sca {

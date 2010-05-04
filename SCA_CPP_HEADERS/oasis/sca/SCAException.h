@@ -3,9 +3,10 @@
  * OASIS trademark, IPR and other policies apply.
  */
 
+/** @file */
+
 #ifndef _oasis_sca_SCAException_h_
 #define _oasis_sca_SCAException_h_
-
 
 namespace oasis {
     namespace sca {

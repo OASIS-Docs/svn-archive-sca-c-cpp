@@ -1,4 +1,3 @@
-#include "refcountingpointer.h"
 /*
  * Copyright(C) OASIS(R) 2006,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.

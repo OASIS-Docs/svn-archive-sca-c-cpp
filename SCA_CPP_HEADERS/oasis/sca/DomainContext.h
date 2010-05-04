@@ -1,14 +1,15 @@
-#include "oasis/sca/ServiceProxy.h"
-#include <string>
-
 /*
  * Copyright(C) OASIS(R) 2006,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 
+/** @file */
+
 #ifndef _oasis_sca_DomainContext_h_
 #define _oasis_sca_DomainContext_h_
 
+#include "oasis/sca/ServiceProxy.h"
+#include <string>
 
 namespace oasis {
     namespace sca {
