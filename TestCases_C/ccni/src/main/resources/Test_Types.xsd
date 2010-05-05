@@ -8,29 +8,30 @@
 <!-- Schema for Schema types used by the SCA TestCases -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" 
     targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
     xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
     elementFormDefault="qualified">
 
     <simpleType name="boundedString50">
-        <restriction base="string">
+        <restriction base="xsd:string">
             <maxLength value="49"/>
         </restriction>
     </simpleType>
 
     <simpleType name="boundedString5">
-        <restriction base="string">
+        <restriction base="xsd:string">
             <maxLength value="4"/>
         </restriction>
     </simpleType>
 
     <simpleType name="boundedString1">
-        <restriction base="string">
+        <restriction base="xsd:string">
             <maxLength value="1"/>
         </restriction>
     </simpleType>
 
     <simpleType name="boundedHex4">
-        <restriction base="hexBinary">
+        <restriction base="xsd:hexBinary">
             <length value="4"/>
         </restriction>
     </simpleType>
