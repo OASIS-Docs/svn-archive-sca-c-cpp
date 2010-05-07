@@ -5,7 +5,7 @@
  * This file contains the SCA API functions declarations for implementing components in programs.
  * @author SCA-C-C++ TC
  * @version 1.1
- * @date 19 March 2009
+ * @date 4 March 2010
  */
 
 #ifdef __cplusplus
