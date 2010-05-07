@@ -3,7 +3,12 @@
  * OASIS trademark, IPR and other policies apply.
  */
 
-/** @file */
+/** @file
+ * This file contains the SCA ServiceProxy class declaration.
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 4 March 2010
+ */
 
 #ifndef _oasis_sca_ServiceProxy_h_
 #define _oasis_sca_ServiceProxy_h_

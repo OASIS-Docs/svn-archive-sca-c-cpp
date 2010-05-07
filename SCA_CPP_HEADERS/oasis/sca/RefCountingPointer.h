@@ -3,7 +3,13 @@
  * OASIS trademark, IPR and other policies apply.
  */
 
-/** @file */
+/** @file
+ * This file contains the SCA RefCountingPointer class declaration
+ * and cast operations on RefCountingPointers.
+ * @author SCA-C-C++ TC
+ * @version 1.1
+ * @date 4 March 2010
+ */
 
 #ifndef _oasis_sca_RefCountingPointer_h_
 #define _oasis_sca_RefCountingPointer_h_
