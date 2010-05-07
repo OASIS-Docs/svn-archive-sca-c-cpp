@@ -109,7 +109,7 @@ namespace oasis {
 
 
                 /**
-                 * Dereferences the underlying pointer
+                 * Used to get a ServiceReference for a specific service for use with some callback APIs.
                  * @param serviceName Name of the Service to get a ServiceReference for.
                  * @return A ServiceReference for the named service provided by this component.
                  */
