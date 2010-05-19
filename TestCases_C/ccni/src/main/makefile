@@ -26,7 +26,7 @@ libs = bin/C_0001_Client.dll bin/C_0001_ClientNA.dll bin/C_0002_Client.dll bin/C
        bin/Service1Impl26.dll bin/Service1Impl27.dll bin/Service1Impl28.dll bin/Service1Impl29.dll \
        bin/Service1Impl29OW.dll bin/Service1Impl32.dll bin/Service1Impl53.dll bin/Service1Impl54.dll \
        bin/Service1Impl55.dll bin/Service1Impl56.dll bin/Service1Impl57.dll \
-       bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1Callback47Impl.o \
+       bin/Service1_16Impl.dll bin/Service1Callback12Impl.dll bin/Service1Callback47Impl.dll \
        bin/Service1SupersetImpl2.dll \
        bin/Service4Impl.dll bin/Service11Impl.dll bin/Service12Impl.dll bin/Service15Impl.dll \
        bin/Service17Impl.dll bin/Service18Impl.dll bin/Service19Impl.dll bin/Service21Impl.dll \
