@@ -7,7 +7,7 @@
 # The libraries of the bin subdirectory after the make completes
 
 objs = bin/Service23ImplOW.o 
-libs = bin/cpp_F009.dll
+libs = bin/cppcni_F009.dll
 
 ccopt = -c -g -I..
 linkopt = -shared -g -L.. -lsca -lsdo
@@ -17,8 +17,8 @@ all: $(libs)
 clean:
 	-rm $(libs) $(objs)
 
-bin/cpp_F009.dll: bin/Service23ImplOW.o 
-	g++ $(linkopt) -o bin/cpp_F009.dll bin/Service23ImplOW.o 
+bin/cppcni_F009.dll: bin/Service23ImplOW.o 
+	g++ $(linkopt) -o bin/cppcni_F009.dll bin/Service23ImplOW.o 
 
 bin/Service23ImplOW.o: test/Service23ImplOW.cpp test/Service23ImplOW.h test/Service23.h
 	g++ $(ccopt) -o bin/Service23ImplOW.o test/Service23ImplOW.cpp
