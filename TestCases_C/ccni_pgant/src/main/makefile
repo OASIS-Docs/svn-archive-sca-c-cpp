@@ -1,3 +1,6 @@
+# Copyright(C) OASIS(R) 2010. All Rights Reserved.
+# OASIS trademark, IPR and other policies apply.   
+#
 # This is a sample makefile and can be modified as needed for a specific implementation
 #
 # The actual SCA contribution is constructed by copying:
