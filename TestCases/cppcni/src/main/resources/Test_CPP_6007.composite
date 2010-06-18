@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests RefCountingPointer operations and casting.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_CPP_6007">
+           
+    <component name="TestClient">
+		<implementation.cpp library="cppcni" path="bin\" class="CPP_0001_Client"/>
+		<service name="TestInvocation">
+        	<interface.cpp header="test\TestInvocation.h" remotable="true"/>			
+			<binding.ws/>
+		</service>
+        <reference name="reference1" target="TestComponent1/Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true" multiplicity="0..1"/>
+        </reference>
+        <property name="testName">CPP_6007</property>
+    </component>
+
+    <component name="TestComponent1">
+		<implementation.cpp library="cppcni" path="bin\" class="Service1Impl22"/>
+        <service name="Service1">
+        	<interface.cpp header="test\Service1.h" remotable="true"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>
+
+</composite>
