@@ -45,8 +45,8 @@ namespace oasis {
 
 
                 /**
-                 * Returns the absoulte URI for this component
-                 * @return Absolute URI for the current component.
+                 * Returns the structural URI for this component
+                 * @return Structural URI for the current component.
                  */
                 virtual std::string getURI() const = 0;
 
