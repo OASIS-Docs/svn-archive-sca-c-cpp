@@ -39,38 +39,69 @@
 <a name="l00023"></a>00023 
 <a name="l00030"></a><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">00030</a>         <span class="keyword">class </span><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer</a> {
 <a name="l00031"></a>00031             <span class="keyword">public</span>:
-<a name="l00032"></a>00032 
-<a name="l00038"></a>00038                 T&amp; <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#abcc36ef133f26e7e3145b785df23eb18">operator* </a>() <span class="keyword">const</span>;
-<a name="l00039"></a>00039 
-<a name="l00045"></a>00045                 T* <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac0ddd007dfcfef3121f74d0665dfd0cd">operator-&gt; </a>() <span class="keyword">const</span>;
-<a name="l00046"></a>00046 
-<a name="l00051"></a>00051                 <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#a85e97bb6a6c26e0e6b56592ce809427b">operator void* </a>() <span class="keyword">const</span>;
-<a name="l00052"></a>00052 
-<a name="l00057"></a>00057                 <span class="keywordtype">bool</span> <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac8b1d32dbd52d431450c70b151cfa205">operator! </a>() <span class="keyword">const</span>;
-<a name="l00058"></a>00058 
-<a name="l00059"></a>00059         };
+<a name="l00037"></a><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#abcc36ef133f26e7e3145b785df23eb18">00037</a>                 T&amp; <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#abcc36ef133f26e7e3145b785df23eb18">operator* </a>()<span class="keyword"> const</span>{
+<a name="l00038"></a>00038                         <span class="keywordflow">return</span> *ptr_;
+<a name="l00039"></a>00039                 };
+<a name="l00040"></a>00040 
+<a name="l00041"></a>00041 
+<a name="l00047"></a><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac0ddd007dfcfef3121f74d0665dfd0cd">00047</a>                 T* <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac0ddd007dfcfef3121f74d0665dfd0cd">operator-&gt; </a>()<span class="keyword"> const</span>{
+<a name="l00048"></a>00048                         <span class="keywordflow">return</span> 0;
+<a name="l00049"></a>00049                 };
+<a name="l00050"></a>00050 
+<a name="l00051"></a>00051 
+<a name="l00056"></a><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#a85e97bb6a6c26e0e6b56592ce809427b">00056</a>                 <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#a85e97bb6a6c26e0e6b56592ce809427b">operator void* </a>()<span class="keyword"> const</span>{
+<a name="l00057"></a>00057                         <span class="keywordflow">return</span> 0;
+<a name="l00058"></a>00058                 };
+<a name="l00059"></a>00059 
 <a name="l00060"></a>00060 
-<a name="l00061"></a>00061 
-<a name="l00062"></a>00062         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
-<a name="l00068"></a>00068         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#aa8d973887988281e3533ebb59d9890b8">constCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other);
-<a name="l00069"></a>00069 
-<a name="l00070"></a>00070 
-<a name="l00071"></a>00071         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
-<a name="l00078"></a>00078         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a8ce2a73338ccacc40488fe61949f13b2">dynamicCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other);
+<a name="l00065"></a><a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac8b1d32dbd52d431450c70b151cfa205">00065</a>                 <span class="keywordtype">bool</span> <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html#ac8b1d32dbd52d431450c70b151cfa205">operator! </a>()<span class="keyword"> const</span>{
+<a name="l00066"></a>00066                         <span class="keywordflow">return</span> 0;
+<a name="l00067"></a>00067                 };
+<a name="l00068"></a>00068 
+<a name="l00069"></a>00069                 <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer</a>(T* ptr) : ptr_(ptr) {};
+<a name="l00070"></a>00070                 RefCountingPointer() {};
+<a name="l00071"></a>00071 
+<a name="l00072"></a>00072                 <span class="keyword">template</span> &lt;<span class="keyword">typename</span> U&gt;
+<a name="l00073"></a>00073                 RefCountingPointer(RefCountingPointer&lt;U&gt; ptr) : ptr_(dynamic_cast&lt;T*&gt;(ptr.ptr_)) {};
+<a name="l00074"></a>00074 
+<a name="l00075"></a>00075                 T* ptr_;
+<a name="l00076"></a>00076 
+<a name="l00077"></a>00077         };
+<a name="l00078"></a>00078 
 <a name="l00079"></a>00079 
-<a name="l00080"></a>00080 
-<a name="l00081"></a>00081         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
-<a name="l00087"></a>00087         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a5a780310f18ba7a7c1de264e3427ae97">reinterpretCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other);
-<a name="l00088"></a>00088 
+<a name="l00080"></a>00080         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
+<a name="l00086"></a><a class="code" href="namespaceoasis_1_1sca.html#aa8d973887988281e3533ebb59d9890b8">00086</a>         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#aa8d973887988281e3533ebb59d9890b8">constCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other){
+<a name="l00087"></a>00087                 <span class="keywordflow">return</span> NULL;
+<a name="l00088"></a>00088         };
 <a name="l00089"></a>00089 
-<a name="l00090"></a>00090         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
-<a name="l00096"></a>00096         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a4dae7f664c804f53ac8091e933c8e862">staticCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other);
-<a name="l00097"></a>00097 
-<a name="l00098"></a>00098 
-<a name="l00099"></a>00099     } <span class="comment">// namespace sca</span>
-<a name="l00100"></a>00100 } <span class="comment">// namespace oasis</span>
-<a name="l00101"></a>00101 
-<a name="l00102"></a>00102 <span class="preprocessor">#endif </span><span class="comment">/* _oasis_sca_RefCountingPointer_h_ */</span>
+<a name="l00090"></a>00090 
+<a name="l00091"></a>00091 
+<a name="l00092"></a>00092         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
+<a name="l00099"></a><a class="code" href="namespaceoasis_1_1sca.html#a8ce2a73338ccacc40488fe61949f13b2">00099</a>         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a8ce2a73338ccacc40488fe61949f13b2">dynamicCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other){
+<a name="l00100"></a>00100                 <span class="keywordflow">return</span> <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a>(<span class="keyword">dynamic_cast&lt;</span>T*<span class="keyword">&gt;</span>(other.ptr_));
+<a name="l00101"></a>00101         };
+<a name="l00102"></a>00102 
+<a name="l00103"></a>00103 
+<a name="l00104"></a>00104 
+<a name="l00105"></a>00105         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
+<a name="l00111"></a><a class="code" href="namespaceoasis_1_1sca.html#a5a780310f18ba7a7c1de264e3427ae97">00111</a>         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a5a780310f18ba7a7c1de264e3427ae97">reinterpretCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other){
+<a name="l00112"></a>00112                 <span class="keywordflow">return</span> NULL;
+<a name="l00113"></a>00113         };
+<a name="l00114"></a>00114 
+<a name="l00115"></a>00115 
+<a name="l00116"></a>00116 
+<a name="l00117"></a>00117         <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> U&gt;
+<a name="l00123"></a><a class="code" href="namespaceoasis_1_1sca.html#a4dae7f664c804f53ac8091e933c8e862">00123</a>         <a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;T&gt;</a> <a class="code" href="namespaceoasis_1_1sca.html#a4dae7f664c804f53ac8091e933c8e862">staticCast</a>(<a class="code" href="classoasis_1_1sca_1_1RefCountingPointer.html">RefCountingPointer&lt;U&gt;</a> other){
+<a name="l00124"></a>00124                 <span class="keywordflow">return</span> NULL;
+<a name="l00125"></a>00125         };
+<a name="l00126"></a>00126 
+<a name="l00127"></a>00127 
+<a name="l00128"></a>00128 
+<a name="l00129"></a>00129     } <span class="comment">// namespace sca</span>
+<a name="l00130"></a>00130 } <span class="comment">// namespace oasis</span>
+<a name="l00131"></a>00131 
+<a name="l00132"></a>00132 <span class="preprocessor">#endif </span><span class="comment">/* _oasis_sca_RefCountingPointer_h_ */</span>
 </pre></div></div>
-<hr size="1"/><address style="text-align: right;"><small><a href="http://www.oasis-open.org/home/index.php">
-<img class="footer" src="OASISLogo.jpg" alt="doxygen"/></a></small></address>
+<hr size="1"/><address style="text-align: right;">Service Component Architecture (SCA) Version 1.1 C++ API, CD05 March 2010&nbsp;
+<a href="http://www.oasis-open.org/home/index.php">
+<img class="footer" src="OASISLogo.jpg" alt="doxygen"/></a></address>
