@@ -19,7 +19,7 @@ extern "C" {
  *                       This will be NULL if referenceName is not defined for the component.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_SERVICE_UNAVAILABLE if no suitable service exists in the domain.
  *               - SCA_MULTIPLE_SERVICES if the reference is bound to multiple services.
@@ -36,7 +36,7 @@ void SCAGetReference(wchar_t *referenceName, SCAREF *referenceToken, int *compCo
  * @param num_targets Number of tokens returned in the array.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_SERVICE_UNAVAILABLE if no suitable service exists in the domain.
  */
 void SCAGetReferences(wchar_t *referenceName,
@@ -63,7 +63,7 @@ void SCAGetReferences(wchar_t *referenceName,
  *                                  needs to be called with the larger buffer.
  *                 - SCACC_FAULT, if the operation returned a business fault.
  *                                SCAGetFaultMessage() should be called to get the fault details.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_DATA_TRUNCATED if the response data was truncated.
  *               - SCA_PARAMETER_ERROR if the operationName is not defined for the interface.
@@ -91,7 +91,7 @@ void SCAInvoke(SCAREF token,
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -112,7 +112,7 @@ void SCAPropertyBoolean(wchar_t *propertyName, char *value, int *num_values, int
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -128,7 +128,7 @@ void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *num_values, int 
  *             - Input: Maximum number of bytes that can be returned for each configured value.
  *             - Output: Actual number of bytes returned or size needed to hold a configured  value.
  *                       If the property is many valued, size is an array. On input only the first
- *                       value of the array is relevant – indicating the width of each member of the
+ *                       value of the array is relevant; indicating the width of each member of the
  *                       value array. On return, for each returned configured value, the corresponding
  *                       value of size is the number of bytes of characters in the configured value.
  *                       If this number exceeds the input value, the configured value is truncated and
@@ -140,7 +140,7 @@ void SCAPropertyByte(wchar_t *propertyName, int8_t *value, int *num_values, int 
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
  *                                  the input value of num_values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values. The call needs to be repeated wih value
@@ -173,7 +173,7 @@ void SCAPropertyBytes(wchar_t *propertyName,
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -189,7 +189,7 @@ void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *num_values, int
  *             - Input: Maximum number of characters that can be returned for each configured value.
  *             - Output: Actual number of characters or size needed to hold a configured  value.
  *                       If the property is many valued, size is an array. On input only the first
- *                       value of the array is relevant – indicating the width of each member of the
+ *                       value of the array is relevant; indicating the width of each member of the
  *                       value array. On return, for each returned configured value, the corresponding
  *                       value of size is the number of bytes of characters in the configured value.
  *                       If this number exceeds the input value, the configured value is truncated and
@@ -201,7 +201,7 @@ void SCAPropertyChar(wchar_t *propertyName, wchar_t *value, int *num_values, int
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
  *                                  the input value of num_values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values. The call needs to be repeated wih value
@@ -234,7 +234,7 @@ void SCAPropertyChars(wchar_t *propertyName,
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -251,7 +251,7 @@ void SCAPropertyCChar(wchar_t *propertyName, char *value, int *num_values, int *
  *             - Input: Maximum number of characters that can be returned for each configured value.
  *             - Output: Actual number of characters or size needed to hold a configured  value.
  *                       If the property is many valued, size is an array. On input only the first
- *                       value of the array is relevant – indicating the width of each member of the
+ *                       value of the array is relevant; indicating the width of each member of the
  *                       value array. On return, for each returned configured value, the corresponding
  *                       value of size is the number of bytes of characters in the configured value.
  *                       If this number exceeds the input value, the configured value is truncated and
@@ -263,7 +263,7 @@ void SCAPropertyCChar(wchar_t *propertyName, char *value, int *num_values, int *
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
  *                                  the input value of num_values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values. The call needs to be repeated wih value
@@ -297,7 +297,7 @@ void SCAPropertyCChars(wchar_t *propertyName,
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -318,7 +318,7 @@ void SCAPropertyShort(wchar_t *propertyName, int16_t *value, int *num_values, in
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -339,7 +339,7 @@ void SCAPropertyInt(wchar_t *propertyName, int32_t *value, int *num_values, int 
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -360,7 +360,7 @@ void SCAPropertyLong(wchar_t *propertyName, int64_t *value, int *num_values, int
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -382,7 +382,7 @@ void SCAPropertyFloat(wchar_t *propertyName, float *value, int *num_values, int 
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -399,7 +399,7 @@ void SCAPropertyDouble(wchar_t *propertyName, double *value, int *num_values, in
  *             - Input: Maximum number of characters that can be returned for each configured value.
  *             - Output: Actual number of characters or size needed to hold a configured  value.
  *                       If the property is many valued, size is an array. On input only the first
- *                       value of the array is relevant – indicating the width of each member of the
+ *                       value of the array is relevant; indicating the width of each member of the
  *                       value array. On return, for each returned configured value, the corresponding
  *                       value of size is the number of bytes of characters in the configured value.
  *                       If this number exceeds the input value, the configured value is truncated and
@@ -411,7 +411,7 @@ void SCAPropertyDouble(wchar_t *propertyName, double *value, int *num_values, in
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
  *                                  the input value of num_values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values. The call needs to be repeated wih value
@@ -440,7 +440,7 @@ void SCAPropertyString(wchar_t *propertyName,
  *             - Input: Maximum number of characters that can be returned for each configured value.
  *             - Output: Actual number of characters or size needed to hold a configured  value.
  *                       If the property is many valued, size is an array. On input only the first
- *                       value of the array is relevant – indicating the width of each member of the
+ *                       value of the array is relevant; indicating the width of each member of the
  *                       value array. On return, for each returned configured value, the corresponding
  *                       value of size is the number of bytes of characters in the configured value.
  *                       If this number exceeds the input value, the configured value is truncated and
@@ -452,7 +452,7 @@ void SCAPropertyString(wchar_t *propertyName,
  *                 - SCACC_OK, if the call is successful.
  *                 - SCACC_WARNING, if the data was truncated or the number of configured values exceeds
  *                                  the input value of num_values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values. The call needs to be repeated wih value
@@ -486,7 +486,7 @@ void SCAPropertyCString(wchar_t *propertyName,
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -507,7 +507,7 @@ void SCAPropertyStruct(wchar_t *propertyName, void *value, int *num_values, int 
  *                                  num_values.
  *                                  The call needs to be repeated wih value pointing to a location
  *                                  sufficient in size to hold all of the configured values.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_ADDITIONAL_VALUES, if the number of configured values exceeds the input value
  *                                        of num_values.
@@ -533,7 +533,7 @@ void SCAPropertyDataObject(wchar_t *propertyName,
  *                 - SCACC_WARNING, if the response data was truncated.
  *                                  The buffer size needs to be increased and the call repeated with the
  *                                  larger buffer.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_DATA_TRUNCATED if the response data was truncated.
  */
 void SCAGetReplyMessage(SCAREF token, int *bufferLen, void *buffer, int *compCode, int *reason);
@@ -552,7 +552,7 @@ void SCAGetReplyMessage(SCAREF token, int *bufferLen, void *buffer, int *compCod
  *                 - SCACC_WARNING, if the response data was truncated.
  *                                  The buffer size needs to be increased and the call repeated with the
  *                                  larger buffer.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_DATA_TRUNCATED if the response data was truncated.
  *               - SCA_PARAMETER_ERROR if the last operation invoked on the Reference did not return a
@@ -574,7 +574,7 @@ void SCAGetFaultMessage(SCAREF token,
  * @param buffer Fault message.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_DATA_TRUNCATED if the response data was truncated.
  *               -  SCA_PARAMETER_ERROR if the serviceName is not defined for the component,
@@ -597,7 +597,7 @@ void SCASetFaultMessage(wchar_t *serviceName,
  * @param serviceToken Token to be used in subsequent calls.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_DATA_TRUNCATED if the response data was truncated.
  *               - SCA_PARAMETER_ERROR if the serviceName is not defined for the component.
@@ -612,7 +612,7 @@ void SCASelf(wchar_t *serviceName, SCAREF *serviceToken, int *compCode, int *rea
  *                     This will be NULL if serviceName is not defined for the component.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_SERVICE_UNAVAILABLE if client is no longer available in the domain.
  */
 void SCAGetCallback(wchar_t *serviceName, SCAREF *serviceToken, int *compCode, int *reason);
@@ -622,7 +622,7 @@ void SCAGetCallback(wchar_t *serviceName, SCAREF *serviceToken, int *compCode, i
  * @param serviceToken Token returned by prior SCAGetCallback() call.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_SERVICE_UNAVAILABLE if the serviceToken is not valid.
  */
 void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
@@ -637,7 +637,7 @@ void SCAReleaseCallback(SCAREF serviceToken, int *compCode, int *reason);
  * @param handler Address of the function to handle the asynchronous response.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_BUSY if an operation is already outstanding for this Reference or Callback.
  *               - SCA_PARAMETER_ERROR if the operationName is not defined for the interface.
@@ -660,7 +660,7 @@ void SCAInvokeAsync(SCAREF token,
  * @param inputMsg Request message.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason
  *               - SCA_BUSY if an operation is already outstanding for this Reference or Callback.
  *               - SCA_PARAMETER_ERROR if the operationName is not defined for the interface.
@@ -681,7 +681,7 @@ void SCAInvokePoll(SCAREF token,
  * @param responseType Type of response received.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_PARAMETER_ERROR if there is no outstanding operation for this Reference.
  */
 void SCACheckResponse(SCAREF token, short *responseType, int *compCode, int *reason);
@@ -692,7 +692,7 @@ void SCACheckResponse(SCAREF token, short *responseType, int *compCode, int *rea
  *              or SCAGetCallback() call.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_PARAMETER_ERROR if there is no outstanding operation for this Reference.
  */
 void SCACancelInvoke(SCAREF token, int *compCode, int *reason);
@@ -705,7 +705,7 @@ void SCACancelInvoke(SCAREF token, int *compCode, int *reason);
  *                       This will be NULL if the Service cannot be found.
  * @param compCode
  *                 - SCACC_OK, if the call is successful.
- *                 - SCACC_ERROR, otherwise – see reason for details.
+ *                 - SCACC_ERROR, otherwise see reason for details.
  * @param reason SCA_SERVICE_UNAVAILABLE if the domain does not exist of the service does not exist
  *                                       in the domain
  */
